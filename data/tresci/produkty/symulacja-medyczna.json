@@ -1,0 +1,25 @@
+{
+  "kolejnosc": 130,
+  "slug": "symulacja-medyczna",
+  "name": "Symulacja medyczna",
+  "nazwa_krotka": "symulacja medyczna",
+  "seria": "trenazery",
+  "nowosc": false,
+  "short": "Trenażery procedur: wkłucia dożylne i odbarczanie odmy prężnej.",
+  "fakty": [
+    "Wkłucia obwodowe",
+    "Odbarczanie odmy"
+  ],
+  "features": [
+    "SRP PVK Patch (nr art. 16-1300): wielorazowa silikonowa nakładka do nauki kaniulacji żył obwodowych; 10 × 7 cm; zintegrowana sztuczna żyła z ochroną przed przekłuciem; paski rzepowe do montażu na ramieniu lub manekinie; w zestawie strzykawka 10 ml; silikon klasy medycznej",
+    "SRP TraumaThorax Box (nr art. 16-1400): trenażer odbarczania odmy (odbarczenie igłowe / torakostomia); 17 × 12 × 11 cm; słyszalny syk powietrza przy poprawnym wykonaniu; szybki reset zwykłym balonem; w zestawie moduł klatki piersiowej i 15 balonów",
+    "Moduły Thorax, 3 szt. (nr art. 16-1401): wymienne moduły silikonowe z wbudowanymi żebrami — palpacyjne wyznaczanie miejsca wkłucia"
+  ],
+  "specs": [
+    {
+      "nazwa": "Produkcja",
+      "wartosc": "Szwecja"
+    }
+  ],
+  "use": "Szkolenia z medycyny przedszpitalnej i klinicznej, cywilne i wojskowe — nauka wkłuć obwodowych i odbarczania odmy prężnej."
+}

@@ -1,0 +1,45 @@
+{
+  "kolejnosc": 10,
+  "slug": "manekin-pro-elite-military",
+  "name": "Manekin ratowniczy PRO ELITE MILITARY",
+  "nazwa_krotka": "PRO ELITE MILITARY",
+  "seria": "elite",
+  "nowosc": false,
+  "short": "Najbardziej zaawansowany manekin taktyczny SRP — drogi oddechowe, tętno, odgłosy oddechu i trzy krwawiące rany do treningu TCCC.",
+  "fakty": [
+    "Drogi oddechowe",
+    "Tętno i dźwięki",
+    "3 rany"
+  ],
+  "features": [
+    "Zintegrowany symulator dróg oddechowych: zakładanie rurki nosowo-gardłowej i ustno-gardłowej, i-gel i maski krtaniowej oraz intubacja",
+    "Unoszenie klatki piersiowej przy prawidłowej wentylacji; unoszenie się nadbrzusza sygnalizuje błąd techniki",
+    "Wyczuwalne, regulowane tętno (0 / 70 / 120 uderzeń na minutę) na obu rękach",
+    "Wbudowany głośnik — odgłosy oddechu i dźwięki scenariusza",
+    "Trzy realistyczne rany z możliwością podłączenia zewnętrznego źródła krwi: amputacja urazowa lewej nogi (staza taktyczna), rana postrzałowa prawej pachwiny (tamponada), rana cięta lewego ramienia (ucisk bezpośredni / opatrunek uciskowy)",
+    "Zachowuje się jak osoba nieprzytomna — przegubowa konstrukcja o realistycznym rozkładzie masy"
+  ],
+  "specs": [
+    {
+      "nazwa": "Wzrost",
+      "wartosc": "180 cm"
+    },
+    {
+      "nazwa": "Masa",
+      "wartosc": "50 / 60 / 70 / 80 kg (na zamówienie 40–90 kg)"
+    },
+    {
+      "nazwa": "Zakres temperatur pracy",
+      "wartosc": "od −30°C do +70°C"
+    },
+    {
+      "nazwa": "Materiał",
+      "wartosc": "wytrzymała skóra, elementy ze wzmocnionego silikonu, drogi oddechowe z PVC (zamek błyskawiczny ułatwia czyszczenie w terenie)"
+    },
+    {
+      "nazwa": "W zestawie",
+      "wartosc": "umundurowanie maskujące M90, buty zamocowane na stałe, butelki i przewody do symulacji krwotoku"
+    }
+  ],
+  "use": "Szkolenia wojskowe i służb ratowniczych: zabezpieczenie dróg oddechowych, tamowanie krwotoków, złożone scenariusze urazowe (TCCC / TECC)."
+}

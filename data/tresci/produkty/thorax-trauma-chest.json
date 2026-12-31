@@ -1,0 +1,34 @@
+{
+  "kolejnosc": 30,
+  "slug": "thorax-trauma-chest",
+  "name": "Thorax Trauma Chest — moduł urazów klatki piersiowej",
+  "nazwa_krotka": "moduł klatki piersiowej",
+  "seria": "elite",
+  "nowosc": true,
+  "short": "Wymienny przód klatki piersiowej do manekinów PRO ELITE i PRO ELITE MILITARY — rana odłamkowa lub kłuta z przyłączami powietrza i krwi.",
+  "fakty": [
+    "Do PRO ELITE",
+    "Odłamek lub rana kłuta",
+    "Krew i powietrze"
+  ],
+  "features": [
+    "Dwie wersje: rana odłamkowa (nr art. 15-9198-TC-S) i rana kłuta (nr art. 15-9198-TC-K)",
+    "Przyłącza powietrza i krwi — symulacja przecieku powietrza i krwawienia z rany",
+    "Ćwiczenia: ocena urazu klatki piersiowej, rozpoznanie otwartej odmy opłucnowej, założenie opatrunku zastawkowego (chest seal), uraz z jednoczesnym krwawieniem",
+    "Ponowna ocena po zaopatrzeniu i wychwycenie pogorszenia stanu poszkodowanego",
+    "Mocowanie na rzep — szybka zamiana zwykłej klatki na urazową bez wymiany całego manekina"
+  ],
+  "specs": [
+    {
+      "nazwa": "Pasuje do",
+      "wartosc": "PRO ELITE i PRO ELITE MILITARY"
+    },
+    {
+      "nazwa": "Rodzaj",
+      "wartosc": "wyposażenie dodatkowe (manekin kupowany osobno)"
+    }
+  ],
+  "use": "Przedszpitalna opieka nad poszkodowanym urazowym, medycyna taktyczna, szkolenia zespołów ratownictwa medycznego i personelu medycznego.",
+  "film": "https://www.srp.se/files/Elite/srpthoraxtrauma.mp4",
+  "film_mb": 142
+}

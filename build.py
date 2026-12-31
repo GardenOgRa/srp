@@ -3,7 +3,7 @@
 """
 Generator statycznych stron serwisu SRP Polska.
 Uruchom: python3 build.py  -> generuje pliki HTML w katalogu głównym.
-Treści edytuj poniżej (PRODUCTS, COURSES, teksty w funkcjach stron).
+Treści edytuje się w panelu (srp-polska.pl/panel/) albo w plikach data/tresci/*.json — nie w tym pliku.
 """
 import os, html, json, datetime
 
@@ -33,6 +33,8 @@ def load_cennik():
         return {}
 
 CENNIK = load_cennik()
+for _c in CENNIK.get("pozycje", []):   # w cenniku podajemy brutto, netto wynika z VAT
+    _c["netto"] = round(_c["brutto"] / (1 + CENNIK.get("vat_proc", 23) / 100), 2)
 GALERIA_WYKLUCZ = set((SITE.get("galeria", {}) or {}).get("wyklucz", []))
 
 def data_pl(d):
@@ -117,348 +119,109 @@ else:
                  f'<a href="mailto:{EMAIL}">{EMAIL}</a> lub zadzwoń: '
                  f'<a href="tel:{PHONE.replace(" ", "")}">{PHONE}</a>.')
 
+# ---------------------------------------------------------------- treści z panelu (data/tresci/)
+import re as _re
+TRESCI = os.path.join(ROOT, "data", "tresci")
+
+def wczytaj(nazwa):
+    """data/tresci/<nazwa>.json; błąd zatrzymuje budowanie, więc na żywo zostaje poprzednia wersja strony"""
+    path = os.path.join(TRESCI, nazwa + ".json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception as e:
+        raise SystemExit(f"BŁĄD: nie da się odczytać data/tresci/{nazwa}.json ({e})")
+
+def wczytaj_folder(folder):
+    out = []
+    for f in sorted(os.listdir(os.path.join(TRESCI, folder))):
+        if f.endswith(".json"):
+            d = wczytaj(f"{folder}/{f[:-5]}")
+            d["_plik"] = f[:-5]
+            if not _re.fullmatch(r"[a-z0-9-]+", d["_plik"]):
+                raise SystemExit(f"BŁĄD: niedozwolona nazwa pliku data/tresci/{folder}/{f}")
+            out.append(d)
+    return out
+
+STRONY = {os.path.splitext(f)[0]: wczytaj("strony/" + os.path.splitext(f)[0])
+          for f in sorted(os.listdir(os.path.join(TRESCI, "strony"))) if f.endswith(".json")}
+
+def _link(m, depth):
+    adres = m[2]
+    if _re.match(r"(?i)\s*(javascript|data|vbscript):", html.unescape(adres)):
+        return m[1]
+    if adres.startswith("/") and not adres.startswith("//") and depth:
+        adres = "../" * depth + adres[1:]
+    return f'<a href="{adres.replace(chr(34), "%22")}">{m[1]}</a>'
+
+def fmt(t, depth=0):
+    """Tekst z panelu -> HTML: **pogrubienie**, *kursywa*, [link](adres), {telefon} {email} {marka} {firma}."""
+    t = html.escape(str(t or "").strip(), quote=False)
+    t = _re.sub(r"\\([\\`*_{}\[\]()#+\-.!|~<>&])", lambda m: f"\x00{ord(m[1])}\x00", t)
+    t = _re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", lambda m: (
+        f'<img src="{("../" * depth + m[2][1:] if m[2].startswith("/") else m[2]).replace(chr(34), "%22")}" '
+        f'alt="{m[1].replace(chr(34), "&quot;")}" loading="lazy">'), t)
+    t = _re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: _link(m, depth), t)
+    t = _re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    t = _re.sub(r"(?<![\w*])\*([^\s*][^*]*?)\*(?![\w*])", r"<em>\1</em>", t)
+    for k, v in (("{telefon}", PHONE), ("{email}", EMAIL), ("{marka}", BRAND), ("{firma}", NAZWA_PELNA)):
+        t = t.replace(k, v)
+    return _re.sub("\x00(\\d+)\x00", lambda m: html.escape(chr(int(m[1])), quote=False), t)
+
+def bez_formatu(t):
+    """ten sam tekst bez znaczników — do danych dla wyszukiwarek"""
+    return html.unescape(_re.sub(r"<[^>]+>", "", fmt(t)))
+
+def T(strona, klucz, depth=0):
+    try:
+        return fmt(STRONY[strona][klucz], depth)
+    except KeyError:
+        raise SystemExit(f"BŁĄD: brak pola „{klucz}” w data/tresci/strony/{strona}.json")
+
+def markdown(t, depth=0):
+    """Treść artykułu: nagłówki, akapity, listy, zdjęcia."""
+    out = []
+    for blok in _re.split(r"\n\s*\n", (t or "").replace("\r", "").strip()):
+        linie = [x for x in blok.split("\n") if x.strip()]
+        while linie:
+            m = _re.match(r"(#{1,6})\s+(.*)", linie[0])
+            if m:
+                h = "h3" if len(m[1]) <= 3 else "h4"
+                out.append(f"<{h}>{fmt(m[2], depth)}</{h}>")
+                linie.pop(0)
+                continue
+            for znak, tag in ((r"\s*[-*+]\s+", "ul"), (r"\s*\d+[.)]\s+", "ol")):
+                if _re.match(znak, linie[0]):
+                    poz = []
+                    while linie and not _re.match(r"#{1,6}\s", linie[0]):
+                        x = linie.pop(0)
+                        if _re.match(znak, x):
+                            poz.append(_re.sub(znak, "", x, count=1))
+                        else:
+                            poz[-1] += " " + x.strip()
+                    out.append(f"<{tag}>" + "".join(f"<li>{fmt(x, depth)}</li>" for x in poz) + f"</{tag}>")
+                    break
+            else:
+                ak = []
+                while linie and not _re.match(r"#{1,6}\s", linie[0]):
+                    ak.append(linie.pop(0).strip())
+                out.append(f"<p>{fmt(' '.join(ak), depth)}</p>")
+    return "\n".join(out)
+
 # ---------------------------------------------------------------- produkty
-PRODUCTS = [
-    {
-        "slug": "manekin-pro-elite-military",
-        "name": "Manekin ratowniczy PRO ELITE MILITARY",
-        "short": "Najbardziej zaawansowany manekin taktyczny SRP — drogi oddechowe, tętno, odgłosy oddechu i trzy krwawiące rany do treningu TCCC.",
-        "features": [
-            "Zintegrowany symulator dróg oddechowych: zakładanie rurki nosowo-gardłowej i ustno-gardłowej, i-gel i maski krtaniowej oraz intubacja",
-            "Unoszenie klatki piersiowej przy prawidłowej wentylacji; unoszenie się nadbrzusza sygnalizuje błąd techniki",
-            "Wyczuwalne, regulowane tętno (0 / 70 / 120 uderzeń na minutę) na obu rękach",
-            "Wbudowany głośnik — odgłosy oddechu i dźwięki scenariusza",
-            "Trzy realistyczne rany z możliwością podłączenia zewnętrznego źródła krwi: amputacja urazowa lewej nogi (staza taktyczna), rana postrzałowa prawej pachwiny (tamponada), rana cięta lewego ramienia (ucisk bezpośredni / opatrunek uciskowy)",
-            "Zachowuje się jak osoba nieprzytomna — przegubowa konstrukcja o realistycznym rozkładzie masy",
-        ],
-        "specs": [
-            ("Wzrost", "180 cm"),
-            ("Masa", "50 / 60 / 70 / 80 kg (na zamówienie 40–90 kg)"),
-            ("Zakres temperatur pracy", "od −30°C do +70°C"),
-            ("Materiał", "wytrzymała skóra, elementy ze wzmocnionego silikonu, drogi oddechowe z PVC (zamek błyskawiczny ułatwia czyszczenie w terenie)"),
-            ("W zestawie", "umundurowanie maskujące M90, buty zamocowane na stałe, butelki i przewody do symulacji krwotoku"),
-        ],
-        "use": "Szkolenia wojskowe i służb ratowniczych: zabezpieczenie dróg oddechowych, tamowanie krwotoków, złożone scenariusze urazowe (TCCC / TECC).",
-    },
-    {
-        "slug": "manekin-pro-elite",
-        "name": "Manekin ratowniczy PRO ELITE",
-        "short": "Zaawansowany manekin do treningu zabezpieczania dróg oddechowych i kontroli krwotoków, z możliwością wkłuć dożylnych i głośnikiem do dźwięków scenariusza.",
-        "features": [
-            "Symulator dróg oddechowych: zakładanie rurki nosowo-gardłowej i ustno-gardłowej, i-gel, maski krtaniowej, intubacja",
-            "Wentylacja metodą usta-usta, przez maskę i workiem samorozprężalnym z widoczną pracą klatki piersiowej",
-            "Wyczuwalne, regulowane tętno (0 / 70 / 120/min) na obu rękach",
-            "Wbudowany głośnik — odgłosy oddechu i dźwięki scenariusza",
-            "Trzy rany z zewnętrznym źródłem krwi: otwarte złamanie kości udowej (staza), rana postrzałowa pachwiny (tamponada), rana cięta ramienia (ucisk / opatrunek)",
-            "Miejsca do wkłuć dożylnych na przedramionach i grzbietach dłoni",
-            "Drogi oddechowe wyjmowane przez zamek błyskawiczny i otwierana część brzuszna ułatwiają serwis",
-            "Widoczny w kamerach termowizyjnych (FLIR / IR)",
-            "Rozbudowa: wymienny moduł urazów klatki piersiowej Thorax Trauma Chest (nowość)",
-        ],
-        "specs": [
-            ("Wzrost", "180 cm"),
-            ("Masa", "50 / 60 / 70 / 80 kg (na zamówienie 40–90 kg)"),
-            ("Zakres temperatur pracy", "od −30°C do +70°C"),
-            ("Materiał", "wytrzymała, ekologiczna skóra, elementy silikonowe, wzmocnione przewody PVC"),
-            ("W zestawie", "czarne umundurowanie taktyczne M90, buty na stałe, butelki i przewody do symulacji krwi, lubrykant treningowy SRP do dróg oddechowych"),
-        ],
-        "use": "Zaawansowane szkolenia służb ratowniczych, wojska i personelu medycznego — scenariusze urazowe łączące udrażnianie dróg oddechowych, wentylację i tamowanie krwotoków.",
-    },
-    {
-        "slug": "thorax-trauma-chest",
-        "name": "Thorax Trauma Chest — moduł urazów klatki piersiowej",
-        "nowosc": True,
-        "film": "https://www.srp.se/files/Elite/srpthoraxtrauma.mp4", "film_mb": 142,
-        "short": "Wymienny przód klatki piersiowej do manekinów PRO ELITE i PRO ELITE MILITARY — rana odłamkowa lub kłuta z przyłączami powietrza i krwi.",
-        "features": [
-            "Dwie wersje: rana odłamkowa (nr art. 15-9198-TC-S) i rana kłuta (nr art. 15-9198-TC-K)",
-            "Przyłącza powietrza i krwi — symulacja przecieku powietrza i krwawienia z rany",
-            "Ćwiczenia: ocena urazu klatki piersiowej, rozpoznanie otwartej odmy opłucnowej, założenie opatrunku zastawkowego (chest seal), uraz z jednoczesnym krwawieniem",
-            "Ponowna ocena po zaopatrzeniu i wychwycenie pogorszenia stanu poszkodowanego",
-            "Mocowanie na rzep — szybka zamiana zwykłej klatki na urazową bez wymiany całego manekina",
-        ],
-        "specs": [
-            ("Pasuje do", "PRO ELITE i PRO ELITE MILITARY"),
-            ("Rodzaj", "wyposażenie dodatkowe (manekin kupowany osobno)"),
-        ],
-        "use": "Przedszpitalna opieka nad poszkodowanym urazowym, medycyna taktyczna, szkolenia zespołów ratownictwa medycznego i personelu medycznego.",
-    },
-    {
-        "slug": "manekin-pro-military",
-        "name": "Manekin ratowniczy PRO MILITARY",
-        "short": "Manekin pola walki z amputacją urazową i symulacją masywnego krwotoku — oswaja z takimi obrażeniami, zanim zobaczysz je w działaniu.",
-        "features": [
-            "Rozległy uraz wybuchowy z amputacją lewej nogi do treningu zakładania stazy taktycznej",
-            "Symulacja masywnego krwotoku z zewnętrznym źródłem krwi",
-            "Przegubowa konstrukcja o budowie i rozkładzie masy zbliżonych do ludzkich",
-            "Możliwość wkłuć dożylnych na przedramionach i grzbietach dłoni",
-            "Widoczny w kamerach termowizyjnych (FLIR / IR)",
-            "Zaprojektowany do pracy w trudnych warunkach polowych",
-        ],
-        "specs": [
-            ("Wzrost", "180 cm"),
-            ("Masa", "50 / 60 / 70 / 80 kg (na zamówienie 40–90 kg)"),
-            ("Zakres temperatur pracy", "od −30°C do +70°C"),
-            ("Materiał", "gruba, ekologiczna skóra, trwałe elementy silikonowe"),
-            ("W zestawie", "umundurowanie M90, buty na stałe, butelka i przewód przyłączeniowy o długości 1 m"),
-        ],
-        "use": "Szkolenia wojskowe i z medycyny taktycznej: masywne krwotoki i amputacje urazowe w warunkach polowych.",
-    },
-    {
-        "slug": "manekin-pro",
-        "name": "Manekin ratowniczy PRO",
-        "short": "Uniwersalny manekin urazowy z otwartym złamaniem kości udowej — realistyczna masa, przeguby i opcjonalne moduły rozbudowy.",
-        "features": [
-            "Realistyczna masa i opór — zachowuje się jak osoba nieprzytomna",
-            "Otwarte złamanie kości udowej z możliwością podłączenia zewnętrznego źródła krwi",
-            "Miejsca do wkłuć dożylnych na przedramionach i grzbietach dłoni",
-            "Widoczny w kamerach termowizyjnych (FLIR / IR)",
-            "Moduły opcjonalne: odgłosy oddechu i obustronne tętno, rana postrzałowa pachwiny, rana cięta ramienia, adapter dróg oddechowych",
-        ],
-        "specs": [
-            ("Wzrost", "180 cm"),
-            ("Masa", "50 / 60 / 70 / 80 kg (na zamówienie 40–90 kg)"),
-            ("Zakres temperatur pracy", "od −30°C do +70°C"),
-            ("Materiał", "gruba, ekologiczna skóra, trwałe elementy silikonowe"),
-            ("W zestawie", "odzież taktyczna M90, buty zamocowane na stałe"),
-        ],
-        "use": "Ratownictwo polowe, taktyczna opieka nad poszkodowanym, ćwiczenia ewakuacji i transportu — straż pożarna, wojsko, ratownictwo medyczne.",
-    },
-    {
-        "slug": "manekin-standard",
-        "name": "Manekin ratowniczy Standard",
-        "short": "Klasyczny, niezwykle wytrzymały manekin ewakuacyjny do ćwiczeń w dymie, wysokiej temperaturze i na wodzie. Wersja dorosła i dziecięca.",
-        "features": [
-            "Przegubowy, o budowie i rozkładzie masy zbliżonych do ludzkich",
-            "Zachowuje się jak osoba nieprzytomna",
-            "Bardzo dobrze widoczny w kamerach termowizyjnych (FLIR / IR)",
-            "Wytrzymuje bardzo wysokie temperatury — testy ogniowe wg EN ISO 6941 i FAR 25.853b, certyfikat TÜV",
-            "Gruba, ekologiczna skóra, podwójne szwy i wzmocnione punkty przeciążeń",
-            "W zestawie kombinezon ochronny i buty na stałe",
-        ],
-        "specs": [
-            ("Wersja dorosła (nr art. 15-9181)", "wzrost 180 cm; masa 50 / 60 / 70 / 80 kg (na zamówienie 40–90 kg); kolor czarny"),
-            ("Wersja dziecięca (nr art. 15-9183)", "wzrost 100 cm; masa 15 kg — odpowiednik ok. 3-letniego dziecka; kolor czarny"),
-            ("Akcesoria", "torba transportowa ze wzmocnionego PVC (nr art. 15-5150)"),
-        ],
-        "use": "Przeszukiwanie pomieszczeń w dymie i wysokiej temperaturze, ratownictwo wodne, wypadki komunikacyjne (ewakuacja i stabilizacja), ćwiczenia z termowizją, ewakuacja budynków, ratownictwo wysokościowe, nauka technik podnoszenia pacjentów.",
-    },
-    {
-        "slug": "symulatory-ran",
-        "name": "Symulatory ran",
-        "short": "Bardzo realistyczne symulatory obrażeń do nauki kontroli krwotoków — staza, tamponada rany (packing), opatrunek uciskowy. Jasny i ciemny odcień skóry.",
-        "features": [
-            "Zaawansowany materiał odwzorowuje opór i sprężystość tkanek miękkich",
-            "Realistyczny kształt ran: nieregularne kanały i ukryte punkty krwawienia",
-            "Złączki 6 mm do podłączenia zewnętrznego źródła krwi",
-            "Trwały silikon przeznaczony do wielokrotnego użytku",
-            "Warianty: SRP Tourniquet Trainer (ramię z rozległą raną, 80 × 23 × 12 cm, nr art. 16-1010 / 16-1010-DK), symulator rany postrzałowej (15,3 × 12,5 × 8 cm, nr art. 16-1000 / 16-1000-DK), symulator rany kłutej (nr art. 16-1001 / 16-1001-DK), nakładki ran — otwarte złamanie uda (15-4100) i rana cięta (15-4101 / 15-4101-DK)",
-            "Akcesoria: krew symulacyjna (także zapachowa), strzykawki ciśnieniowe 2000 ml, butelki 1000 ml, przewody PVC 1–50 m, gaza do tamponady ran, stazy CAT Gen 7 i SAM XT",
-        ],
-        "specs": [
-            ("Odcienie skóry", "jasny i ciemny"),
-            ("Materiał", "trwały silikon o wysokiej odporności na wielokrotne użycie"),
-        ],
-        "use": "Kursy kontroli krwotoków (Stop the Bleed), szkolenia wojskowe, medyczne i służb ratowniczych.",
-    },
-    {
-        "slug": "manekin-rko",
-        "name": "Manekin ratowniczy z funkcją RKO",
-        "short": "Manekin terenowy, który łączy ćwiczenie ewakuacji z resuscytacją — zgodny z systemem ShockLink™ do ćwiczeń z prawdziwym defibrylatorem.",
-        "features": [
-            "Wbudowana funkcja do ćwiczenia RKO wysokiej jakości (uciśnięcia i wentylacja)",
-            "Przegubowy i wyważony jak prawdziwy człowiek; zachowuje się jak osoba nieprzytomna",
-            "Zgodność z ShockLink™ — bezpieczny trening z użyciem prawdziwego defibrylatora",
-            "Certyfikat TÜV, podwójne szwy, wzmocnione punkty przeciążeń",
-            "Model 15-9181HLRI dodatkowo: intubacja przez usta i nos, wymienne oczy o różnej wielkości źrenic (NSN 6910-64-000-7335)",
-        ],
-        "specs": [
-            ("Wzrost", "ok. 180 cm"),
-            ("Masa", "ok. 45 kg"),
-            ("Modele", "15-9181HLR (RKO) oraz 15-9181HLRI (RKO + intubacja)"),
-            ("Materiał", "gruba, ekologiczna skóra"),
-            ("W zestawie", "kombinezon ochronny i buty na stałe"),
-            ("Opcje", "ramiona do wkłuć dożylnych, system ShockLink™"),
-        ],
-        "use": "Ćwiczenia łączące ewakuację poszkodowanego z natychmiastową resuscytacją — straż pożarna, ratownictwo medyczne, zakłady przemysłowe.",
-    },
-    {
-        "slug": "manekin-wodny-rko",
-        "name": "Manekin do ratownictwa wodnego z funkcją RKO",
-        "short": "Umożliwia wdechy ratownicze i uciśnięcia klatki piersiowej bezpośrednio w środowisku wodnym. Realistyczna pozycja pływania.",
-        "features": [
-            "Wentylacja i uciśnięcia klatki piersiowej możliwe w wodzie",
-            "Przegubowa konstrukcja — zachowuje się jak osoba nieprzytomna",
-            "Realistyczne unoszenie klatki piersiowej przy wdechach",
-            "Realistyczna pozycja pływania na powierzchni wody",
-            "Wymienne drogi oddechowe/płuca i część twarzowa",
-            "Odblaski z przodu i z tyłu, zaczep (D-ring) na nodze do asekuracji na wodzie płynącej",
-        ],
-        "specs": [
-            ("Długość", "180 cm"),
-            ("Masa", "50 kg (40 kg na sucho)"),
-            ("Materiał", "wzmocnione PVC, podwójne szwy"),
-            ("Numery katalogowe", "nr art. 15-9161FH, NSN 6910-64-000-5406"),
-        ],
-        "use": "Ratownictwo wodne powierzchniowe i lodowe, szkolenia ratowników na basenach i kąpieliskach, ćwiczenia dekontaminacji.",
-    },
-    {
-        "slug": "manekiny-ratownictwa-wodnego",
-        "name": "Manekiny do ratownictwa wodnego",
-        "short": "Wariant pływający (dorosły) i tonący (dziecięcy) do ćwiczeń powierzchniowych, lodowych i nurkowych.",
-        "features": [
-            "Model dorosły pływający (nr art. 15-9161F): 180 cm, ok. 50 kg (40 kg na sucho), czarny z żółtą głową, realistyczna pozycja pływania, możliwość nagrzania do 65°C do ćwiczeń z termowizją, punkty kotwiczenia na wodzie płynącej",
-            "Model dziecięcy tonący (nr art. 15-9161SB): ok. 100 cm, 20 kg (18 kg na sucho), żółty, przeznaczony do opadania na dno — ratownictwo nurkowe i baseny",
-            "Oba modele: przegubowa konstrukcja, podwójne szwy, wzmocnione punkty przeciążeń, odblaski z przodu i z tyłu",
-        ],
-        "specs": [
-            ("Materiał", "wzmocnione (pancerne) PVC"),
-            ("Akcesoria", "torba transportowo-magazynowa ze wzmocnionego PVC (nr art. 15-5150)"),
-        ],
-        "use": "Ratownictwo wodne i lodowe, ćwiczenia powierzchniowe, ratownictwo nurkowe, szkolenia ratowników basenowych.",
-    },
-    {
-        "slug": "manekin-bariatryczny",
-        "name": "Manekin bariatryczny",
-        "short": "Manekin o masie 100–160 kg do nauki technik podnoszenia i ewakuacji osób o dużej masie ciała.",
-        "features": [
-            "Przegubowy, o budowie i rozkładzie masy zbliżonych do ludzkich",
-            "Zachowuje się jak osoba nieprzytomna",
-            "Gruba, ekologiczna skóra; podwójne szwy i wzmocnione punkty przeciążeń",
-            "Odporny na bardzo wysokie temperatury — testy ogniowe EN ISO 6941 i FAR 25.853b, certyfikat TÜV",
-        ],
-        "specs": [
-            ("Nr art.", "15-9171"),
-            ("Wzrost", "ok. 180 cm"),
-            ("Masa", "100–160 kg (do wyboru)"),
-            ("Kolor", "czarny lub naturalna skóra"),
-            ("W zestawie", "spodnie, koszula, buty na stałe"),
-        ],
-        "use": "Nauka ergonomii i technik podnoszenia, ewakuacja osób bariatrycznych — straż pożarna, ratownictwo medyczne, szpitale i opieka zdrowotna.",
-    },
-    {
-        "slug": "manekiny-pozarowe",
-        "name": "Manekiny pożarowe",
-        "short": "Manekiny i akcesoria do ćwiczeń gaszenia odzieży palącej się na człowieku — wielokrotnego użytku, bez substancji toksycznych.",
-        "features": [
-            "SRP Manekin pożarowy (nr art. 15-9281): ok. 150 cm, ok. 10 kg; tkanina ognioodporna, przód wzmocniony podwójną warstwą z chemicznie utwardzanego włókna szklanego typu E, wodoodporny tył, niepalne wypełnienie",
-            "SRP Poduszka pożarowa (nr art. 15-9982): ok. 50 × 50 cm (możliwe inne wymiary), ok. 2 kg, laminowana tkanina z włókna szklanego",
-            "Koce gaśnicze (nr art. 15-9289): 120 × 180 cm, większe na zamówienie (do 54 m²)",
-            "Torba transportowa (nr art. 15-9281B)",
-            "Bez substancji toksycznych i metali ciężkich; konstrukcja do wielokrotnych podpaleń w warunkach kontrolowanych",
-        ],
-        "specs": [
-            ("Rozpalanie", "na zewnątrz: 50% podpałki w płynie i 50% denaturatu; w pomieszczeniach: sam denaturat"),
-        ],
-        "use": "Ćwiczenia gaszenia płonącej odzieży na człowieku metodą tłumienia — straż pożarna, przemysł, ośrodki szkoleniowe.",
-    },
-    {
-        "slug": "symulacja-medyczna",
-        "name": "Symulacja medyczna",
-        "short": "Trenażery procedur: wkłucia dożylne i odbarczanie odmy prężnej.",
-        "features": [
-            "SRP PVK Patch (nr art. 16-1300): wielorazowa silikonowa nakładka do nauki kaniulacji żył obwodowych; 10 × 7 cm; zintegrowana sztuczna żyła z ochroną przed przekłuciem; paski rzepowe do montażu na ramieniu lub manekinie; w zestawie strzykawka 10 ml; silikon klasy medycznej",
-            "SRP TraumaThorax Box (nr art. 16-1400): trenażer odbarczania odmy (odbarczenie igłowe / torakostomia); 17 × 12 × 11 cm; słyszalny syk powietrza przy poprawnym wykonaniu; szybki reset zwykłym balonem; w zestawie moduł klatki piersiowej i 15 balonów",
-            "Moduły Thorax, 3 szt. (nr art. 16-1401): wymienne moduły silikonowe z wbudowanymi żebrami — palpacyjne wyznaczanie miejsca wkłucia",
-        ],
-        "specs": [
-            ("Produkcja", "Szwecja"),
-        ],
-        "use": "Szkolenia z medycyny przedszpitalnej i klinicznej, cywilne i wojskowe — nauka wkłuć obwodowych i odbarczania odmy prężnej.",
-    },
-    {
-        "slug": "tactical-trauma-leg",
-        "name": "Tactical Trauma Leg — noga urazowa",
-        "nowosc": True,
-        "film": "https://www.srp.se/files/produkter/srskadesimulatorer/srptacticaltraumaleg.mp4", "film_mb": 341,
-        "short": "Noga z amputacją urazową i postrzałem na wylot — staza, packing i tamowanie krwotoku na jednym stanowisku.",
-        "features": [
-            "Dwa urazy: rozległa amputacja urazowa oraz postrzał na wylot (rana wlotowa i wylotowa, pocisk kal. 7,62 mm)",
-            "Ćwiczenia: założenie stazy taktycznej, zaopatrzenie rany amputacyjnej, packing i tamponada",
-            "Tamowanie z użyciem cewnika w ranie wlotowej, wylotowej i na widocznych naczyniach",
-            "Konwersja stazy po zaopatrzeniu rany — gdy pozwala na to protokół",
-            "Przyłącze zewnętrznego źródła krwi; strzykawka ciśnieniowa 2000 ml w zestawie",
-            "Solidny metalowy stojak — stabilne stanowisko i dobry dostęp do ran",
-        ],
-        "specs": [
-            ("Nr art.", "16-1015"),
-            ("Wymiary", "długość 52 cm, szerokość ze stojakiem 30 cm, wysokość 21 cm"),
-            ("Masa", "9,3 kg"),
-            ("Gwarancja", "12 miesięcy"),
-            ("Produkcja", "Szwecja"),
-        ],
-        "use": "Kursy tamowania krwotoków, wojskowa medycyna taktyczna i cywilna opieka przedszpitalna.",
-    },
-    {
-        "slug": "surgical-skin-trainer",
-        "name": "Surgical Skin Trainer — trenażer szycia ran",
-        "film": "https://www.srp.se/files/produkter/ovriga/srpsurgicalskintrainer.mp4", "film_mb": 159,
-        "short": "Elastyczna skóra bez lateksu do nauki szycia i zakładania zszywek — z uchwytem w zestawie.",
-        "features": [
-            "Samodzielnie wykonujesz nacięcia, a potem zamykasz ranę szwami lub staplerem",
-            "Elastyczność zbliżona do ludzkiej skóry",
-            "Bez lateksu",
-            "Uchwyt stabilizujący w zestawie",
-            "Wymienną skórę (Surgical Skin Pad, nr art. 16-1416) można dokupić osobno",
-        ],
-        "specs": [
-            ("Nr art.", "16-1415 (z uchwytem), 16-1416 (sama skóra)"),
-            ("Wymiary", "13 × 7 × 1,5 cm"),
-            ("Produkcja", "Szwecja"),
-        ],
-        "use": "Nauka i doskonalenie szycia ran oraz zakładania zszywek.",
-    },
-    {
-        "slug": "pozostale-produkty",
-        "name": "Pozostałe produkty",
-        "short": "Akcesoria i pozostałe pozycje: krew symulacyjna, stazy, materiały do packingu, torby transportowe oraz produkty partnerów.",
-        "features": [
-            "Krew symulacyjna — standardowa i zapachowa",
-            "Stazy taktyczne CAT Gen 7 i SAM XT",
-            "Gaza do tamponady ran, strzykawki ciśnieniowe, butelki, przewody PVC",
-            "SRP Training Lubricant 250 ml — środek poślizgowy do dróg oddechowych manekinów PRO ELITE",
-            "Części do manekina wodnego z RKO: płuca z drogami oddechowymi i twarz",
-            "Torby transportowe i magazynowe ze wzmocnionego PVC",
-            "Produkty firm partnerskich z zakresu symulacji medycznej i defibrylacji — zapytaj o dostępność w Polsce",
-        ],
-        "specs": [],
-        "use": "Uzupełnienie wyposażenia ośrodków szkoleniowych i instruktorów.",
-    },
-]
+PRODUCTS = sorted(wczytaj_folder("produkty"), key=lambda p: p["kolejnosc"])
+for _p in PRODUCTS:
+    _p["slug"] = _p["_plik"]   # adres strony = nazwa pliku; nie zmieniać (linki, zdjęcia, cennik)
+    _p["specs"] = [(x["nazwa"], x["wartosc"]) for x in _p.get("specs") or []]
 
 # ---------------------------------------------------------------- serie (filtr w katalogu)
 # (id w adresie ?seria=, nazwa, opis na kaflu, slug produktu — z niego bierzemy zdjęcie kafla)
-SERIE = [
-    ("elite", "Seria ELITE", "Drogi oddechowe, tętno, dźwięki i trzy krwawiące rany.", "manekin-pro-elite-military"),
-    ("pro", "Seria PRO", "Manekiny urazowe do tamowania krwotoków i ćwiczeń w terenie.", "manekin-pro-military"),
-    ("wodne", "Ratownictwo wodne", "Manekiny pływające, tonące i do RKO w wodzie.", "manekiny-ratownictwa-wodnego"),
-    ("ewakuacja", "Ewakuacja, RKO i pożar", "Dym, ogień, transport i resuscytacja.", "manekin-rko"),
-    ("trenazery", "Trenażery ran i medyczne", "Staza, packing, wkłucia, odbarczanie odmy.", "symulatory-ran"),
-    ("akcesoria", "Akcesoria", "Krew symulacyjna, stazy, torby i materiały.", "pozostale-produkty"),
-]
+SERIE = [(x["id"], x["nazwa"], x["opis"], x["zdjecie"]) for x in wczytaj("serie")["serie"]]
 SERIA_NAZWY = {sid: nazwa for sid, nazwa, _, _ in SERIE}
 
-# slug -> (seria, krótkie fakty na karcie)
-KARTY = {
-    "manekin-pro-elite-military": ("elite", ["Drogi oddechowe", "Tętno i dźwięki", "3 rany"]),
-    "manekin-pro-elite": ("elite", ["Drogi oddechowe", "Wkłucia obwodowe", "3 rany"]),
-    "thorax-trauma-chest": ("elite", ["Do PRO ELITE", "Odłamek lub rana kłuta", "Krew i powietrze"]),
-    "manekin-pro-military": ("pro", ["Amputacja urazowa", "Wkłucia obwodowe", "180 cm"]),
-    "manekin-pro": ("pro", ["Złamanie uda", "Wkłucia obwodowe", "Moduły opcjonalne"]),
-    "manekin-standard": ("ewakuacja", ["Dorosły i dziecko", "Ogień i dym", "TÜV"]),
-    "manekin-rko": ("ewakuacja", ["RKO i wentylacja", "ShockLink™", "ok. 45 kg"]),
-    "manekin-wodny-rko": ("wodne", ["RKO w wodzie", "180 cm", "50 kg"]),
-    "manekiny-ratownictwa-wodnego": ("wodne", ["Pływający i tonący", "Dorosły i dziecko"]),
-    "manekin-bariatryczny": ("ewakuacja", ["100–160 kg", "TÜV"]),
-    "manekiny-pozarowe": ("ewakuacja", ["Gaszenie odzieży", "Wielokrotnego użytku"]),
-    "symulatory-ran": ("trenazery", ["Staza i packing", "Dwa odcienie skóry"]),
-    "symulacja-medyczna": ("trenazery", ["Wkłucia obwodowe", "Odbarczanie odmy"]),
-    "tactical-trauma-leg": ("trenazery", ["Amputacja i postrzał", "Staza i packing", "9,3 kg"]),
-    "surgical-skin-trainer": ("trenazery", ["Szwy i zszywki", "Bez lateksu"]),
-    "pozostale-produkty": ("akcesoria", ["Krew symulacyjna", "Stazy", "Torby"]),
-}
 for _p in PRODUCTS:
-    _p["seria"], _p["fakty"] = KARTY[_p["slug"]]
+    if _p["seria"] not in SERIA_NAZWY:
+        raise SystemExit(f"BŁĄD: produkt {_p['slug']} ma nieznaną serię „{_p['seria']}”.")
 
 # ---------------------------------------------------------------- zdjęcia w jednym rozmiarze (zdjecia.py)
 def load_zdjecia():
@@ -481,56 +244,14 @@ ICO_FIRST_AID = """<svg viewBox="0 0 48 48" role="img" aria-label="Pierwsza pomo
 ICO_INSTRUCTOR = """<svg viewBox="0 0 48 48" role="img" aria-label="Kursy instruktorskie"><rect width="48" height="48" rx="8" fill="#0057a8"/><path d="M24 12 4 20l20 8 14-5.6V31h4v-9.4z" fill="#fff"/><path d="M14 27.8V34c0 2.8 4.5 5 10 5s10-2.2 10-5v-6.2l-10 4z" fill="#fff"/></svg>"""
 ICO_TECC = """<svg viewBox="0 0 48 48" role="img" aria-label="TECC"><rect width="48" height="48" rx="8" fill="#3d4a3a"/><path d="M24 6l14 5v11c0 9-6 16.4-14 20C16 38.4 10 31 10 22V11z" fill="#fff"/><path d="M21 16h6v5h5v6h-5v5h-6v-5h-5v-6h5z" fill="#3d4a3a"/></svg>"""
 
-COURSES = [
-    (ICO_STOP_BLEED, "Stop the Bleed — zatrzymaj krwotok", "Międzynarodowo certyfikowany kurs kontroli krwotoków: staza, packing rany, opatrunek uciskowy. Zajęcia na realistycznych symulatorach ran SRP."),
-    (ICO_AED, "RKO u dorosłych", "Podstawowa resuscytacja krążeniowo-oddechowa z użyciem AED."),
-    (ICO_STAR_LIFE, "RKO dla służb i personelu interwencyjnego", "Rozszerzony program dla strażaków, policjantów i ratowników — praca w zespole, scenariusze."),
-    (ICO_TECC, "TECC — taktyczna opieka nad poszkodowanym", "Tactical Emergency Casualty Care: postępowanie z poszkodowanym urazowym w warunkach zagrożenia — dla służb mundurowych i zespołów interwencyjnych. Prowadzą instruktorzy z certyfikatem TECC."),
-    (ICO_CHILD, "RKO u dzieci i wypadki z udziałem dzieci", "Resuscytacja niemowląt i dzieci, postępowanie przy zadławieniu i najczęstszych urazach."),
-    (ICO_FIRST_AID, "Pierwsza pomoc S-XABCDE", "Uporządkowane badanie i zaopatrywanie poszkodowanego według schematu XABCDE."),
-    (ICO_INSTRUCTOR, "Kursy instruktorskie", "Przygotowanie instruktorów RKO (dorośli / dzieci / służby) i pierwszej pomocy — prowadzone przez certyfikowanych wykładowców z doświadczeniem operacyjnym."),
-]
+IKONY = {"stop_bleed": ICO_STOP_BLEED, "aed": ICO_AED, "star_life": ICO_STAR_LIFE, "tecc": ICO_TECC,
+         "child": ICO_CHILD, "first_aid": ICO_FIRST_AID, "instructor": ICO_INSTRUCTOR}
+COURSES = [(IKONY.get(x.get("ikona"), ICO_FIRST_AID), x["nazwa"], x["opis"]) for x in wczytaj("szkolenia")["kursy"]]
 
 # ---------------------------------------------------------------- branże (B2B)
-SEGMENTS = [
-    {
-        "anchor": "straz-pozarna",
-        "name": "Straż pożarna (PSP i OSP)",
-        "desc": "Przeszukiwanie pomieszczeń w dymie i wysokiej temperaturze, ćwiczenia z termowizją, ewakuacja z budynków i wysokości, wypadki komunikacyjne, gaszenie odzieży palącej się na człowieku.",
-        "products": ["manekin-standard", "manekin-rko", "manekiny-pozarowe", "manekin-bariatryczny"],
-    },
-    {
-        "anchor": "wojsko",
-        "name": "Wojsko i obrona",
-        "desc": "Taktyczna opieka nad poszkodowanym (TCCC), masywne krwotoki i amputacje urazowe, drogi oddechowe w warunkach polowych. Wybrane produkty mają numery magazynowe NATO (NSN), a manekiny linii PRO — umundurowanie M90.",
-        "products": ["manekin-pro-elite-military", "manekin-pro-military", "tactical-trauma-leg", "thorax-trauma-chest",
-                     "symulatory-ran", "symulacja-medyczna"],
-    },
-    {
-        "anchor": "ratownictwo-medyczne",
-        "name": "Ratownictwo medyczne i szpitale",
-        "desc": "RKO z defibrylatorem (ShockLink™), zabezpieczanie dróg oddechowych, wkłucia obwodowe, odbarczanie odmy, ergonomia podnoszenia pacjentów — także bariatrycznych.",
-        "products": ["manekin-rko", "manekin-pro-elite", "symulacja-medyczna", "manekin-bariatryczny"],
-    },
-    {
-        "anchor": "ratownictwo-wodne",
-        "name": "Ratownictwo wodne (WOPR, baseny)",
-        "desc": "Ratownictwo powierzchniowe i lodowe, ratownictwo nurkowe (wariant tonący), RKO bezpośrednio w wodzie, ćwiczenia na wodzie płynącej.",
-        "products": ["manekiny-ratownictwa-wodnego", "manekin-wodny-rko", "manekin-standard"],
-    },
-    {
-        "anchor": "przemysl-bhp",
-        "name": "Przemysł i służby BHP",
-        "desc": "Zakładowe służby ratownicze i ewakuacyjne: ćwiczenia ewakuacji hal i biurowców, pierwsza pomoc, gaszenie odzieży, scenariusze wypadków przy pracy.",
-        "products": ["manekin-standard", "manekiny-pozarowe", "manekin-rko", "symulatory-ran"],
-    },
-    {
-        "anchor": "edukacja",
-        "name": "Uczelnie i ośrodki szkoleniowe",
-        "desc": "Symulacja medyczna, kursy pierwszej pomocy i kwalifikowanej pierwszej pomocy, kursy instruktorskie — sprzęt odporny na codzienną, intensywną eksploatację.",
-        "products": ["symulacja-medyczna", "symulatory-ran", "manekin-pro", "manekin-rko"],
-    },
-]
+SEGMENTS = wczytaj("branze")["branze"]
+for _s in SEGMENTS:
+    _s["products"] = [x for x in _s["products"] if x in {p["slug"] for p in PRODUCTS}]
 
 # ---------------------------------------------------------------- porównanie modeli
 # kolumny: PRO ELITE MILITARY | PRO ELITE | PRO MILITARY | PRO | Standard | z funkcją RKO
@@ -542,137 +263,15 @@ COMPARE_COLS = [
     ("manekin-standard", "Standard"),
     ("manekin-rko", "z funkcją RKO"),
 ]
-COMPARE_ROWS = [
-    ("Wzrost", ["180 cm", "180 cm", "180 cm", "180 cm", "180 cm (dziecięcy 100 cm)", "ok. 180 cm"]),
-    ("Masa", ["50–80 kg (40–90 na zam.)", "50–80 kg (40–90 na zam.)", "50–80 kg (40–90 na zam.)", "50–80 kg (40–90 na zam.)", "50–80 kg / dziecięcy 15 kg", "ok. 45 kg"]),
-    ("Rany krwawiące (zewn. źródło krwi)", ["3 (amputacja, postrzał, cięta)", "3 (złamanie uda, postrzał, cięta)", "1 (amputacja urazowa)", "1 (złamanie uda) + moduły opcjonalne", "—", "—"]),
-    ("Drogi oddechowe / intubacja", ["tak — pełny symulator", "tak — pełny symulator", "—", "adapter opcjonalny", "—", "model 15-9181HLRI: intubacja"]),
-    ("Regulowane tętno (0/70/120)", ["tak, obie ręce", "tak, obie ręce", "—", "moduł opcjonalny", "—", "—"]),
-    ("Głośnik (oddech, scenariusz)", ["tak", "tak", "—", "moduł opcjonalny", "—", "—"]),
-    ("Wkłucia obwodowe (PVK)", ["tak", "tak", "tak", "tak", "—", "ramiona opcjonalne"]),
-    ("Funkcja RKO / defibrylacja", ["—", "—", "—", "—", "—", "tak, zgodny z ShockLink™"]),
-    ("Termowizja FLIR / IR", ["tak", "tak", "tak", "tak", "tak", "tak"]),
-    ("Testy ogniowe / TÜV", ["—", "—", "—", "—", "EN ISO 6941, FAR 25.853b, TÜV", "TÜV"]),
-    ("Typowe zastosowanie", ["TCCC, wojsko, medycyna taktyczna", "służby ratownicze, medycyna, wojsko", "pole walki, masywne krwotoki", "ratownictwo polowe, ewakuacja", "dym, ogień, woda, ewakuacja", "ewakuacja + resuscytacja"]),
-]
+COMPARE_ROWS = [(x["cecha"], [x.get(c[0]) or "—" for c in COMPARE_COLS]) for x in wczytaj("porownanie")["wiersze"]]
 
 # ---------------------------------------------------------------- FAQ (B2B)
-FAQS = [
-    ("Jaki jest czas realizacji zamówienia?",
-     "Produkty SRP są wykonywane ręcznie w Szwecji, dlatego termin zależy od konfiguracji i wielkości zamówienia — zwykle kilka tygodni. W ofertach i postępowaniach przetargowych podajemy wiążący termin dostawy."),
-    ("Czy można zamówić nietypową konfigurację?",
-     "Tak. Na zamówienie dostępne są manekiny o masie 40–90 kg, symulatory ran w jasnym i ciemnym odcieniu skóry, a manekin bariatryczny w zakresie 100–160 kg. Dobierzemy konfigurację pod Wasze scenariusze ćwiczeń."),
-    ("Jak wygląda gwarancja i serwis?",
-     "Manekiny ratownicze objęte są 12-miesięczną gwarancją na wady produkcyjne, a wybrane produkty dłuższą — do 20 lat. Zapewniamy obsługę serwisową i części na terenie Polski oraz naprawy pogwarancyjne."),
-    ("Czy pomagacie przy zamówieniach publicznych?",
-     "Tak — przygotowujemy opisy przedmiotu zamówienia z parametrami technicznymi, dostarczamy certyfikaty (TÜV, testy ogniowe EN ISO 6941 / FAR 25.853b) i utrzymujemy warunki oferty w okresie związania ofertą. Zobacz sekcję „Zamówienia publiczne”."),
-    ("Czy można zobaczyć i przetestować produkty przed zakupem?",
-     "Tak. Zaczynamy od 30-minutowej rozmowy o produkcie (online lub telefonicznie), podczas której omawiamy filmy instruktażowe. Pokaz na żywo w siedzibie klienta — manekin do wzięcia do ręki i sprawdzenia na własnych noszach — organizujemy na życzenie, gdy egzemplarz demonstracyjny jest dostępny. Możliwe są też testy sprzętu przed większym zamówieniem."),
-    ("Czy oferujecie leasing lub najem?",
-     "O raty, leasing lub najem długoterminowy zapytaj przy wycenie. Możliwe warianty zależą od partnera finansowego i wartości zamówienia."),
-    ("Czy do sprzętu można dokupić szkolenie wdrożeniowe?",
-     "Tak — najczęściej wybierany wariant to pakiet: sprzęt + szkolenie instruktorów klienta z jego wykorzystania w scenariuszach. Szkolenia prowadzą certyfikowani instruktorzy z doświadczeniem operacyjnym."),
-    ("Czy produkty mają numery magazynowe NATO (NSN)?",
-     "Wybrane produkty tak, m.in. manekin z funkcją RKO i intubacją (NSN 6910-64-000-7335) oraz manekin wodny z RKO (NSN 6910-64-000-5406). Producent posiada kod NCAGE: AE82N."),
-]
+FAQS = [(x["pytanie"], x["odpowiedz"]) for x in wczytaj("faq")["pytania"]]
 
 # ---------------------------------------------------------------- strefa wiedzy
-ARTICLES = [
-    {
-        "slug": "jak-wybrac-manekin-ratowniczy",
-        "title": "Jak wybrać manekin ratowniczy? Przewodnik dla jednostek i ośrodków",
-        "seo_title": "Jak wybrać manekin ratowniczy? Przewodnik",
-        "desc": "Pięć pytań przed zakupem manekina ratowniczego: scenariusze, masa, środowisko (woda, ogień), "
-                "trwałość i akcesoria. Przewodnik dla jednostek i ośrodków.",
-        "lead": "Zakup manekina to inwestycja na lata intensywnej eksploatacji. Oto pięć pytań, które warto sobie zadać przed wyborem modelu — zanim porównacie ceny.",
-        "body": """
-<h3>1. Do jakich scenariuszy będzie służył?</h3>
-<p>Inny sprzęt jest potrzebny do przeszukiwania zadymionych pomieszczeń, inny do taktycznej opieki nad
-poszkodowanym, a jeszcze inny do resuscytacji. Jeśli trenujecie głównie ewakuację — kluczowa jest
-realistyczna masa, przeguby i wytrzymałość (model Standard). Jeśli scenariusze medyczne — funkcje
-takie jak drogi oddechowe, tętno i krwawiące rany (linia PRO / PRO ELITE).</p>
-<h3>2. Jaka masa?</h3>
-<p>Realizm rośnie z masą, ale rośnie też obciążenie ćwiczących. W praktyce jednostki wybierają
-60–70 kg do ćwiczeń zespołowych, a 80 kg do egzaminów i selekcji. Masy niestandardowe (40–90 kg)
-dostępne są na zamówienie — warto dobrać je do rzeczywistych procedur, np. pracy w rocie.</p>
-<h3>3. W jakim środowisku?</h3>
-<p>Do wody przeznaczone są wyłącznie modele ze wzmocnionego PVC (pływające lub tonące). Do ćwiczeń
-z ogniem i wysoką temperaturą — modele po testach ogniowych (EN ISO 6941, FAR 25.853b, certyfikat TÜV).
-Manekiny skórzane sprawdzą się wszędzie tam, gdzie liczy się realizm dotyku i termowizja.</p>
-<h3>4. Ile wytrzyma?</h3>
-<p>W kalkulacji opłacalności liczy się nie cena zakupu, lecz koszt jednego ćwiczenia. Ręcznie szyte
-manekiny z grubej skóry, z podwójnymi szwami i wzmocnionymi punktami przeciążeń, pracują w jednostkach
-codziennie przez wiele lat — a serwis i części dostępne są w Polsce.</p>
-<h3>5. Co poza manekinem?</h3>
-<p>Zaplanujcie od razu akcesoria: torbę transportową, krew symulacyjną i materiały do packingu przy
-scenariuszach urazowych, a przy resuscytacji — system ShockLink™ do ćwiczeń z prawdziwym
-defibrylatorem. Pakiet sprzęt + szkolenie wdrożeniowe pozwala od razu w pełni wykorzystać sprzęt.</p>
-<p><strong>Nie wiesz, który model wybrać?</strong> Zobacz <a href="../porownanie-manekinow.html">porównanie
-modeli</a> albo <a href="../zapytanie-ofertowe.html?rozmowa=1">umów rozmowę o produkcie</a> — doradzimy konfigurację pod Wasze scenariusze.</p>
-""",
-    },
-    {
-        "slug": "scenariusze-cwiczen-z-manekinem",
-        "title": "6 scenariuszy ćwiczeń, dzięki którym w pełni wykorzystasz manekin ratowniczy",
-        "seo_title": "6 scenariuszy ćwiczeń z manekinem ratowniczym",
-        "desc": "Sześć scenariuszy ćwiczeń z manekinem ratowniczym: przeszukiwanie z termowizją, ewakuacja "
-                "z wysokości, wypadek drogowy, RKO, kąpielisko i zdarzenie masowe.",
-        "lead": "Manekin to nie rekwizyt do przenoszenia z punktu A do B. Dobrze zaprojektowany scenariusz zmienia go w pełnoprawnego „poszkodowanego”. Sześć sprawdzonych pomysłów.",
-        "body": """
-<h3>1. Przeszukiwanie w zerowej widoczności z termowizją</h3>
-<p>Manekin skórzany bardzo dobrze odwzorowuje sygnaturę cieplną człowieka w kamerze FLIR. Ukryjcie go
-w zadymionym pomieszczeniu w nietypowej pozycji (za drzwiami, pod oknem) i ćwiczcie systematykę
-przeszukiwania oraz komunikację roty.</p>
-<h3>2. Ewakuacja z wysokości</h3>
-<p>Pełna masa i ruchome przeguby wymuszają poprawną pracę z noszami, trójkątem ewakuacyjnym
-i technikami linowymi — błędy w mocowaniu widać natychmiast.</p>
-<h3>3. Wypadek komunikacyjny</h3>
-<p>Manekin w roli kierowcy: stabilizacja odcinka szyjnego kręgosłupa, wydobycie z pojazdu, przekazanie zespołowi
-medycznemu. Wariant zaawansowany: model PRO z krwawiącym złamaniem uda — priorytety się zmieniają.</p>
-<h3>4. Wydobycie + natychmiastowa resuscytacja</h3>
-<p>Model z funkcją RKO pozwala połączyć ewakuację z resuscytacją bez zmiany „poszkodowanego”:
-po wyniesieniu ze strefy zespół od razu przechodzi do uciśnięć i wentylacji, a z systemem ShockLink™ —
-do defibrylacji prawdziwym urządzeniem.</p>
-<h3>5. Kąpielisko / basen</h3>
-<p>Wariant tonący służy do ćwiczeń ratownictwa nurkowego, a pływający — powierzchniowego. Manekin wodny z RKO
-umożliwia wdechy ratownicze już w wodzie — najtrudniejszy i najczęściej pomijany element szkolenia.</p>
-<h3>6. Zdarzenie masowe w zakładzie pracy</h3>
-<p>Kilka manekinów + symulatory ran = segregacja medyczna (triage) pod presją czasu. Ukryte punkty krwawienia
-w symulatorach wymuszają pełne badanie urazowe, a nie „odhaczanie” poszkodowanych.</p>
-<p>Po każdym scenariuszu — krótki debriefing: co widzieliśmy, co zrobiliśmy, co zmieniamy. To tam
-powstaje realna wartość szkoleniowa. <a href="../szkolenia.html">Możemy poprowadzić takie ćwiczenia
-u Was</a> — z naszym sprzętem i instruktorami.</p>
-""",
-    },
-    {
-        "slug": "kontrola-krwotokow-stop-the-bleed",
-        "title": "Kontrola krwotoków: dlaczego „Stop the Bleed” powinno być standardem, nie dodatkiem",
-        "seo_title": "Stop the Bleed: kontrola krwotoków w szkoleniu",
-        "desc": "Dlaczego kontrola krwotoków powinna być standardem szkoleń: ucisk, opatrunek, staza, packing "
-                "rany. Jak zorganizować kurs Stop the Bleed z symulatorami ran.",
-        "lead": "Masywny krwotok potrafi zabić w kilka minut — zanim na miejsce dotrze zespół ratownictwa medycznego. Umiejętność jego zatrzymania to jedna z najcenniejszych w pierwszej pomocy.",
-        "body": """
-<h3>Trzy techniki, które ratują życie</h3>
-<p><strong>Ucisk bezpośredni</strong> — pierwsze i najczęściej wystarczające działanie.
-<strong>Opatrunek uciskowy</strong> — gdy trzeba zwolnić ręce. <strong>Staza taktyczna</strong> —
-przy masywnych krwotokach z kończyn; poprawne założenie stazy trwa chwilę, ale wymaga
-przećwiczenia w warunkach stresu. Do ran pachwiny i szyi pozostaje
-<strong>packing rany</strong> — technika, której nie da się nauczyć z prezentacji.</p>
-<h3>Dlaczego symulator, a nie „na sucho”?</h3>
-<p>Różnica między wiedzą a umiejętnością powstaje w rękach. Realistyczny symulator odwzorowuje opór
-tkanek, nieregularne kanały rany i ukryte punkty krwawienia — kursant czuje, kiedy packing jest
-skuteczny, bo krwawienie (z zewnętrznego źródła) naprawdę ustaje. To zupełnie inny poziom
-ćwiczenia niż zwijanie bandaża na zdrowym przedramieniu.</p>
-<h3>Jak zorganizować szkolenie w organizacji?</h3>
-<p>Optymalny format to 2–4 godziny w małych grupach, z rotacją na stanowiskach: staza, packing,
-opatrunek uciskowy. Sprzęt: symulatory ran (jasny i ciemny odcień skóry), stazy treningowe CAT/SAM,
-gaza do tamponady ran i krew symulacyjna. Kurs kończy się scenariuszem łączonym pod presją czasu.</p>
-<p>Prowadzimy <a href="../szkolenia.html">certyfikowane kursy Stop the Bleed</a> i dostarczamy
-<a href="../produkty/symulatory-ran.html">kompletne zestawy symulatorów</a> dla instruktorów
-i ośrodków szkoleniowych.</p>
-""",
-    },
-]
+ARTICLES = sorted(wczytaj_folder("artykuly"), key=lambda a: a.get("kolejnosc") or 0)
+for _a in ARTICLES:
+    _a["slug"] = _a["_plik"]
 
 # ---------------------------------------------------------------- opinie klientów
 # UWAGA: wpisuj wyłącznie PRAWDZIWE opinie za zgodą autora (fikcyjne recenzje to
@@ -719,6 +318,13 @@ def videos_for(prefix):
 
 def _size(f):
     return os.path.getsize(os.path.join(IMG_DIR, f))
+
+def zdjecie(sciezka, label, cls="ph", depth=0, thumb=True):
+    """zdjęcie wybrane w panelu (np. /img/home-05.jpg albo /img/card/<produkt>.jpg)"""
+    f = (sciezka or "").split("/img/")[-1]
+    if f.startswith("card/"):
+        f = os.path.splitext(f[5:])[0]
+    return pic(f, label, cls, depth=depth, thumb=thumb)
 
 def main_image(prefix):
     imgs = images_for(prefix)
@@ -1533,15 +1139,7 @@ def serie_kafle(depth=0, prefix="produkty/"):
                    f'<span class="stile-body"><strong>{esc(nazwa)}</strong><span>{esc(opis)}</span></span></a>')
     return '<div class="grid3">' + "".join(out) + "</div>"
 
-NAZWY_KROTKIE = {
-    "manekin-pro-elite-military": "PRO ELITE MILITARY", "manekin-pro-elite": "PRO ELITE",
-    "manekin-pro-military": "PRO MILITARY", "manekin-pro": "PRO", "manekin-standard": "manekin Standard",
-    "manekin-rko": "manekin z RKO", "manekin-wodny-rko": "wodny z RKO",
-    "manekiny-ratownictwa-wodnego": "pływający i tonący", "manekin-bariatryczny": "bariatryczny",
-    "manekiny-pozarowe": "pożarowe", "symulatory-ran": "symulatory ran", "symulacja-medyczna": "symulacja medyczna",
-    "tactical-trauma-leg": "noga urazowa", "thorax-trauma-chest": "moduł klatki piersiowej",
-    "surgical-skin-trainer": "trenażer szycia",
-}
+NAZWY_KROTKIE = {p["slug"]: p.get("nazwa_krotka") or p["name"] for p in PRODUCTS}
 
 def page_home():
     by_slug = {p["slug"]: p for p in PRODUCTS}
@@ -1550,7 +1148,7 @@ def page_home():
         f'<span>{esc(", ".join(NAZWY_KROTKIE[sl] for sl in s["products"][:3]))} →</span></a>'
         for s in SEGMENTS
     )
-    faqs = "\n".join(f'<details class="faq"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in FAQS[:4])
+    faqs = "\n".join(f'<details class="faq"><summary>{esc(q)}</summary><p>{fmt(a)}</p></details>' for q, a in FAQS[:4])
     # Meldunek pokazujemy dopiero od pierwszego prawdziwego wpisu (pusta sekcja w menu wyglądała jak błąd)
     deploys_html = render_meldunek(DEPLOYMENTS) if DEPLOYMENTS else ""
     quotes = ""
@@ -1558,10 +1156,7 @@ def page_home():
         quotes = ('<div class="grid3" style="margin-top:36px">' + "\n".join(
             f'<div class="quote"><p>„{esc(t)}”</p><div class="who">{esc(n)}<span>{esc(o)}</span></div></div>'
             for t, n, o in TESTIMONIALS) + "</div>")
-    press = [("home-10.jpg", "Dagens Nyheter — szkolenia z tamowania krwotoków"),
-             ("home-11.jpg", "Kongres strażaków francuskich, Tuluza 2023"),
-             ("home-12.jpg", "Targi Enforce Tac, Norymberga"),
-             ("home-09.png", "SRP należy do SOFF — zrzeszenia szwedzkich firm obronnych")]
+    press = [(z["zdjecie"].split("/img/")[-1], z["podpis"]) for z in STRONY["glowna"]["prasa"]]
     press_html = '<div class="press">' + "".join(
         f'<figure><img src="img/{f}" alt="{esc(c)}" loading="lazy" decoding="async"><figcaption>{esc(c)}</figcaption></figure>'
         for f, c in press if os.path.exists(os.path.join(IMG_DIR, f))) + "</div>"
@@ -1579,34 +1174,33 @@ def page_home():
         "contactPoint": {"@type": "ContactPoint", "telephone": PHONE.replace(" ", ""),
                           "email": EMAIL, "contactType": "sales", "availableLanguage": ["pl", "en"]},
     }, ensure_ascii=False)
+    g = STRONY["glowna"]
+    pasek = "\n".join(f"  <span>{fmt(x)}</span>" for x in g["pasek"])
+    liczby = "\n".join(f'      <div class="fact"><b>{fmt(x["liczba"])}</b><span>{fmt(x["opis"])}</span></div>' for x in g["liczby"])
+    kroki = "\n".join(f'''      <div class="step"><div class="no">{i:02d}</div><h3>{fmt(x["tytul"])}</h3>
+        <p>{fmt(x["opis"])}</p></div>''' for i, x in enumerate(g["kroki"], 1))
     body = f"""
 <script type="application/ld+json">{org_ld}</script>
 <div class="hero" {hero_bg}>
   <div class="wrap">
-    <h1 class="hero-title"><span class="disp">Szwedzkie <span class="solid">manekiny ratownicze</span> i symulatory ran</span>
-    <span class="kicker">— wyłączny dystrybutor w Polsce</span></h1>
-    <p class="sub">Przenieś swój trening ratowniczy na wyższy poziom</p>
-    <p>Ręcznie wykonywany w Szwecji sprzęt dla straży, wojska, ratownictwa medycznego i wodnego.
-    Ceny są jawne — zobacz cennik albo zapytaj o pakiet ze szkoleniem i dokumenty do przetargu.</p>
+    <h1 class="hero-title"><span class="disp">{T("glowna", "hero_tytul").replace("<strong>", '<span class="solid">').replace("</strong>", "</span>")}</span>
+    <span class="kicker">{T("glowna", "hero_dopisek")}</span></h1>
+    <p class="sub">{T("glowna", "hero_haslo")}</p>
+    <p>{T("glowna", "hero_opis")}</p>
     <div class="btns"><a class="btn solid" href="zapytanie-ofertowe.html?rozmowa=1">Umów rozmowę o produkcie <span class="arr">→</span></a>
     {btn("cennik.html", "Zobacz cennik")}</div>
   </div>
 </div>
 
 <div class="trustbar"><div class="wrap">
-  <span>🇸🇪 Made in Sweden — ręcznie od 2009</span>
-  <span>Certyfikat TÜV · testy ogniowe EN ISO 6941</span>
-  <span>Numery NSN i kod NCAGE</span>
-  <span>Serwis i części w Polsce</span>
-  <span>Wsparcie zamówień publicznych</span>
+{pasek}
 </div></div>
 
 <section>
   <div class="wrap">
     <span class="badge">Produkty</span>
-    <h2>Wybierz serię</h2>
-    <p class="lead">Manekiny SRP odwzorowują ciało człowieka pod względem masy, ruchomości stawów i oporu —
-    od ewakuacji w dymie po taktyczną opiekę nad poszkodowanym.</p>
+    <h2>{T("glowna", "produkty_tytul")}</h2>
+    <p class="lead">{T("glowna", "produkty_opis")}</p>
     <div style="margin-top:30px">{serie_kafle()}</div>
     <div class="prod-actions" style="margin-top:28px">{btn("produkty/index.html", "Wszystkie produkty")}
     <a class="btn" href="porownanie-manekinow.html#dobor">Dobierz manekin w 3 pytaniach <span class="arr">→</span></a></div>
@@ -1616,8 +1210,8 @@ def page_home():
 <section class="gray">
   <div class="wrap">
     <span class="badge">Dla kogo</span>
-    <h2>Kim jesteś?</h2>
-    <p class="lead">Wybierz swoją służbę — pokażemy, od czego warto zacząć.</p>
+    <h2>{T("glowna", "komu_tytul")}</h2>
+    <p class="lead">{T("glowna", "komu_opis")}</p>
     <div class="who-grid">{who}</div>
   </div>
 </section>
@@ -1625,8 +1219,8 @@ def page_home():
 <section class="gray" id="nowosci">
   <div class="wrap">
     <span class="badge">Nowość</span>
-    <h2>Nowości od SRP</h2>
-    <p class="lead">Nowe moduły urazowe i trenażery od producenta. Cenę i termin dostawy podajemy w wycenie.</p>
+    <h2>{T("glowna", "nowosci_tytul")}</h2>
+    <p class="lead">{T("glowna", "nowosci_opis")}</p>
     <div class="grid3" style="margin-top:30px">{"".join(product_card(p) for p in PRODUCTS if p.get("nowosc"))}</div>
   </div>
 </section>
@@ -1635,11 +1229,9 @@ def page_home():
   <div class="wrap grid2">
     <div>
       <span class="badge">Szwedzka jakość</span>
-      <h2>Żeby prawdziwa akcja była już tym drugim razem</h2>
-      <p class="lead">Svenska Räddningsprodukter AB od 2009 roku ręcznie wytwarza manekiny i symulatory ran
-      w miejscowości Sala w Szwecji. Jako wyłączny dystrybutor zapewniamy w Polsce doradztwo, sprzedaż, serwis i szkolenia.</p>
-      <p class="lead" style="margin-top:14px">Szkolenia RKO, pierwszej pomocy, Stop the Bleed® i TECC prowadzą
-      instruktorzy z doświadczeniem operacyjnym — na tym samym sprzęcie.</p>
+      <h2>{T("glowna", "jakosc_tytul")}</h2>
+      <p class="lead">{T("glowna", "jakosc_opis")}</p>
+      <p class="lead" style="margin-top:14px">{T("glowna", "jakosc_opis_2")}</p>
       <div class="prod-actions" style="margin-top:22px">{btn("szkolenia.html", "Szkolenia")} {btn("o-nas.html", "O producencie")}</div>
     </div>
     {pic("home-04.jpg", "Ćwiczenia służb ratowniczych z manekinem SRP", "ph", thumb=True)}
@@ -1649,19 +1241,15 @@ def page_home():
 <section>
   <div class="wrap">
     <span class="badge">Zaufanie</span>
-    <h2>Sprawdzone w codziennej służbie</h2>
-    <p class="lead">Produkty SRP pracują w jednostkach straży pożarnej, policji, wojska, ratownictwa
-    medycznego i morskiego — tam, gdzie sprzęt musi wytrzymać setki ćwiczeń rocznie.</p>
+    <h2>{T("glowna", "zaufanie_tytul")}</h2>
+    <p class="lead">{T("glowna", "zaufanie_opis")}</p>
     <div class="facts">
-      <div class="fact"><b>Od 2009</b><span>ręczna produkcja w Szwecji</span></div>
-      <div class="fact"><b>TÜV</b><span>certyfikat, testy ogniowe EN ISO 6941 i FAR 25.853b</span></div>
-      <div class="fact"><b>NATO</b><span>numery NSN, kod NCAGE producenta AE82N</span></div>
-      <div class="fact"><b>Do 20 lat</b><span>gwarancji na wybrane produkty, serwis w Polsce</span></div>
+{liczby}
     </div>
     {press_html}
     {quotes}
     {deploys_html}
-    <p class="lead" style="margin-top:30px">Chcesz sprawdzić sprzęt we własnych procedurach przed zakupem? Porozmawiajmy o testach.</p>
+    <p class="lead" style="margin-top:30px">{T("glowna", "zaufanie_testy")}</p>
     <div style="margin-top:14px"><a class="btn solid" href="zapytanie-ofertowe.html?rozmowa=1">Umów rozmowę o produkcie <span class="arr">→</span></a></div>
   </div>
 </section>
@@ -1669,16 +1257,9 @@ def page_home():
 <section class="gray">
   <div class="wrap">
     <span class="badge">Proces zakupu</span>
-    <h2>Od pierwszej rozmowy do gotowego ośrodka ćwiczeń</h2>
+    <h2>{T("glowna", "proces_tytul")}</h2>
     <div class="steps">
-      <div class="step"><div class="no">01</div><h3>Konsultacja i dobór</h3>
-        <p>Rozmawiamy o Waszych scenariuszach ćwiczeń i budżecie — doradzimy konfigurację zamiast sprzedawać „z katalogu”.</p></div>
-      <div class="step"><div class="no">02</div><h3>Rozmowa o produkcie</h3>
-        <p>30 minut online lub telefonicznie: pokazujemy sprzęt na filmach instruktażowych, odpowiadamy na pytania o Wasze scenariusze. Pokaz na żywo — na życzenie, gdy egzemplarz demonstracyjny jest dostępny.</p></div>
-      <div class="step"><div class="no">03</div><h3>Oferta lub przetarg</h3>
-        <p>Przygotowujemy wycenę, dokumentację do zamówień publicznych (OPZ, certyfikaty) i warianty finansowania.</p></div>
-      <div class="step"><div class="no">04</div><h3>Dostawa i wdrożenie</h3>
-        <p>Dostawa, szkolenie instruktorów z wykorzystania sprzętu w scenariuszach oraz serwis i części w Polsce.</p></div>
+{kroki}
     </div>
   </div>
 </section>
@@ -1686,7 +1267,7 @@ def page_home():
 <section>
   <div class="wrap">
     <span class="badge">FAQ</span>
-    <h2>Najczęstsze pytania kupujących</h2>
+    <h2>{T("glowna", "faq_tytul")}</h2>
     <div style="margin-top:26px;max-width:860px">{faqs}</div>
     <div style="margin-top:26px">{btn("faq.html", "Wszystkie pytania i odpowiedzi")}</div>
   </div>
@@ -1694,9 +1275,8 @@ def page_home():
 
 <div class="newsletter">
   <div class="wrap">
-    <h2>Bądź na bieżąco</h2>
-    <p style="margin:6px 0 18px;max-width:640px">Nowe produkty, terminy szkoleń otwartych i praktyczne
-    materiały dla instruktorów — maksymalnie raz w miesiącu, bez spamu.</p>
+    <h2>{T("glowna", "newsletter_tytul")}</h2>
+    <p style="margin:6px 0 18px;max-width:640px">{T("glowna", "newsletter_opis")}</p>
     <form {form_attrs}>
   <div class="hp" aria-hidden="true"><label>Strona www <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <input type="email" name="email" placeholder="Twój adres e-mail" autocomplete="email" required>
@@ -1722,8 +1302,7 @@ def page_products_index():
         for sid, n, o, l in serie)
     body = f"""
 <div class="page-head"><div class="wrap"><h1>Produkty</h1>
-<p>Szwedzkie manekiny ratownicze, symulatory ran i trenażery medyczne SRP — ręcznie wykonane
-i zaprojektowane na lata intensywnych ćwiczeń.</p>
+<p>{T("produkty", "opis")}</p>
 <div class="prod-actions" style="margin-top:20px"><a class="btn solid" href="../porownanie-manekinow.html#dobor">Dobierz manekin w 3 pytaniach <span class="arr">→</span></a>
 <a class="btn" href="../cennik.html">Cennik</a></div></div></div>
 <div class="filters"><div class="wrap" role="group" aria-label="Filtruj według serii">{chips}</div></div>
@@ -1789,14 +1368,13 @@ def page_cennik():
     body = f"""
 <div class="page-head"><div class="wrap"><h1>Cennik</h1>
 <p>Ceny katalogowe sprzętu SRP w złotych, netto i brutto (VAT {CENNIK.get("vat_proc",23)}%), stan na {data_pl(CENNIK.get("stan_na",""))}.
-Pakiety ze szkoleniem, zamówienia publiczne, leasing i większe ilości — wyceniamy indywidualnie w ciągu jednego dnia roboczego.</p></div></div>
+{T("cennik", "opis")}</p></div></div>
 <section><div class="wrap" style="max-width:1000px">
   <div class="cena-wrap"><table class="cena-t full">
     <thead><tr><th>Produkt</th><th class="num">Netto</th><th class="num">Brutto</th><th></th></tr></thead>
     <tbody>{"".join(rows)}{nz}</tbody>
   </table></div>
-  <p class="note" style="margin-top:18px">Ceny nie zawierają kosztów dostawy. Dla jednostek budżetowych przygotowujemy ofertę z dokumentami
-  do postępowania (OPZ, certyfikaty). Źródło cen: <a href="{esc(CENNIK.get("zrodlo","#"))}" target="_blank" rel="noopener">sklep Turbomedic</a>
+  <p class="note" style="margin-top:18px">{T("cennik", "uwaga")} Źródło cen: <a href="{esc(CENNIK.get("zrodlo","#"))}" target="_blank" rel="noopener">sklep Turbomedic</a>
   (prowadzony przez {esc(NAZWA_PELNA)}, wyłącznego dystrybutora SRP). Chcesz porozmawiać o doborze? {btn("zapytanie-ofertowe.html?rozmowa=1", "Umów rozmowę o produkcie")}</p>
 </div></section>
 """
@@ -1933,52 +1511,28 @@ def page_trainings():
     </div></div>"""
     body = f"""
 <div class="page-head"><div class="wrap"><h1>Szkolenia</h1>
-<p>Szkolenia prowadzą instruktorzy z wieloletnim doświadczeniem w służbach interwencyjnych,
-posiadający międzynarodowe certyfikaty: Stop the Bleed®, ERC oraz
-TECC (Tactical Emergency Casualty Care). Zajęcia praktyczne odbywają się na realistycznych
-symulatorach ran i manekinach SRP.</p></div></div>
+<p>{T("szkolenia", "opis")}</p></div></div>
 <section><div class="wrap">
   <div class="grid3">{courses}</div>
   <div style="margin-top:44px">
-    <h3>Certyfikaty i standardy</h3>
-    <p class="lead" style="margin-top:8px">Nasi instruktorzy posiadają aktualne certyfikaty —
-    kursy prowadzimy według międzynarodowych wytycznych.</p>
+    <h3>{T("szkolenia", "certyfikaty_tytul")}</h3>
+    <p class="lead" style="margin-top:8px">{T("szkolenia", "certyfikaty_opis")}</p>
     {certs}
   </div>
-  <p class="lead" style="margin-top:40px">Szkolimy w siedzibie klienta lub we wskazanym ośrodku, na sprzęcie,
-  który potem możesz mieć u siebie. Zapytaj o program dopasowany do Twojej organizacji.</p>
+  <p class="lead" style="margin-top:40px">{T("szkolenia", "zakonczenie")}</p>
   <div style="margin-top:20px">{btn("zapytanie-ofertowe.html", "Zapytaj o termin i wycenę")}</div>
 </div></section>
 """
     return head("Szkolenia RKO, pierwsza pomoc, Stop the Bleed", 0) + body + footer()
 
 def page_terms():
+    punkty = "\n".join(f'''  <h3{' style="margin-top:26px"' if i else ""}>{fmt(x["tytul"])}</h3>
+  <p>{fmt(x["tresc"])}</p>''' for i, x in enumerate(STRONY["warunki"]["punkty"]))
     body = f"""
 <div class="page-head"><div class="wrap"><h1>Warunki zakupu</h1>
-<p>Poniższe warunki dotyczą sprzedaży prowadzonej przez {NAZWA_PELNA} ({BRAND}) na terenie Polski
-i mają charakter informacyjny; wiążące warunki zawiera każdorazowo oferta lub umowa.</p></div></div>
+<p>{T("warunki", "opis")}</p></div></div>
 <section><div class="wrap" style="max-width:860px">
-  <h3>Płatności</h3>
-  <p>Instytucje i firmy: płatność przelewem na podstawie faktury VAT, termin 30 dni (możliwa e-faktura).
-  Zastrzegamy możliwość weryfikacji wiarygodności płatniczej i przedpłaty przy pierwszym zamówieniu.
-  Klienci indywidualni: przedpłata lub płatność za pobraniem.</p>
-  <h3 style="margin-top:26px">Dostawa</h3>
-  <p>Wysyłka kurierem na terenie całej Polski. Manekiny ratownicze ze względu na gabaryty wysyłane są
-  jako przesyłki paletowe. Koszt transportu i opakowania doliczany jest do zamówienia, o ile nie
-  uzgodniono inaczej.</p>
-  <h3 style="margin-top:26px">Gwarancja</h3>
-  <p>Manekiny ratownicze: 12 miesięcy od dostawy na wady produkcyjne. Pozostałe produkty: zgodnie ze
-  specyfikacją — dla wybranych pozycji nawet do 20 lat. Gwarancja nie obejmuje uszkodzeń wynikających
-  z niewłaściwego użytkowania; naprawy poza autoryzowanym serwisem powodują utratę gwarancji.</p>
-  <h3 style="margin-top:26px">Zwroty</h3>
-  <p>Zwrot możliwy w ciągu 14 dni — produkt nieużywany, w oryginalnym opakowaniu, z kompletem
-  dokumentów. Koszt przesyłki zwrotnej ponosi kupujący; zwracana jest wartość produktu bez kosztów
-  dostawy.</p>
-  <h3 style="margin-top:26px">Reklamacje</h3>
-  <p>Niezgodność dostawy, uszkodzenia transportowe lub braki prosimy zgłaszać w ciągu 5 dni roboczych
-  od odbioru — prześlemy instrukcję bezpłatnego zwrotu.</p>
-  <h3 style="margin-top:26px">Zastrzeżenie własności</h3>
-  <p>Towar pozostaje własnością sprzedawcy do chwili zapłaty całej ceny.</p>
+{punkty}
 </div></section>
 """
     return head("Warunki zakupu, dostawa i gwarancja") + body + footer()
@@ -1989,11 +1543,8 @@ def page_quote():
     body = f"""
 <div class="page-head"><div class="wrap">
 <h1><span class="tylko-pelny">Zapytanie ofertowe</span><span class="quote-only">Umów rozmowę o produkcie</span></h1>
-<p class="tylko-pelny">Wypełnij formularz — przygotujemy wycenę z aktualną dostępnością, terminem dostawy i wariantami
-finansowania. Odpowiadamy zwykle w ciągu jednego dnia roboczego. Przygotowujemy również kompletną
-dokumentację do zamówień publicznych.</p>
-<p class="quote-only">Podaj imię i nazwisko oraz e-mail albo telefon — odezwiemy się w ciągu jednego dnia roboczego i ustalimy
-termin 30-minutowej rozmowy (online lub telefonicznie). Pilne? Zadzwoń: <a href="{TEL_HREF}" style="color:#fff">{PHONE}</a>.</p>
+<p class="tylko-pelny">{T("zapytanie", "opis")}</p>
+<p class="quote-only">{T("zapytanie", "rozmowa_opis")} Pilne? Zadzwoń: <a href="{TEL_HREF}" style="color:#fff">{PHONE}</a>.</p>
 </div></div>
 <section><div class="wrap">
 <form {form_attrs} id="zapytanie" data-check="srpCheck" style="max-width:820px">
@@ -2080,13 +1631,8 @@ def page_about():
   <div>
     <span class="badge">Producent</span>
     <h2>Svenska Räddningsprodukter AB</h2>
-    <p class="lead">Firma została założona w 2009 roku przez Fredrika Forsberga, by wypełnić lukę na
-    rynku realistycznych manekinów treningowych. Produkty powstają ręcznie w miejscowości Sala (Västmanland)
-    w Szwecji i trafiają do straży pożarnej, policji, wojska, ratownictwa medycznego i morskiego
-    oraz na rynek cywilny. Od 2022 roku ofertę uzupełniają realistyczne symulatory ran do nauki
-    kontroli krwotoków.</p>
-    <p class="lead" style="margin-top:14px">Filozofia marki: trening ma być tak realistyczny, żeby
-    prawdziwe zdarzenie było już „tym drugim razem”.</p>
+    <p class="lead">{T("o-nas", "producent_opis")}</p>
+    <p class="lead" style="margin-top:14px">{T("o-nas", "producent_opis_2")}</p>
   </div>
   {pic("home-05.jpg", "Produkty SRP", "ph tall", thumb=True)}
 </section>
@@ -2095,42 +1641,37 @@ def page_about():
   <div>
     <span class="badge">Dystrybutor</span>
     <h2>{BRAND}</h2>
-    <p class="lead">Jesteśmy wyłącznym dystrybutorem produktów SRP na rynku polskim. Zapewniamy pełną
-    obsługę w języku polskim: doradztwo w doborze sprzętu do scenariuszy ćwiczeń, rozmowy o produkcie
-    i pokazy na zapytanie, wsparcie zamówień publicznych, serwis i części oraz szkolenia z użyciem
-    dostarczanego sprzętu.</p>
-    <p class="lead" style="margin-top:14px">Współpracujemy bezpośrednio z producentem w Szwecji, dzięki
-    czemu możemy szeroko konfigurować produkty — od niestandardowych mas manekinów po dobór
-    modułów urazowych pod konkretne programy szkoleniowe.</p>
+    <p class="lead">{T("o-nas", "dystrybutor_opis")}</p>
+    <p class="lead" style="margin-top:14px">{T("o-nas", "dystrybutor_opis_2")}</p>
   </div>
 </div></section>
 """
     return head("O nas — dystrybutor SRP w Polsce") + body + footer()
 
 def page_news():
+    wpisy = "\n".join(
+        f'''  <div class="card">{zdjecie(w.get("zdjecie"), w.get("opis_zdjecia") or w["tytul"])}<div class="body"><h3>{fmt(w["tytul"])}</h3>
+  <p>{fmt(w["tresc"])}</p>
+  {btn(w["adres"].lstrip("/") if w["adres"].startswith("/") else w["adres"], w["przycisk"]) if w.get("przycisk") and w.get("adres") else ""}</div></div>'''
+        for w in STRONY["aktualnosci"]["wpisy"])
     body = f"""
 <div class="page-head"><div class="wrap"><h1>Aktualności</h1>
-<p>Wdrożenia, targi, nowe produkty i terminy szkoleń.</p></div></div>
+<p>{T("aktualnosci", "opis")}</p></div></div>
 <section><div class="wrap">
   <div class="grid3">
-  <div class="card">{pic("thorax-trauma-chest", "Thorax Trauma Chest na manekinie PRO ELITE MILITARY")}<div class="body"><h3>Nowe moduły urazowe SRP</h3>
-  <p>Producent rozszerzył ofertę o moduł urazów klatki piersiowej Thorax Trauma Chest dla serii PRO ELITE,
-  oraz nogę urazową Tactical Trauma Leg.</p>
-  {btn("produkty/thorax-trauma-chest.html", "Zobacz nowości")}</div></div>
-  <div class="card">{pic("home-05.jpg", "Produkty SRP", thumb=True)}<div class="body"><h3>Produkty SRP oficjalnie w Polsce</h3>
-  <p>Rozpoczynamy oficjalną, wyłączną dystrybucję szwedzkich manekinów ratowniczych i symulatorów ran
-  SRP na rynku polskim. Zapraszamy jednostki i ośrodki szkoleniowe na rozmowę o produkcie — online lub
-  telefonicznie; pokaz na żywo organizujemy na życzenie, gdy egzemplarz demonstracyjny jest dostępny.</p>
-  {btn("zapytanie-ofertowe.html?rozmowa=1", "Umów rozmowę o produkcie")}</div></div>
+{wpisy}
   </div>
-  <p class="lead" style="margin-top:34px">Tu będą pojawiać się informacje o targach, pokazach,
-  wdrożeniach u klientów i nowościach produktowych. Chcesz je dostawać na skrzynkę?
+  <p class="lead" style="margin-top:34px">{T("aktualnosci", "zakonczenie")}
   <a href="wiedza/index.html"><strong>Zapisz się na nasze materiały →</strong></a></p>
 </div></section>
 """
     return head("Aktualności — wdrożenia i szkolenia") + body + footer()
 
 def page_contact():
+    osoby = "\n".join(
+        f'''    <p style="margin-top:14px"><strong>{fmt(o["imie"])}</strong> — {fmt(o["rola"])}<br>
+    <strong>Telefon:</strong> <a href="tel:{"".join(c for c in o["telefon"] if c.isdigit() or c == "+")}">{esc(o["telefon"])}</a></p>'''
+        for o in STRONY["kontakt"]["osoby"])
     body = f"""
 <div class="page-head"><div class="wrap"><h1>Kontakt</h1></div></div>
 <section><div class="wrap grid2" style="align-items:start">
@@ -2140,11 +1681,10 @@ def page_contact():
     <p style="margin-top:12px">{DANE_REJESTROWE}</p>
     <p style="margin-top:14px"><strong>Telefon:</strong> <a href="{TEL_HREF}">{PHONE}</a><br>
     <strong>E-mail:</strong> <a href="mailto:{EMAIL}">{EMAIL}</a></p>
-    <p style="margin-top:14px"><strong>Jakub Koch</strong> — członek zarządu, doradztwo produktowe<br>
-    <strong>Telefon:</strong> <a href="tel:+48668159415">+48 668 159 415</a></p>
+{osoby}
     <div class="contact-quick"><a class="btn solid" href="{TEL_HREF}">Zadzwoń</a>
     <a class="btn wa" href="{WA_HREF}" target="_blank" rel="noopener">Napisz na WhatsApp</a></div>
-    <p class="note" style="margin-top:12px">Na wiadomości i zapytania odpowiadamy zwykle w ciągu jednego dnia roboczego.</p>
+    <p class="note" style="margin-top:12px">{T("kontakt", "czas_odpowiedzi")}</p>
     <h3 style="margin-top:30px">Producent</h3>
     <p>Svenska Räddningsprodukter AB<br>Bergslagsgatan 1F, SE-733 31 Sala, Szwecja</p>
   </div>
@@ -2178,8 +1718,7 @@ def page_segments():
 </section>""")
     body = f"""
 <div class="page-head"><div class="wrap"><h1>Dla kogo</h1>
-<p>Ten sam manekin może służyć zupełnie różnym celom — dlatego zamiast katalogu pokazujemy
-rozwiązania: co sprawdza się w Twojej służbie i od czego warto zacząć.</p></div></div>
+<p>{T("dla-kogo", "opis")}</p></div></div>
 {''.join(blocks)}
 """
     return head("Manekiny dla straży, wojska i szpitali") + body + footer()
@@ -2196,14 +1735,12 @@ def page_compare():
         f'<td><a href="produkty/{sl}.html"><strong>Zobacz →</strong></a></td>' for sl, _ in COMPARE_COLS) + "</tr>"
     body = f"""
 <div class="page-head"><div class="wrap"><h1>Dobór i porównanie manekinów</h1>
-<p>Główne manekiny lądowe SRP w jednej tabeli — od podstawowej ewakuacji po pełną medycynę
-taktyczną. Jeśli potrzebujesz pomocy w doborze, po prostu opisz nam swoje scenariusze ćwiczeń.</p></div></div>
+<p>{T("porownanie", "opis")}</p></div></div>
 <section><div class="wrap">
   <div class="picker" id="dobor">
     <span class="badge">Dobór w 3 pytaniach</span>
     <h2>Który manekin wybrać?</h2>
-    <p class="note">Zaznacz odpowiedzi — pokażemy 1–2 modele z ceną. To podpowiedź; ostateczny dobór
-    zrobimy razem w rozmowie o Waszych scenariuszach.</p>
+    <p class="note">{T("porownanie", "dobor_opis")}</p>
     <fieldset><legend>1. Co chcecie ćwiczyć przede wszystkim?</legend><div class="opts">
       <label><input type="radio" name="cel" value="ewak" checked> Ewakuacja, przeszukiwanie, transport</label>
       <label><input type="radio" name="cel" value="krew"> Krwotoki i urazy</label>
@@ -2268,34 +1805,25 @@ taktyczną. Jeśli potrzebujesz pomocy w doborze, po prostu opisz nam swoje scen
     return head("Porównanie manekinów ratowniczych") + body + js + footer()
 
 def page_tenders():
+    wsparcie, parametry = ("\n".join(f"      <li>{fmt(x)}</li>" for x in STRONY["przetargi"][k]) for k in ("wsparcie", "parametry"))
     body = f"""
 <div class="page-head"><div class="wrap"><h1>Zamówienia publiczne</h1>
-<p>Kupujesz w trybie ustawy Pzp? Przygotowanie dobrego postępowania na sprzęt szkoleniowy to nasza
-codzienność — pomagamy na każdym etapie, od szacowania wartości po dostawę i odbiór.</p></div></div>
+<p>{T("przetargi", "opis")}</p></div></div>
 <section><div class="wrap grid2" style="align-items:start">
   <div>
-    <h2>Jak wspieramy zamawiających</h2>
+    <h2>{T("przetargi", "wsparcie_tytul")}</h2>
     <ul class="feat">
-      <li><strong>Opis przedmiotu zamówienia</strong> — przekazujemy neutralne opisy techniczne z mierzalnymi parametrami (wymiary, masy, materiały, certyfikaty), gotowe do wykorzystania w OPZ</li>
-      <li><strong>Szacowanie wartości zamówienia</strong> — niewiążąca wycena do ustalenia budżetu postępowania</li>
-      <li><strong>Dokumenty</strong> — certyfikaty TÜV, wyniki testów ogniowych (EN ISO 6941, FAR 25.853b), deklaracje, karty katalogowe, numery NSN dla jednostek wojskowych</li>
-      <li><strong>Stabilność oferty</strong> — utrzymujemy ceny i terminy w całym okresie związania ofertą</li>
-      <li><strong>Realizacja</strong> — dostawa z protokołem odbioru, szkolenie wdrożeniowe, gwarancja i serwis w Polsce</li>
+{wsparcie}
     </ul>
     <div style="margin-top:22px"><a class="btn solid" href="zapytanie-ofertowe.html">Zapytaj o materiały do postępowania <span class="arr">→</span></a></div>
   </div>
   <div>
-    <h2>Dlaczego parametry mają znaczenie</h2>
-    <p class="lead">Najtańszy manekin w postępowaniu rzadko jest najtańszy w eksploatacji. Parametry,
-    które warto ująć w kryteriach, aby porównywać oferty rzeczywiście porównywalne:</p>
+    <h2>{T("przetargi", "parametry_tytul")}</h2>
+    <p class="lead">{T("przetargi", "parametry_opis")}</p>
     <ul class="feat">
-      <li>materiał poszycia i konstrukcja szwów (skóra, podwójne szwy, wzmocnione punkty przeciążeń)</li>
-      <li>certyfikowana odporność ogniowa przy ćwiczeniach z temperaturą</li>
-      <li>zakres mas i anatomiczne wyważenie (realizm ewakuacji)</li>
-      <li>dostępność serwisu, części i gwarancja na terenie Polski</li>
-      <li>możliwość rozbudowy (moduły ran, RKO, drogi oddechowe) zamiast wymiany sprzętu</li>
+{parametry}
     </ul>
-    <p class="note">Materiał ma charakter informacyjny i nie stanowi porady prawnej.</p>
+    <p class="note">{T("przetargi", "uwaga")}</p>
   </div>
 </div></section>
 """
@@ -2339,8 +1867,7 @@ def page_downloads():
     docs = "\n".join(dl_row(t, b) for t, b in DOKUMENTY_DO_POBRANIA)
     body = f"""
 <div class="page-head"><div class="wrap"><h1>Do pobrania</h1>
-<p>Karty katalogowe, certyfikaty i materiały do postępowań — wszystko w jednym miejscu.
-Jeśli brakuje dokumentu, którego potrzebujesz, napisz: {EMAIL}.</p></div></div>
+<p>{T("do-pobrania", "opis")}</p></div></div>
 <section><div class="wrap" style="max-width:900px">
   <h2>Karty katalogowe produktów</h2>
   {items}
@@ -2353,44 +1880,37 @@ Jeśli brakuje dokumentu, którego potrzebujesz, napisz: {EMAIL}.</p></div></div
     return head("Karty katalogowe i certyfikaty") + body + footer()
 
 def page_faq():
-    items = "\n".join(f'<details class="faq"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in FAQS)
+    items = "\n".join(f'<details class="faq"><summary>{esc(q)}</summary><p>{fmt(a)}</p></details>' for q, a in FAQS)
     faq_ld = json.dumps({
         "@context": "https://schema.org", "@type": "FAQPage",
         "mainEntity": [{"@type": "Question", "name": q,
-                        "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQS],
+                        "acceptedAnswer": {"@type": "Answer", "text": bez_formatu(a)}} for q, a in FAQS],
     }, ensure_ascii=False)
     body = f"""
 <script type="application/ld+json">{faq_ld}</script>
 <div class="page-head"><div class="wrap"><h1>Pytania i odpowiedzi</h1>
-<p>Wszystko, o co najczęściej pytają jednostki i firmy przed zakupem. Nie ma tu Twojego pytania?
-Zadzwoń: {PHONE}.</p></div></div>
+<p>{T("faq", "opis")}</p></div></div>
 <section><div class="wrap" style="max-width:860px">{items}
 <div style="margin-top:30px">{btn("kontakt.html", "Zadaj własne pytanie")}</div>
 </div></section>
 """
     return head("Zakup manekinów — pytania i odpowiedzi") + body + footer()
 
-ARTICLE_IMGS = {
-    "jak-wybrac-manekin-ratowniczy": "produkty-01.jpg",
-    "scenariusze-cwiczen-z-manekinem": "home-06.jpg",
-    "kontrola-krwotokow-stop-the-bleed": "symulatory-ran",
-}
+
 
 def page_articles_index():
     cards = "\n".join(
-        f'<div class="card">{pic(ARTICLE_IMGS.get(a["slug"]), a["title"], depth=1, thumb=True)}<div class="body"><h3>{esc(a["title"])}</h3>'
+        f'<div class="card">{zdjecie(a.get("zdjecie"), a["title"], depth=1)}<div class="body"><h3>{esc(a["title"])}</h3>'
         f'<p>{esc(a["lead"])}</p>{btn(a["slug"] + ".html", "Czytaj artykuł")}</div></div>'
         for a in ARTICLES
     )
     body = f"""
 <div class="page-head"><div class="wrap"><h1>Strefa wiedzy</h1>
-<p>Praktyczne poradniki dla instruktorów, dowódców i osób odpowiedzialnych za szkolenia —
-jak dobierać sprzęt, projektować ćwiczenia i budować kompetencje zespołu.</p></div></div>
+<p>{T("wiedza", "opis")}</p></div></div>
 <section><div class="wrap grid3">{cards}</div></section>
 <section class="gray"><div class="wrap">
-  <h2>Chcesz dostawać takie materiały?</h2>
-  <p class="lead">Nowe poradniki, terminy szkoleń otwartych i informacje o produktach —
-  maksymalnie raz w miesiącu.</p>
+  <h2>{T("wiedza", "newsletter_tytul")}</h2>
+  <p class="lead">{T("wiedza", "newsletter_opis")}</p>
   <form {form_attrs} style="display:flex;flex-wrap:wrap;gap:12px;max-width:560px;margin-top:18px">
   <div class="hp" aria-hidden="true"><label>Strona www <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <input type="email" name="email" placeholder="Twój adres e-mail" autocomplete="email" required>
@@ -2409,14 +1929,13 @@ def page_article(a):
 <section style="padding-top:16px"><div class="wrap" style="max-width:860px">
   <h1 class="disp" style="font-size:clamp(30px,4vw,44px)">{esc(a["title"])}</h1>
   <p class="lead" style="margin:16px 0 18px">{esc(a["lead"])}</p>
-  {pic(ARTICLE_IMGS.get(a["slug"]), a["title"], "ph wide", depth=1)}
-  <div class="article-body" style="margin-top:22px">{a["body"]}</div>
-  <div class="usebox" style="margin-top:36px"><strong>Potrzebujesz doradztwa?</strong> Opisz nam swoje
-  scenariusze ćwiczeń — bezpłatnie doradzimy konfigurację i przygotujemy wycenę.
+  {zdjecie(a.get("zdjecie"), a["title"], "ph wide", depth=1, thumb=False)}
+  <div class="article-body" style="margin-top:22px">{markdown(a["body"], 1)}</div>
+  <div class="usebox" style="margin-top:36px"><strong>Potrzebujesz doradztwa?</strong> {T("wiedza", "doradztwo")}
   <a href="../zapytanie-ofertowe.html"><strong>Wyślij zapytanie →</strong></a></div>
 </div></section>
 """
-    return head(a.get("seo_title", a["title"]), 1, a.get("desc", a["lead"])) + body + footer(1)
+    return head(a.get("seo_title") or a["title"], 1, a.get("desc") or a["lead"]) + body + footer(1)
 
 def page_privacy():
     captcha_priv = (f'''<p style="margin-top:12px">Formularze chroni przed automatycznym spamem usługa {CAPTCHA_NAME}.
@@ -2503,7 +2022,7 @@ def write_seo_files():
     base = BASE_URL
     urls = "\n".join(f"  <url><loc>{base}/{u}</loc></url>" for u in pages)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
-    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
+    write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /panel/\nSitemap: {base}/sitemap.xml\n")
 
     # CNAME jest potrzebny wyłącznie przy hostingu na GitHub Pages
     cname_path = os.path.join(ROOT, "CNAME")
@@ -2537,6 +2056,11 @@ def main():
     write("wiedza/index.html", page_articles_index())
     for a in ARTICLES:
         write(f"wiedza/{a['slug']}.html", page_article(a))
+    # artykuł usunięty w panelu znika też ze strony
+    for f in os.listdir(os.path.join(ROOT, "wiedza")):
+        if f.endswith(".html") and f != "index.html" and f[:-5] not in {a["slug"] for a in ARTICLES}:
+            os.remove(os.path.join(ROOT, "wiedza", f))
+            print("✓ usunięto wiedza/" + f)
     write_seo_files()
     print("\nGotowe — otwórz index.html")
 

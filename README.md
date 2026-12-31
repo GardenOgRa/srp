@@ -16,12 +16,30 @@ przygotowana pod wprowadzenie produktów SRP na rynek polski.
 - `szkolenia.html`, `warunki-zakupu.html`, `zapytanie-ofertowe.html` (rozbudowany formularz RFQ: wiele produktów, przetarg, leasing, pokaz), `o-nas.html`, `aktualnosci.html`, `kontakt.html`
 - `sitemap.xml`, `robots.txt` — podmień domenę w `write_seo_files()` w `build.py`
 - `css/style.css` — wspólne style (ciemna nawigacja, żółte akcenty, pochyłe nagłówki — jak w oryginale)
-- `build.py` — generator: **treści edytuj w tym pliku** (dane produktów w `PRODUCTS`, szkolenia w `COURSES`,
-  dane firmy na górze pliku), potem `python3 build.py` żeby przebudować wszystkie strony.
+- `build.py` — generator (układ stron). Teksty są w `data/`, nie w kodzie.
+- `data/tresci/` — treści: produkty, artykuły, aktualności, listy i teksty stron. `data/cennik.json` — ceny brutto (netto liczy build).
+- `panel/` — panel edycji (Sveltia CMS 5.7.6, licencja MIT); pola opisuje `panel/config.yml`.
+
+## Panel edycji treści: srp-polska.pl/panel/
+
+Logowanie (raz na przeglądarkę): „Zaloguj się za pomocą tokenu dostępu”, link w okienku otwiera GitHuba.
+Token: właściciel zasobu `GardenOgRa`, tylko repozytorium `srp`, uprawnienie Contents — Read and write, z datą ważności.
+Tokenu nikomu nie wysyłać; wkleja się go wyłącznie w panelu.
+
+„Zapisz” = zmiana w gałęzi `main` = publikacja po ok. minucie. Każdą zmianę można cofnąć w historii repozytorium.
+Gdy plik z treścią jest uszkodzony, budowanie się zatrzymuje i na żywo zostaje poprzednia wersja.
+
+W tekstach działa `**pogrubienie**`, `[link](/kontakt.html)` oraz znaczniki `{telefon}`, `{email}`, `{marka}`, `{firma}`.
+Poza panelem zostają: nowe produkty (wymagają zdjęć), główne zdjęcia produktów, polityka prywatności i układ stron.
+
+## Ochrona formularzy przed spamem
+
+Ustawienia: `data/site.json` → `formularze.captcha`. Pusty `site_key` = ochrona wyłączona.
+Sam widżet nie wystarcza, bo boty piszą prosto na webhook — token musi sprawdzać n8n. Klucz tajny tylko w n8n, nigdy w repozytorium.
 
 ## Serie i zdjęcia w jednym rozmiarze
 
-- Seria (filtr w katalogu) i hasła na karcie produktu: `SERIE` i `KARTY` w `build.py`. Nowy produkt musi mieć wpis w `KARTY`.
+- Seria i hasła na karcie produktu: plik produktu w `data/tresci/produkty/`. Nowy produkt = nowy plik (nazwa pliku to adres strony) i zdjęcie w `data/zdjecia.json`.
 - Zdjęcie główne produktu: `data/zdjecia.json`. Po dodaniu lub zmianie zdjęć uruchom `python3 zdjecia.py`
   (wymaga Pillow) i dodaj `img/card/` oraz `img/tile/` do repozytorium — serwer ich nie generuje.
 

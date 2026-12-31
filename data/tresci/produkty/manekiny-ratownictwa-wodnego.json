@@ -1,0 +1,29 @@
+{
+  "kolejnosc": 100,
+  "slug": "manekiny-ratownictwa-wodnego",
+  "name": "Manekiny do ratownictwa wodnego",
+  "nazwa_krotka": "pływający i tonący",
+  "seria": "wodne",
+  "nowosc": false,
+  "short": "Wariant pływający (dorosły) i tonący (dziecięcy) do ćwiczeń powierzchniowych, lodowych i nurkowych.",
+  "fakty": [
+    "Pływający i tonący",
+    "Dorosły i dziecko"
+  ],
+  "features": [
+    "Model dorosły pływający (nr art. 15-9161F): 180 cm, ok. 50 kg (40 kg na sucho), czarny z żółtą głową, realistyczna pozycja pływania, możliwość nagrzania do 65°C do ćwiczeń z termowizją, punkty kotwiczenia na wodzie płynącej",
+    "Model dziecięcy tonący (nr art. 15-9161SB): ok. 100 cm, 20 kg (18 kg na sucho), żółty, przeznaczony do opadania na dno — ratownictwo nurkowe i baseny",
+    "Oba modele: przegubowa konstrukcja, podwójne szwy, wzmocnione punkty przeciążeń, odblaski z przodu i z tyłu"
+  ],
+  "specs": [
+    {
+      "nazwa": "Materiał",
+      "wartosc": "wzmocnione (pancerne) PVC"
+    },
+    {
+      "nazwa": "Akcesoria",
+      "wartosc": "torba transportowo-magazynowa ze wzmocnionego PVC (nr art. 15-5150)"
+    }
+  ],
+  "use": "Ratownictwo wodne i lodowe, ćwiczenia powierzchniowe, ratownictwo nurkowe, szkolenia ratowników basenowych."
+}

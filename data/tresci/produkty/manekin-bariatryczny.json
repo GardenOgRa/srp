@@ -1,0 +1,42 @@
+{
+  "kolejnosc": 110,
+  "slug": "manekin-bariatryczny",
+  "name": "Manekin bariatryczny",
+  "nazwa_krotka": "bariatryczny",
+  "seria": "ewakuacja",
+  "nowosc": false,
+  "short": "Manekin o masie 100–160 kg do nauki technik podnoszenia i ewakuacji osób o dużej masie ciała.",
+  "fakty": [
+    "100–160 kg",
+    "TÜV"
+  ],
+  "features": [
+    "Przegubowy, o budowie i rozkładzie masy zbliżonych do ludzkich",
+    "Zachowuje się jak osoba nieprzytomna",
+    "Gruba, ekologiczna skóra; podwójne szwy i wzmocnione punkty przeciążeń",
+    "Odporny na bardzo wysokie temperatury — testy ogniowe EN ISO 6941 i FAR 25.853b, certyfikat TÜV"
+  ],
+  "specs": [
+    {
+      "nazwa": "Nr art.",
+      "wartosc": "15-9171"
+    },
+    {
+      "nazwa": "Wzrost",
+      "wartosc": "ok. 180 cm"
+    },
+    {
+      "nazwa": "Masa",
+      "wartosc": "100–160 kg (do wyboru)"
+    },
+    {
+      "nazwa": "Kolor",
+      "wartosc": "czarny lub naturalna skóra"
+    },
+    {
+      "nazwa": "W zestawie",
+      "wartosc": "spodnie, koszula, buty na stałe"
+    }
+  ],
+  "use": "Nauka ergonomii i technik podnoszenia, ewakuacja osób bariatrycznych — straż pożarna, ratownictwo medyczne, szpitale i opieka zdrowotna."
+}

@@ -1,0 +1,48 @@
+{
+  "kolejnosc": 80,
+  "slug": "manekin-rko",
+  "name": "Manekin ratowniczy z funkcją RKO",
+  "nazwa_krotka": "manekin z RKO",
+  "seria": "ewakuacja",
+  "nowosc": false,
+  "short": "Manekin terenowy, który łączy ćwiczenie ewakuacji z resuscytacją — zgodny z systemem ShockLink™ do ćwiczeń z prawdziwym defibrylatorem.",
+  "fakty": [
+    "RKO i wentylacja",
+    "ShockLink™",
+    "ok. 45 kg"
+  ],
+  "features": [
+    "Wbudowana funkcja do ćwiczenia RKO wysokiej jakości (uciśnięcia i wentylacja)",
+    "Przegubowy i wyważony jak prawdziwy człowiek; zachowuje się jak osoba nieprzytomna",
+    "Zgodność z ShockLink™ — bezpieczny trening z użyciem prawdziwego defibrylatora",
+    "Certyfikat TÜV, podwójne szwy, wzmocnione punkty przeciążeń",
+    "Model 15-9181HLRI dodatkowo: intubacja przez usta i nos, wymienne oczy o różnej wielkości źrenic (NSN 6910-64-000-7335)"
+  ],
+  "specs": [
+    {
+      "nazwa": "Wzrost",
+      "wartosc": "ok. 180 cm"
+    },
+    {
+      "nazwa": "Masa",
+      "wartosc": "ok. 45 kg"
+    },
+    {
+      "nazwa": "Modele",
+      "wartosc": "15-9181HLR (RKO) oraz 15-9181HLRI (RKO + intubacja)"
+    },
+    {
+      "nazwa": "Materiał",
+      "wartosc": "gruba, ekologiczna skóra"
+    },
+    {
+      "nazwa": "W zestawie",
+      "wartosc": "kombinezon ochronny i buty na stałe"
+    },
+    {
+      "nazwa": "Opcje",
+      "wartosc": "ramiona do wkłuć dożylnych, system ShockLink™"
+    }
+  ],
+  "use": "Ćwiczenia łączące ewakuację poszkodowanego z natychmiastową resuscytacją — straż pożarna, ratownictwo medyczne, zakłady przemysłowe."
+}

@@ -1,0 +1,27 @@
+{
+  "kolejnosc": 120,
+  "slug": "manekiny-pozarowe",
+  "name": "Manekiny pożarowe",
+  "nazwa_krotka": "pożarowe",
+  "seria": "ewakuacja",
+  "nowosc": false,
+  "short": "Manekiny i akcesoria do ćwiczeń gaszenia odzieży palącej się na człowieku — wielokrotnego użytku, bez substancji toksycznych.",
+  "fakty": [
+    "Gaszenie odzieży",
+    "Wielokrotnego użytku"
+  ],
+  "features": [
+    "SRP Manekin pożarowy (nr art. 15-9281): ok. 150 cm, ok. 10 kg; tkanina ognioodporna, przód wzmocniony podwójną warstwą z chemicznie utwardzanego włókna szklanego typu E, wodoodporny tył, niepalne wypełnienie",
+    "SRP Poduszka pożarowa (nr art. 15-9982): ok. 50 × 50 cm (możliwe inne wymiary), ok. 2 kg, laminowana tkanina z włókna szklanego",
+    "Koce gaśnicze (nr art. 15-9289): 120 × 180 cm, większe na zamówienie (do 54 m²)",
+    "Torba transportowa (nr art. 15-9281B)",
+    "Bez substancji toksycznych i metali ciężkich; konstrukcja do wielokrotnych podpaleń w warunkach kontrolowanych"
+  ],
+  "specs": [
+    {
+      "nazwa": "Rozpalanie",
+      "wartosc": "na zewnątrz: 50% podpałki w płynie i 50% denaturatu; w pomieszczeniach: sam denaturat"
+    }
+  ],
+  "use": "Ćwiczenia gaszenia płonącej odzieży na człowieku metodą tłumienia — straż pożarna, przemysł, ośrodki szkoleniowe."
+}

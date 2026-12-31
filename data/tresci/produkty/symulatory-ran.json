@@ -1,0 +1,32 @@
+{
+  "kolejnosc": 70,
+  "slug": "symulatory-ran",
+  "name": "Symulatory ran",
+  "nazwa_krotka": "symulatory ran",
+  "seria": "trenazery",
+  "nowosc": false,
+  "short": "Bardzo realistyczne symulatory obrażeń do nauki kontroli krwotoków — staza, tamponada rany (packing), opatrunek uciskowy. Jasny i ciemny odcień skóry.",
+  "fakty": [
+    "Staza i packing",
+    "Dwa odcienie skóry"
+  ],
+  "features": [
+    "Zaawansowany materiał odwzorowuje opór i sprężystość tkanek miękkich",
+    "Realistyczny kształt ran: nieregularne kanały i ukryte punkty krwawienia",
+    "Złączki 6 mm do podłączenia zewnętrznego źródła krwi",
+    "Trwały silikon przeznaczony do wielokrotnego użytku",
+    "Warianty: SRP Tourniquet Trainer (ramię z rozległą raną, 80 × 23 × 12 cm, nr art. 16-1010 / 16-1010-DK), symulator rany postrzałowej (15,3 × 12,5 × 8 cm, nr art. 16-1000 / 16-1000-DK), symulator rany kłutej (nr art. 16-1001 / 16-1001-DK), nakładki ran — otwarte złamanie uda (15-4100) i rana cięta (15-4101 / 15-4101-DK)",
+    "Akcesoria: krew symulacyjna (także zapachowa), strzykawki ciśnieniowe 2000 ml, butelki 1000 ml, przewody PVC 1–50 m, gaza do tamponady ran, stazy CAT Gen 7 i SAM XT"
+  ],
+  "specs": [
+    {
+      "nazwa": "Odcienie skóry",
+      "wartosc": "jasny i ciemny"
+    },
+    {
+      "nazwa": "Materiał",
+      "wartosc": "trwały silikon o wysokiej odporności na wielokrotne użycie"
+    }
+  ],
+  "use": "Kursy kontroli krwotoków (Stop the Bleed), szkolenia wojskowe, medyczne i służb ratowniczych."
+}

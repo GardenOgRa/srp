@@ -1,0 +1,71 @@
+{
+  "branze": [
+    {
+      "name": "Straż pożarna (PSP i OSP)",
+      "desc": "Przeszukiwanie pomieszczeń w dymie i wysokiej temperaturze, ćwiczenia z termowizją, ewakuacja z budynków i wysokości, wypadki komunikacyjne, gaszenie odzieży palącej się na człowieku.",
+      "products": [
+        "manekin-standard",
+        "manekin-rko",
+        "manekiny-pozarowe",
+        "manekin-bariatryczny"
+      ],
+      "anchor": "straz-pozarna"
+    },
+    {
+      "name": "Wojsko i obrona",
+      "desc": "Taktyczna opieka nad poszkodowanym (TCCC), masywne krwotoki i amputacje urazowe, drogi oddechowe w warunkach polowych. Wybrane produkty mają numery magazynowe NATO (NSN), a manekiny linii PRO — umundurowanie M90.",
+      "products": [
+        "manekin-pro-elite-military",
+        "manekin-pro-military",
+        "tactical-trauma-leg",
+        "thorax-trauma-chest",
+        "symulatory-ran",
+        "symulacja-medyczna"
+      ],
+      "anchor": "wojsko"
+    },
+    {
+      "name": "Ratownictwo medyczne i szpitale",
+      "desc": "RKO z defibrylatorem (ShockLink™), zabezpieczanie dróg oddechowych, wkłucia obwodowe, odbarczanie odmy, ergonomia podnoszenia pacjentów — także bariatrycznych.",
+      "products": [
+        "manekin-rko",
+        "manekin-pro-elite",
+        "symulacja-medyczna",
+        "manekin-bariatryczny"
+      ],
+      "anchor": "ratownictwo-medyczne"
+    },
+    {
+      "name": "Ratownictwo wodne (WOPR, baseny)",
+      "desc": "Ratownictwo powierzchniowe i lodowe, ratownictwo nurkowe (wariant tonący), RKO bezpośrednio w wodzie, ćwiczenia na wodzie płynącej.",
+      "products": [
+        "manekiny-ratownictwa-wodnego",
+        "manekin-wodny-rko",
+        "manekin-standard"
+      ],
+      "anchor": "ratownictwo-wodne"
+    },
+    {
+      "name": "Przemysł i służby BHP",
+      "desc": "Zakładowe służby ratownicze i ewakuacyjne: ćwiczenia ewakuacji hal i biurowców, pierwsza pomoc, gaszenie odzieży, scenariusze wypadków przy pracy.",
+      "products": [
+        "manekin-standard",
+        "manekiny-pozarowe",
+        "manekin-rko",
+        "symulatory-ran"
+      ],
+      "anchor": "przemysl-bhp"
+    },
+    {
+      "name": "Uczelnie i ośrodki szkoleniowe",
+      "desc": "Symulacja medyczna, kursy pierwszej pomocy i kwalifikowanej pierwszej pomocy, kursy instruktorskie — sprzęt odporny na codzienną, intensywną eksploatację.",
+      "products": [
+        "symulacja-medyczna",
+        "symulatory-ran",
+        "manekin-pro",
+        "manekin-rko"
+      ],
+      "anchor": "edukacja"
+    }
+  ]
+}

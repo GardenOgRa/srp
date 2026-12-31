@@ -1,0 +1,22 @@
+{
+  "opis": "Wdrożenia, targi, nowe produkty i terminy szkoleń.",
+  "zakonczenie": "Tu będą pojawiać się informacje o targach, pokazach, wdrożeniach u klientów i nowościach produktowych. Chcesz je dostawać na skrzynkę?",
+  "wpisy": [
+    {
+      "tytul": "Nowe moduły urazowe SRP",
+      "tresc": "Producent rozszerzył ofertę o moduł urazów klatki piersiowej Thorax Trauma Chest dla serii PRO ELITE, oraz nogę urazową Tactical Trauma Leg.",
+      "zdjecie": "/img/card/thorax-trauma-chest.jpg",
+      "opis_zdjecia": "Thorax Trauma Chest na manekinie PRO ELITE MILITARY",
+      "przycisk": "Zobacz nowości",
+      "adres": "/produkty/thorax-trauma-chest.html"
+    },
+    {
+      "tytul": "Produkty SRP oficjalnie w Polsce",
+      "tresc": "Rozpoczynamy oficjalną, wyłączną dystrybucję szwedzkich manekinów ratowniczych i symulatorów ran SRP na rynku polskim. Zapraszamy jednostki i ośrodki szkoleniowe na rozmowę o produkcie — online lub telefonicznie; pokaz na żywo organizujemy na życzenie, gdy egzemplarz demonstracyjny jest dostępny.",
+      "zdjecie": "/img/home-05.jpg",
+      "opis_zdjecia": "Produkty SRP",
+      "przycisk": "Umów rozmowę o produkcie",
+      "adres": "/zapytanie-ofertowe.html?rozmowa=1"
+    }
+  ]
+}

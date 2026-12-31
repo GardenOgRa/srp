@@ -1,0 +1,45 @@
+{
+  "kolejnosc": 40,
+  "slug": "manekin-pro-military",
+  "name": "Manekin ratowniczy PRO MILITARY",
+  "nazwa_krotka": "PRO MILITARY",
+  "seria": "pro",
+  "nowosc": false,
+  "short": "Manekin pola walki z amputacją urazową i symulacją masywnego krwotoku — oswaja z takimi obrażeniami, zanim zobaczysz je w działaniu.",
+  "fakty": [
+    "Amputacja urazowa",
+    "Wkłucia obwodowe",
+    "180 cm"
+  ],
+  "features": [
+    "Rozległy uraz wybuchowy z amputacją lewej nogi do treningu zakładania stazy taktycznej",
+    "Symulacja masywnego krwotoku z zewnętrznym źródłem krwi",
+    "Przegubowa konstrukcja o budowie i rozkładzie masy zbliżonych do ludzkich",
+    "Możliwość wkłuć dożylnych na przedramionach i grzbietach dłoni",
+    "Widoczny w kamerach termowizyjnych (FLIR / IR)",
+    "Zaprojektowany do pracy w trudnych warunkach polowych"
+  ],
+  "specs": [
+    {
+      "nazwa": "Wzrost",
+      "wartosc": "180 cm"
+    },
+    {
+      "nazwa": "Masa",
+      "wartosc": "50 / 60 / 70 / 80 kg (na zamówienie 40–90 kg)"
+    },
+    {
+      "nazwa": "Zakres temperatur pracy",
+      "wartosc": "od −30°C do +70°C"
+    },
+    {
+      "nazwa": "Materiał",
+      "wartosc": "gruba, ekologiczna skóra, trwałe elementy silikonowe"
+    },
+    {
+      "nazwa": "W zestawie",
+      "wartosc": "umundurowanie M90, buty na stałe, butelka i przewód przyłączeniowy o długości 1 m"
+    }
+  ],
+  "use": "Szkolenia wojskowe i z medycyny taktycznej: masywne krwotoki i amputacje urazowe w warunkach polowych."
+}

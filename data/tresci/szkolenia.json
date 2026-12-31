@@ -1,0 +1,39 @@
+{
+  "kursy": [
+    {
+      "nazwa": "Stop the Bleed — zatrzymaj krwotok",
+      "opis": "Międzynarodowo certyfikowany kurs kontroli krwotoków: staza, packing rany, opatrunek uciskowy. Zajęcia na realistycznych symulatorach ran SRP.",
+      "ikona": "stop_bleed"
+    },
+    {
+      "nazwa": "RKO u dorosłych",
+      "opis": "Podstawowa resuscytacja krążeniowo-oddechowa z użyciem AED.",
+      "ikona": "aed"
+    },
+    {
+      "nazwa": "RKO dla służb i personelu interwencyjnego",
+      "opis": "Rozszerzony program dla strażaków, policjantów i ratowników — praca w zespole, scenariusze.",
+      "ikona": "star_life"
+    },
+    {
+      "nazwa": "TECC — taktyczna opieka nad poszkodowanym",
+      "opis": "Tactical Emergency Casualty Care: postępowanie z poszkodowanym urazowym w warunkach zagrożenia — dla służb mundurowych i zespołów interwencyjnych. Prowadzą instruktorzy z certyfikatem TECC.",
+      "ikona": "tecc"
+    },
+    {
+      "nazwa": "RKO u dzieci i wypadki z udziałem dzieci",
+      "opis": "Resuscytacja niemowląt i dzieci, postępowanie przy zadławieniu i najczęstszych urazach.",
+      "ikona": "child"
+    },
+    {
+      "nazwa": "Pierwsza pomoc S-XABCDE",
+      "opis": "Uporządkowane badanie i zaopatrywanie poszkodowanego według schematu XABCDE.",
+      "ikona": "first_aid"
+    },
+    {
+      "nazwa": "Kursy instruktorskie",
+      "opis": "Przygotowanie instruktorów RKO (dorośli / dzieci / służby) i pierwszej pomocy — prowadzone przez certyfikowanych wykładowców z doświadczeniem operacyjnym.",
+      "ikona": "instructor"
+    }
+  ]
+}

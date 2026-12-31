@@ -1,0 +1,41 @@
+{
+  "kolejnosc": 90,
+  "slug": "manekin-wodny-rko",
+  "name": "Manekin do ratownictwa wodnego z funkcją RKO",
+  "nazwa_krotka": "wodny z RKO",
+  "seria": "wodne",
+  "nowosc": false,
+  "short": "Umożliwia wdechy ratownicze i uciśnięcia klatki piersiowej bezpośrednio w środowisku wodnym. Realistyczna pozycja pływania.",
+  "fakty": [
+    "RKO w wodzie",
+    "180 cm",
+    "50 kg"
+  ],
+  "features": [
+    "Wentylacja i uciśnięcia klatki piersiowej możliwe w wodzie",
+    "Przegubowa konstrukcja — zachowuje się jak osoba nieprzytomna",
+    "Realistyczne unoszenie klatki piersiowej przy wdechach",
+    "Realistyczna pozycja pływania na powierzchni wody",
+    "Wymienne drogi oddechowe/płuca i część twarzowa",
+    "Odblaski z przodu i z tyłu, zaczep (D-ring) na nodze do asekuracji na wodzie płynącej"
+  ],
+  "specs": [
+    {
+      "nazwa": "Długość",
+      "wartosc": "180 cm"
+    },
+    {
+      "nazwa": "Masa",
+      "wartosc": "50 kg (40 kg na sucho)"
+    },
+    {
+      "nazwa": "Materiał",
+      "wartosc": "wzmocnione PVC, podwójne szwy"
+    },
+    {
+      "nazwa": "Numery katalogowe",
+      "wartosc": "nr art. 15-9161FH, NSN 6910-64-000-5406"
+    }
+  ],
+  "use": "Ratownictwo wodne powierzchniowe i lodowe, szkolenia ratowników na basenach i kąpieliskach, ćwiczenia dekontaminacji."
+}

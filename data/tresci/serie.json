@@ -1,0 +1,40 @@
+{
+  "serie": [
+    {
+      "id": "elite",
+      "nazwa": "Seria ELITE",
+      "opis": "Drogi oddechowe, tętno, dźwięki i trzy krwawiące rany.",
+      "zdjecie": "manekin-pro-elite-military"
+    },
+    {
+      "id": "pro",
+      "nazwa": "Seria PRO",
+      "opis": "Manekiny urazowe do tamowania krwotoków i ćwiczeń w terenie.",
+      "zdjecie": "manekin-pro-military"
+    },
+    {
+      "id": "wodne",
+      "nazwa": "Ratownictwo wodne",
+      "opis": "Manekiny pływające, tonące i do RKO w wodzie.",
+      "zdjecie": "manekiny-ratownictwa-wodnego"
+    },
+    {
+      "id": "ewakuacja",
+      "nazwa": "Ewakuacja, RKO i pożar",
+      "opis": "Dym, ogień, transport i resuscytacja.",
+      "zdjecie": "manekin-rko"
+    },
+    {
+      "id": "trenazery",
+      "nazwa": "Trenażery ran i medyczne",
+      "opis": "Staza, packing, wkłucia, odbarczanie odmy.",
+      "zdjecie": "symulatory-ran"
+    },
+    {
+      "id": "akcesoria",
+      "nazwa": "Akcesoria",
+      "opis": "Krew symulacyjna, stazy, torby i materiały.",
+      "zdjecie": "pozostale-produkty"
+    }
+  ]
+}

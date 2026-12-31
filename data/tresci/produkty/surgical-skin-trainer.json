@@ -1,0 +1,37 @@
+{
+  "kolejnosc": 150,
+  "slug": "surgical-skin-trainer",
+  "name": "Surgical Skin Trainer — trenażer szycia ran",
+  "nazwa_krotka": "trenażer szycia",
+  "seria": "trenazery",
+  "nowosc": false,
+  "short": "Elastyczna skóra bez lateksu do nauki szycia i zakładania zszywek — z uchwytem w zestawie.",
+  "fakty": [
+    "Szwy i zszywki",
+    "Bez lateksu"
+  ],
+  "features": [
+    "Samodzielnie wykonujesz nacięcia, a potem zamykasz ranę szwami lub staplerem",
+    "Elastyczność zbliżona do ludzkiej skóry",
+    "Bez lateksu",
+    "Uchwyt stabilizujący w zestawie",
+    "Wymienną skórę (Surgical Skin Pad, nr art. 16-1416) można dokupić osobno"
+  ],
+  "specs": [
+    {
+      "nazwa": "Nr art.",
+      "wartosc": "16-1415 (z uchwytem), 16-1416 (sama skóra)"
+    },
+    {
+      "nazwa": "Wymiary",
+      "wartosc": "13 × 7 × 1,5 cm"
+    },
+    {
+      "nazwa": "Produkcja",
+      "wartosc": "Szwecja"
+    }
+  ],
+  "use": "Nauka i doskonalenie szycia ran oraz zakładania zszywek.",
+  "film": "https://www.srp.se/files/produkter/ovriga/srpsurgicalskintrainer.mp4",
+  "film_mb": 159
+}

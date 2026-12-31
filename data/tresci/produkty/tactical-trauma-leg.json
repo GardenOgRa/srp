@@ -1,0 +1,47 @@
+{
+  "kolejnosc": 140,
+  "slug": "tactical-trauma-leg",
+  "name": "Tactical Trauma Leg — noga urazowa",
+  "nazwa_krotka": "noga urazowa",
+  "seria": "trenazery",
+  "nowosc": true,
+  "short": "Noga z amputacją urazową i postrzałem na wylot — staza, packing i tamowanie krwotoku na jednym stanowisku.",
+  "fakty": [
+    "Amputacja i postrzał",
+    "Staza i packing",
+    "9,3 kg"
+  ],
+  "features": [
+    "Dwa urazy: rozległa amputacja urazowa oraz postrzał na wylot (rana wlotowa i wylotowa, pocisk kal. 7,62 mm)",
+    "Ćwiczenia: założenie stazy taktycznej, zaopatrzenie rany amputacyjnej, packing i tamponada",
+    "Tamowanie z użyciem cewnika w ranie wlotowej, wylotowej i na widocznych naczyniach",
+    "Konwersja stazy po zaopatrzeniu rany — gdy pozwala na to protokół",
+    "Przyłącze zewnętrznego źródła krwi; strzykawka ciśnieniowa 2000 ml w zestawie",
+    "Solidny metalowy stojak — stabilne stanowisko i dobry dostęp do ran"
+  ],
+  "specs": [
+    {
+      "nazwa": "Nr art.",
+      "wartosc": "16-1015"
+    },
+    {
+      "nazwa": "Wymiary",
+      "wartosc": "długość 52 cm, szerokość ze stojakiem 30 cm, wysokość 21 cm"
+    },
+    {
+      "nazwa": "Masa",
+      "wartosc": "9,3 kg"
+    },
+    {
+      "nazwa": "Gwarancja",
+      "wartosc": "12 miesięcy"
+    },
+    {
+      "nazwa": "Produkcja",
+      "wartosc": "Szwecja"
+    }
+  ],
+  "use": "Kursy tamowania krwotoków, wojskowa medycyna taktyczna i cywilna opieka przedszpitalna.",
+  "film": "https://www.srp.se/files/produkter/srskadesimulatorer/srptacticaltraumaleg.mp4",
+  "film_mb": 341
+}

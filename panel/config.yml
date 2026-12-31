@@ -1,0 +1,1498 @@
+# Ustawienia panelu edycji (Sveltia CMS). Zapis w formacie JSON, który jest poprawnym YAML.
+{
+ "site_url": "https://srp-polska.pl",
+ "display_url": "https://srp-polska.pl",
+ "logo": {
+  "src": "/img/srp-logo.svg"
+ },
+ "app_title": "Panel SRP Polska",
+ "show_preview_links": false,
+ "backend": {
+  "name": "github",
+  "repo": "GardenOgRa/srp",
+  "branch": "main",
+  "auth_methods": [
+   "token"
+  ],
+  "commit_messages": {
+   "create": "Panel: nowy wpis {{slug}} ({{collection}})",
+   "update": "Panel: zmiana {{slug}} ({{collection}})",
+   "delete": "Panel: usunięcie {{slug}} ({{collection}})",
+   "uploadMedia": "Panel: zdjęcie {{path}}",
+   "deleteMedia": "Panel: usunięcie zdjęcia {{path}}"
+  }
+ },
+ "media_folder": "img",
+ "public_folder": "/img",
+ "editor": {
+  "preview": false
+ },
+ "slug": {
+  "encoding": "ascii",
+  "clean_accents": true
+ },
+ "media_libraries": {
+  "stock_assets": {
+   "providers": []
+  },
+  "all": {
+   "slugify_filename": true,
+   "max_file_size": 15000000,
+   "transformations": {
+    "raster_image": {
+     "format": "webp",
+     "quality": 82,
+     "width": 1920,
+     "height": 1920
+    }
+   }
+  }
+ },
+ "collections": [
+  {
+   "name": "aktualnosci",
+   "label": "Aktualności",
+   "files": [
+    {
+     "name": "aktualnosci",
+     "label": "Aktualności",
+     "file": "data/tresci/strony/aktualnosci.json",
+     "fields": [
+      {
+       "name": "wpisy",
+       "label": "Wpisy (pierwszy na górze)",
+       "widget": "list",
+       "summary": "{{tytul}}",
+       "add_to_top": true,
+       "label_singular": "wpis",
+       "fields": [
+        {
+         "name": "tytul",
+         "label": "Tytuł",
+         "widget": "string"
+        },
+        {
+         "name": "tresc",
+         "label": "Treść",
+         "widget": "text",
+         "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+        },
+        {
+         "name": "zdjecie",
+         "label": "Zdjęcie",
+         "widget": "image"
+        },
+        {
+         "name": "opis_zdjecia",
+         "label": "Co widać na zdjęciu",
+         "widget": "string",
+         "required": false
+        },
+        {
+         "name": "przycisk",
+         "label": "Napis na przycisku",
+         "widget": "string",
+         "hint": "Puste = bez przycisku.",
+         "required": false
+        },
+        {
+         "name": "adres",
+         "label": "Adres przycisku",
+         "widget": "string",
+         "hint": "Np. /kontakt.html",
+         "required": false
+        }
+       ]
+      },
+      {
+       "name": "opis",
+       "label": "Opis pod tytułem",
+       "widget": "string"
+      },
+      {
+       "name": "zakonczenie",
+       "label": "Tekst na dole strony",
+       "widget": "text"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "artykuly",
+   "label": "Strefa wiedzy",
+   "label_singular": "artykuł",
+   "folder": "data/tresci/artykuly",
+   "extension": "json",
+   "format": "json",
+   "create": true,
+   "delete": true,
+   "identifier_field": "title",
+   "slug": "{{slug}}",
+   "summary": "{{title}}",
+   "sortable_fields": {
+    "fields": [
+     "kolejnosc",
+     "title"
+    ],
+    "default": {
+     "field": "kolejnosc",
+     "direction": "ascending"
+    }
+   },
+   "fields": [
+    {
+     "name": "title",
+     "label": "Tytuł",
+     "widget": "string"
+    },
+    {
+     "name": "lead",
+     "label": "Wstęp",
+     "widget": "text"
+    },
+    {
+     "name": "zdjecie",
+     "label": "Zdjęcie",
+     "widget": "image"
+    },
+    {
+     "name": "body",
+     "label": "Treść",
+     "widget": "markdown",
+     "buttons": [
+      "bold",
+      "italic",
+      "link",
+      "heading-three",
+      "bulleted-list",
+      "numbered-list"
+     ],
+     "editor_components": [
+      "image"
+     ]
+    },
+    {
+     "name": "kolejnosc",
+     "label": "Kolejność na liście",
+     "widget": "number",
+     "hint": "Mniejsza liczba = wyżej.",
+     "value_type": "int",
+     "default": 100
+    },
+    {
+     "name": "seo_title",
+     "label": "Tytuł dla Google",
+     "widget": "string",
+     "hint": "Puste = zwykły tytuł.",
+     "required": false
+    },
+    {
+     "name": "desc",
+     "label": "Opis dla Google",
+     "widget": "text",
+     "hint": "Do 160 znaków. Puste = wstęp.",
+     "required": false
+    }
+   ]
+  },
+  {
+   "name": "produkty",
+   "label": "Produkty",
+   "label_singular": "produkt",
+   "folder": "data/tresci/produkty",
+   "extension": "json",
+   "format": "json",
+   "create": false,
+   "delete": false,
+   "duplicate": false,
+   "identifier_field": "name",
+   "summary": "{{name}}",
+   "sortable_fields": {
+    "fields": [
+     "kolejnosc",
+     "name"
+    ],
+    "default": {
+     "field": "kolejnosc",
+     "direction": "ascending"
+    }
+   },
+   "description": "Nowy produkt wymaga przygotowania zdjęć, dlatego dodajemy go poza panelem.",
+   "fields": [
+    {
+     "name": "name",
+     "label": "Nazwa",
+     "widget": "string"
+    },
+    {
+     "name": "nazwa_krotka",
+     "label": "Krótka nazwa",
+     "widget": "string"
+    },
+    {
+     "name": "short",
+     "label": "Krótki opis",
+     "widget": "text"
+    },
+    {
+     "name": "nowosc",
+     "label": "Oznacz jako nowość",
+     "widget": "boolean",
+     "required": false
+    },
+    {
+     "name": "fakty",
+     "label": "Hasła na karcie w katalogu",
+     "widget": "list",
+     "label_singular": "hasło",
+     "field": {
+      "name": "tekst",
+      "label": "Hasło",
+      "widget": "string"
+     }
+    },
+    {
+     "name": "features",
+     "label": "Najważniejsze cechy",
+     "widget": "list",
+     "label_singular": "cecha",
+     "field": {
+      "name": "tekst",
+      "label": "Cecha",
+      "widget": "text"
+     }
+    },
+    {
+     "name": "specs",
+     "label": "Dane techniczne",
+     "widget": "list",
+     "required": false,
+     "summary": "{{nazwa}}: {{wartosc}}",
+     "label_singular": "parametr",
+     "fields": [
+      {
+       "name": "nazwa",
+       "label": "Parametr",
+       "widget": "string"
+      },
+      {
+       "name": "wartosc",
+       "label": "Wartość",
+       "widget": "text"
+      }
+     ]
+    },
+    {
+     "name": "use",
+     "label": "Zastosowanie",
+     "widget": "text"
+    },
+    {
+     "name": "seria",
+     "label": "Seria",
+     "widget": "select",
+     "options": [
+      {
+       "label": "Seria ELITE",
+       "value": "elite"
+      },
+      {
+       "label": "Seria PRO",
+       "value": "pro"
+      },
+      {
+       "label": "Ratownictwo wodne",
+       "value": "wodne"
+      },
+      {
+       "label": "Ewakuacja, RKO i pożar",
+       "value": "ewakuacja"
+      },
+      {
+       "label": "Trenażery ran i medyczne",
+       "value": "trenazery"
+      },
+      {
+       "label": "Akcesoria",
+       "value": "akcesoria"
+      }
+     ]
+    },
+    {
+     "name": "kolejnosc",
+     "label": "Kolejność w katalogu",
+     "widget": "number",
+     "hint": "Mniejsza liczba = wyżej.",
+     "value_type": "int"
+    },
+    {
+     "name": "film",
+     "label": "Adres filmu producenta",
+     "widget": "string",
+     "required": false
+    },
+    {
+     "name": "film_mb",
+     "label": "Rozmiar filmu w MB",
+     "widget": "number",
+     "required": false,
+     "value_type": "int"
+    }
+   ]
+  },
+  {
+   "name": "ceny",
+   "label": "Ceny",
+   "files": [
+    {
+     "name": "cennik",
+     "label": "Cennik",
+     "file": "data/cennik.json",
+     "fields": [
+      {
+       "name": "stan_na",
+       "label": "Ceny aktualne na dzień",
+       "widget": "string",
+       "hint": "Format RRRR-MM-DD, np. 2027-01-15.",
+       "pattern": [
+        "^\\d{4}-\\d{2}-\\d{2}$",
+        "Wpisz datę jako RRRR-MM-DD"
+       ]
+      },
+      {
+       "name": "pozycje",
+       "label": "Pozycje z ceną",
+       "widget": "list",
+       "summary": "{{nazwa}} — {{brutto}} zł",
+       "label_singular": "pozycja",
+       "fields": [
+        {
+         "name": "nazwa",
+         "label": "Nazwa w cenniku",
+         "widget": "string"
+        },
+        {
+         "name": "slug",
+         "label": "Produkt",
+         "widget": "select",
+         "options": [
+          {
+           "label": "Manekin ratowniczy PRO ELITE MILITARY",
+           "value": "manekin-pro-elite-military"
+          },
+          {
+           "label": "Manekin ratowniczy PRO ELITE",
+           "value": "manekin-pro-elite"
+          },
+          {
+           "label": "Thorax Trauma Chest — moduł urazów klatki piersiowej",
+           "value": "thorax-trauma-chest"
+          },
+          {
+           "label": "Manekin ratowniczy PRO MILITARY",
+           "value": "manekin-pro-military"
+          },
+          {
+           "label": "Manekin ratowniczy PRO",
+           "value": "manekin-pro"
+          },
+          {
+           "label": "Manekin ratowniczy Standard",
+           "value": "manekin-standard"
+          },
+          {
+           "label": "Symulatory ran",
+           "value": "symulatory-ran"
+          },
+          {
+           "label": "Manekin ratowniczy z funkcją RKO",
+           "value": "manekin-rko"
+          },
+          {
+           "label": "Manekin do ratownictwa wodnego z funkcją RKO",
+           "value": "manekin-wodny-rko"
+          },
+          {
+           "label": "Manekiny do ratownictwa wodnego",
+           "value": "manekiny-ratownictwa-wodnego"
+          },
+          {
+           "label": "Manekin bariatryczny",
+           "value": "manekin-bariatryczny"
+          },
+          {
+           "label": "Manekiny pożarowe",
+           "value": "manekiny-pozarowe"
+          },
+          {
+           "label": "Symulacja medyczna",
+           "value": "symulacja-medyczna"
+          },
+          {
+           "label": "Tactical Trauma Leg — noga urazowa",
+           "value": "tactical-trauma-leg"
+          },
+          {
+           "label": "Surgical Skin Trainer — trenażer szycia ran",
+           "value": "surgical-skin-trainer"
+          },
+          {
+           "label": "Pozostałe produkty",
+           "value": "pozostale-produkty"
+          }
+         ]
+        },
+        {
+         "name": "brutto",
+         "label": "Cena brutto (zł)",
+         "widget": "number",
+         "hint": "Netto liczy się samo (VAT 23%).",
+         "value_type": "float",
+         "min": 0.01,
+         "step": 0.01
+        },
+        {
+         "name": "sklep",
+         "label": "Adres w sklepie",
+         "widget": "string",
+         "required": false
+        }
+       ]
+      },
+      {
+       "name": "na_zapytanie",
+       "label": "Produkty z ceną na zapytanie",
+       "widget": "keyvalue",
+       "hint": "Po lewej identyfikator produktu (nie zmieniać), po prawej tekst.",
+       "required": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "strony",
+   "label": "Teksty na stronach",
+   "files": [
+    {
+     "name": "glowna",
+     "label": "Strona główna",
+     "file": "data/tresci/strony/glowna.json",
+     "fields": [
+      {
+       "name": "hero_tytul",
+       "label": "Główny tytuł",
+       "widget": "string",
+       "hint": "Fragment w **gwiazdkach** ma pełne litery, reszta jest obrysowana."
+      },
+      {
+       "name": "hero_dopisek",
+       "label": "Dopisek pod tytułem",
+       "widget": "string"
+      },
+      {
+       "name": "hero_haslo",
+       "label": "Hasło",
+       "widget": "string"
+      },
+      {
+       "name": "hero_opis",
+       "label": "Opis na górze strony",
+       "widget": "text",
+       "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+      },
+      {
+       "name": "pasek",
+       "label": "Pasek zaufania",
+       "widget": "list",
+       "label_singular": "hasło",
+       "field": {
+        "name": "tekst",
+        "label": "Tekst",
+        "widget": "string"
+       }
+      },
+      {
+       "name": "produkty_tytul",
+       "label": "Produkty — tytuł",
+       "widget": "string"
+      },
+      {
+       "name": "produkty_opis",
+       "label": "Produkty — opis",
+       "widget": "text",
+       "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+      },
+      {
+       "name": "komu_tytul",
+       "label": "Dla kogo — tytuł",
+       "widget": "string"
+      },
+      {
+       "name": "komu_opis",
+       "label": "Dla kogo — opis",
+       "widget": "string"
+      },
+      {
+       "name": "nowosci_tytul",
+       "label": "Nowości — tytuł",
+       "widget": "string"
+      },
+      {
+       "name": "nowosci_opis",
+       "label": "Nowości — opis",
+       "widget": "string"
+      },
+      {
+       "name": "jakosc_tytul",
+       "label": "Szwedzka jakość — tytuł",
+       "widget": "string"
+      },
+      {
+       "name": "jakosc_opis",
+       "label": "Szwedzka jakość — pierwszy akapit",
+       "widget": "text",
+       "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+      },
+      {
+       "name": "jakosc_opis_2",
+       "label": "Szwedzka jakość — drugi akapit",
+       "widget": "text",
+       "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+      },
+      {
+       "name": "zaufanie_tytul",
+       "label": "Zaufanie — tytuł",
+       "widget": "string"
+      },
+      {
+       "name": "zaufanie_opis",
+       "label": "Zaufanie — opis",
+       "widget": "text",
+       "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+      },
+      {
+       "name": "liczby",
+       "label": "Zaufanie — fakty",
+       "widget": "list",
+       "label_singular": "fakt",
+       "fields": [
+        {
+         "name": "liczba",
+         "label": "Wyróżnione słowo",
+         "widget": "string"
+        },
+        {
+         "name": "opis",
+         "label": "Opis",
+         "widget": "string"
+        }
+       ]
+      },
+      {
+       "name": "zaufanie_testy",
+       "label": "Zaufanie — zachęta do testów",
+       "widget": "string"
+      },
+      {
+       "name": "proces_tytul",
+       "label": "Proces zakupu — tytuł",
+       "widget": "string"
+      },
+      {
+       "name": "kroki",
+       "label": "Proces zakupu — kroki",
+       "widget": "list",
+       "summary": "{{tytul}}",
+       "label_singular": "krok",
+       "fields": [
+        {
+         "name": "tytul",
+         "label": "Tytuł",
+         "widget": "string"
+        },
+        {
+         "name": "opis",
+         "label": "Opis",
+         "widget": "text",
+         "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+        }
+       ]
+      },
+      {
+       "name": "faq_tytul",
+       "label": "Pytania — tytuł",
+       "widget": "string"
+      },
+      {
+       "name": "newsletter_tytul",
+       "label": "Newsletter — tytuł",
+       "widget": "string"
+      },
+      {
+       "name": "newsletter_opis",
+       "label": "Newsletter — opis",
+       "widget": "text",
+       "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+      },
+      {
+       "name": "prasa",
+       "label": "Zdjęcia z podpisami",
+       "widget": "list",
+       "summary": "{{podpis}}",
+       "label_singular": "zdjęcie",
+       "fields": [
+        {
+         "name": "zdjecie",
+         "label": "Zdjęcie",
+         "widget": "image"
+        },
+        {
+         "name": "podpis",
+         "label": "Podpis",
+         "widget": "string"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "produkty",
+     "label": "Katalog produktów",
+     "file": "data/tresci/strony/produkty.json",
+     "fields": [
+      {
+       "name": "opis",
+       "label": "Opis pod tytułem",
+       "widget": "text",
+       "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+      }
+     ]
+    },
+    {
+     "name": "cennik",
+     "label": "Cennik — opisy",
+     "file": "data/tresci/strony/cennik.json",
+     "fields": [
+      {
+       "name": "opis",
+       "label": "Opis pod tytułem",
+       "widget": "text",
+       "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+      },
+      {
+       "name": "uwaga",
+       "label": "Uwaga drobnym drukiem",
+       "widget": "text",
+       "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+      }
+     ]
+    },
+    {
+     "name": "dla-kogo",
+     "label": "Dla kogo — wstęp",
+     "file": "data/tresci/strony/dla-kogo.json",
+     "fields": [
+      {
+       "name": "opis",
+       "label": "Opis pod tytułem",
+       "widget": "text",
+       "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+      }
+     ]
+    },
+    {
+     "name": "szkolenia",
+     "label": "Szkolenia — opisy",
+     "file": "data/tresci/strony/szkolenia.json",
+     "fields": [
+      {
+       "name": "opis",
+       "label": "Opis pod tytułem",
+       "widget": "text",
+       "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+      },
+      {
+       "name": "certyfikaty_tytul",
+       "label": "Certyfikaty — tytuł",
+       "widget": "string"
+      },
+      {
+       "name": "certyfikaty_opis",
+       "label": "Certyfikaty — opis",
+       "widget": "text",
+       "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+      },
+      {
+       "name": "zakonczenie",
+       "label": "Tekst na dole strony",
+       "widget": "text",
+       "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+      }
+     ]
+    },
+    {
+     "name": "przetargi",
+     "label": "Przetargi",
+     "file": "data/tresci/strony/przetargi.json",
+     "fields": [
+      {
+       "name": "opis",
+       "label": "Opis pod tytułem",
+       "widget": "text",
+       "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+      },
+      {
+       "name": "wsparcie_tytul",
+       "label": "Wsparcie — tytuł",
+       "widget": "string"
+      },
+      {
+       "name": "wsparcie",
+       "label": "Wsparcie — lista",
+       "widget": "list",
+       "label_singular": "punkt",
+       "field": {
+        "name": "tekst",
+        "label": "Tekst",
+        "widget": "text",
+        "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+       }
+      },
+      {
+       "name": "parametry",
+       "label": "Parametry — lista",
+       "widget": "list",
+       "label_singular": "punkt",
+       "field": {
+        "name": "tekst",
+        "label": "Tekst",
+        "widget": "text",
+        "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+       }
+      },
+      {
+       "name": "parametry_tytul",
+       "label": "Parametry — tytuł",
+       "widget": "string"
+      },
+      {
+       "name": "parametry_opis",
+       "label": "Parametry — opis",
+       "widget": "text",
+       "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+      },
+      {
+       "name": "uwaga",
+       "label": "Uwaga drobnym drukiem",
+       "widget": "string"
+      }
+     ]
+    },
+    {
+     "name": "o-nas",
+     "label": "O nas",
+     "file": "data/tresci/strony/o-nas.json",
+     "fields": [
+      {
+       "name": "producent_opis",
+       "label": "Producent — pierwszy akapit",
+       "widget": "text",
+       "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+      },
+      {
+       "name": "producent_opis_2",
+       "label": "Producent — drugi akapit",
+       "widget": "text",
+       "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+      },
+      {
+       "name": "dystrybutor_opis",
+       "label": "Dystrybutor — pierwszy akapit",
+       "widget": "text",
+       "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+      },
+      {
+       "name": "dystrybutor_opis_2",
+       "label": "Dystrybutor — drugi akapit",
+       "widget": "text",
+       "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+      }
+     ]
+    },
+    {
+     "name": "kontakt",
+     "label": "Kontakt",
+     "file": "data/tresci/strony/kontakt.json",
+     "fields": [
+      {
+       "name": "czas_odpowiedzi",
+       "label": "Informacja o czasie odpowiedzi",
+       "widget": "string"
+      },
+      {
+       "name": "osoby",
+       "label": "Osoby do kontaktu",
+       "widget": "list",
+       "summary": "{{imie}}",
+       "label_singular": "osoba",
+       "fields": [
+        {
+         "name": "imie",
+         "label": "Imię i nazwisko",
+         "widget": "string"
+        },
+        {
+         "name": "rola",
+         "label": "Rola",
+         "widget": "string"
+        },
+        {
+         "name": "telefon",
+         "label": "Telefon",
+         "widget": "string"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "porownanie",
+     "label": "Porównanie — opisy",
+     "file": "data/tresci/strony/porownanie.json",
+     "fields": [
+      {
+       "name": "opis",
+       "label": "Opis pod tytułem",
+       "widget": "text",
+       "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+      },
+      {
+       "name": "dobor_opis",
+       "label": "Dobór w 3 pytaniach — opis",
+       "widget": "text",
+       "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+      }
+     ]
+    },
+    {
+     "name": "do-pobrania",
+     "label": "Do pobrania",
+     "file": "data/tresci/strony/do-pobrania.json",
+     "fields": [
+      {
+       "name": "opis",
+       "label": "Opis pod tytułem",
+       "widget": "text",
+       "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html). Znaczniki {telefon}, {email}, {marka}, {firma} podstawiają dane firmy."
+      }
+     ]
+    },
+    {
+     "name": "faq",
+     "label": "Pytania — wstęp",
+     "file": "data/tresci/strony/faq.json",
+     "fields": [
+      {
+       "name": "opis",
+       "label": "Opis pod tytułem",
+       "widget": "text",
+       "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html). Znaczniki {telefon}, {email}, {marka}, {firma} podstawiają dane firmy."
+      }
+     ]
+    },
+    {
+     "name": "wiedza",
+     "label": "Strefa wiedzy — opisy",
+     "file": "data/tresci/strony/wiedza.json",
+     "fields": [
+      {
+       "name": "opis",
+       "label": "Opis pod tytułem",
+       "widget": "text",
+       "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+      },
+      {
+       "name": "newsletter_tytul",
+       "label": "Newsletter — tytuł",
+       "widget": "string"
+      },
+      {
+       "name": "newsletter_opis",
+       "label": "Newsletter — opis",
+       "widget": "text",
+       "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+      },
+      {
+       "name": "doradztwo",
+       "label": "Ramka pod artykułem",
+       "widget": "text",
+       "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+      }
+     ]
+    },
+    {
+     "name": "zapytanie",
+     "label": "Zapytanie ofertowe",
+     "file": "data/tresci/strony/zapytanie.json",
+     "fields": [
+      {
+       "name": "opis",
+       "label": "Opis pod tytułem",
+       "widget": "text",
+       "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+      },
+      {
+       "name": "rozmowa_opis",
+       "label": "Opis, gdy ktoś umawia rozmowę",
+       "widget": "text",
+       "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+      }
+     ]
+    },
+    {
+     "name": "warunki",
+     "label": "Warunki zakupu",
+     "file": "data/tresci/strony/warunki.json",
+     "fields": [
+      {
+       "name": "opis",
+       "label": "Opis pod tytułem",
+       "widget": "text",
+       "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html). Znaczniki {telefon}, {email}, {marka}, {firma} podstawiają dane firmy."
+      },
+      {
+       "name": "punkty",
+       "label": "Punkty",
+       "widget": "list",
+       "summary": "{{tytul}}",
+       "label_singular": "punkt",
+       "fields": [
+        {
+         "name": "tytul",
+         "label": "Tytuł",
+         "widget": "string"
+        },
+        {
+         "name": "tresc",
+         "label": "Treść",
+         "widget": "text",
+         "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "listy",
+   "label": "Listy i tabele",
+   "files": [
+    {
+     "name": "faq",
+     "label": "Pytania i odpowiedzi",
+     "file": "data/tresci/faq.json",
+     "fields": [
+      {
+       "name": "pytania",
+       "label": "Pytania i odpowiedzi",
+       "widget": "list",
+       "hint": "Pierwsze 4 są też na stronie głównej.",
+       "summary": "{{pytanie}}",
+       "label_singular": "pytanie",
+       "fields": [
+        {
+         "name": "pytanie",
+         "label": "Pytanie",
+         "widget": "string"
+        },
+        {
+         "name": "odpowiedz",
+         "label": "Odpowiedź",
+         "widget": "text",
+         "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "szkolenia",
+     "label": "Lista szkoleń",
+     "file": "data/tresci/szkolenia.json",
+     "fields": [
+      {
+       "name": "kursy",
+       "label": "Szkolenia",
+       "widget": "list",
+       "summary": "{{nazwa}}",
+       "label_singular": "szkolenie",
+       "fields": [
+        {
+         "name": "nazwa",
+         "label": "Nazwa",
+         "widget": "string"
+        },
+        {
+         "name": "opis",
+         "label": "Opis",
+         "widget": "text"
+        },
+        {
+         "name": "ikona",
+         "label": "Ikona",
+         "widget": "select",
+         "options": [
+          {
+           "label": "Krwotok",
+           "value": "stop_bleed"
+          },
+          {
+           "label": "RKO / AED",
+           "value": "aed"
+          },
+          {
+           "label": "Służby ratownicze",
+           "value": "star_life"
+          },
+          {
+           "label": "TECC",
+           "value": "tecc"
+          },
+          {
+           "label": "Dzieci",
+           "value": "child"
+          },
+          {
+           "label": "Pierwsza pomoc",
+           "value": "first_aid"
+          },
+          {
+           "label": "Instruktor",
+           "value": "instructor"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "branze",
+     "label": "Branże (Dla kogo)",
+     "file": "data/tresci/branze.json",
+     "fields": [
+      {
+       "name": "branze",
+       "label": "Branże",
+       "widget": "list",
+       "summary": "{{name}}",
+       "label_singular": "branża",
+       "fields": [
+        {
+         "name": "name",
+         "label": "Nazwa",
+         "widget": "string"
+        },
+        {
+         "name": "desc",
+         "label": "Opis",
+         "widget": "text"
+        },
+        {
+         "name": "products",
+         "label": "Polecane produkty",
+         "widget": "select",
+         "multiple": true,
+         "options": [
+          {
+           "label": "Manekin ratowniczy PRO ELITE MILITARY",
+           "value": "manekin-pro-elite-military"
+          },
+          {
+           "label": "Manekin ratowniczy PRO ELITE",
+           "value": "manekin-pro-elite"
+          },
+          {
+           "label": "Thorax Trauma Chest — moduł urazów klatki piersiowej",
+           "value": "thorax-trauma-chest"
+          },
+          {
+           "label": "Manekin ratowniczy PRO MILITARY",
+           "value": "manekin-pro-military"
+          },
+          {
+           "label": "Manekin ratowniczy PRO",
+           "value": "manekin-pro"
+          },
+          {
+           "label": "Manekin ratowniczy Standard",
+           "value": "manekin-standard"
+          },
+          {
+           "label": "Symulatory ran",
+           "value": "symulatory-ran"
+          },
+          {
+           "label": "Manekin ratowniczy z funkcją RKO",
+           "value": "manekin-rko"
+          },
+          {
+           "label": "Manekin do ratownictwa wodnego z funkcją RKO",
+           "value": "manekin-wodny-rko"
+          },
+          {
+           "label": "Manekiny do ratownictwa wodnego",
+           "value": "manekiny-ratownictwa-wodnego"
+          },
+          {
+           "label": "Manekin bariatryczny",
+           "value": "manekin-bariatryczny"
+          },
+          {
+           "label": "Manekiny pożarowe",
+           "value": "manekiny-pozarowe"
+          },
+          {
+           "label": "Symulacja medyczna",
+           "value": "symulacja-medyczna"
+          },
+          {
+           "label": "Tactical Trauma Leg — noga urazowa",
+           "value": "tactical-trauma-leg"
+          },
+          {
+           "label": "Surgical Skin Trainer — trenażer szycia ran",
+           "value": "surgical-skin-trainer"
+          },
+          {
+           "label": "Pozostałe produkty",
+           "value": "pozostale-produkty"
+          }
+         ]
+        },
+        {
+         "name": "anchor",
+         "label": "Identyfikator w adresie",
+         "widget": "string",
+         "hint": "Małe litery i myślniki, bez spacji.",
+         "pattern": [
+          "^[a-z0-9-]+$",
+          "Tylko małe litery, cyfry i myślniki"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "porownanie",
+     "label": "Tabela porównawcza",
+     "file": "data/tresci/porownanie.json",
+     "fields": [
+      {
+       "name": "wiersze",
+       "label": "Wiersze",
+       "widget": "list",
+       "summary": "{{cecha}}",
+       "label_singular": "wiersz",
+       "fields": [
+        {
+         "name": "cecha",
+         "label": "Cecha",
+         "widget": "string"
+        },
+        {
+         "name": "manekin-pro-elite-military",
+         "label": "PRO ELITE MILITARY",
+         "widget": "string",
+         "required": false
+        },
+        {
+         "name": "manekin-pro-elite",
+         "label": "PRO ELITE",
+         "widget": "string",
+         "required": false
+        },
+        {
+         "name": "manekin-pro-military",
+         "label": "PRO MILITARY",
+         "widget": "string",
+         "required": false
+        },
+        {
+         "name": "manekin-pro",
+         "label": "PRO",
+         "widget": "string",
+         "required": false
+        },
+        {
+         "name": "manekin-standard",
+         "label": "Standard",
+         "widget": "string",
+         "required": false
+        },
+        {
+         "name": "manekin-rko",
+         "label": "z funkcją RKO",
+         "widget": "string",
+         "required": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "serie",
+     "label": "Serie produktów",
+     "file": "data/tresci/serie.json",
+     "fields": [
+      {
+       "name": "serie",
+       "label": "Serie",
+       "widget": "list",
+       "hint": "Można zmieniać teksty i kolejność.",
+       "allow_add": false,
+       "allow_remove": false,
+       "summary": "{{nazwa}}",
+       "fields": [
+        {
+         "name": "nazwa",
+         "label": "Nazwa",
+         "widget": "string"
+        },
+        {
+         "name": "opis",
+         "label": "Opis",
+         "widget": "string"
+        },
+        {
+         "name": "zdjecie",
+         "label": "Zdjęcie z produktu",
+         "widget": "select",
+         "options": [
+          {
+           "label": "Manekin ratowniczy PRO ELITE MILITARY",
+           "value": "manekin-pro-elite-military"
+          },
+          {
+           "label": "Manekin ratowniczy PRO ELITE",
+           "value": "manekin-pro-elite"
+          },
+          {
+           "label": "Thorax Trauma Chest — moduł urazów klatki piersiowej",
+           "value": "thorax-trauma-chest"
+          },
+          {
+           "label": "Manekin ratowniczy PRO MILITARY",
+           "value": "manekin-pro-military"
+          },
+          {
+           "label": "Manekin ratowniczy PRO",
+           "value": "manekin-pro"
+          },
+          {
+           "label": "Manekin ratowniczy Standard",
+           "value": "manekin-standard"
+          },
+          {
+           "label": "Symulatory ran",
+           "value": "symulatory-ran"
+          },
+          {
+           "label": "Manekin ratowniczy z funkcją RKO",
+           "value": "manekin-rko"
+          },
+          {
+           "label": "Manekin do ratownictwa wodnego z funkcją RKO",
+           "value": "manekin-wodny-rko"
+          },
+          {
+           "label": "Manekiny do ratownictwa wodnego",
+           "value": "manekiny-ratownictwa-wodnego"
+          },
+          {
+           "label": "Manekin bariatryczny",
+           "value": "manekin-bariatryczny"
+          },
+          {
+           "label": "Manekiny pożarowe",
+           "value": "manekiny-pozarowe"
+          },
+          {
+           "label": "Symulacja medyczna",
+           "value": "symulacja-medyczna"
+          },
+          {
+           "label": "Tactical Trauma Leg — noga urazowa",
+           "value": "tactical-trauma-leg"
+          },
+          {
+           "label": "Surgical Skin Trainer — trenażer szycia ran",
+           "value": "surgical-skin-trainer"
+          },
+          {
+           "label": "Pozostałe produkty",
+           "value": "pozostale-produkty"
+          }
+         ]
+        },
+        {
+         "name": "id",
+         "widget": "hidden"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "firma",
+   "label": "Dane firmy",
+   "files": [
+    {
+     "name": "firma",
+     "label": "Dane firmy, opinie, dostawy",
+     "file": "data/site.json",
+     "fields": [
+      {
+       "name": "firma",
+       "label": "Dane firmy",
+       "widget": "object",
+       "fields": [
+        {
+         "name": "nazwa",
+         "label": "Marka",
+         "widget": "string"
+        },
+        {
+         "name": "opis",
+         "label": "Podpis pod marką",
+         "widget": "string"
+        },
+        {
+         "name": "telefon",
+         "label": "Telefon",
+         "widget": "string"
+        },
+        {
+         "name": "email",
+         "label": "E-mail",
+         "widget": "string"
+        },
+        {
+         "name": "nazwa_pelna",
+         "label": "Pełna nazwa spółki",
+         "widget": "string"
+        },
+        {
+         "name": "adres_ulica",
+         "label": "Ulica i numer",
+         "widget": "string"
+        },
+        {
+         "name": "adres_miasto",
+         "label": "Kod i miasto",
+         "widget": "string"
+        },
+        {
+         "name": "nip",
+         "label": "NIP",
+         "widget": "string"
+        },
+        {
+         "name": "krs",
+         "label": "KRS",
+         "widget": "string"
+        },
+        {
+         "name": "regon",
+         "label": "REGON",
+         "widget": "string"
+        }
+       ]
+      },
+      {
+       "name": "opinie",
+       "label": "Opinie klientów",
+       "widget": "object",
+       "hint": "Wyłącznie prawdziwe opinie, za zgodą autora.",
+       "fields": [
+        {
+         "name": "wpisy",
+         "label": "Opinie",
+         "widget": "list",
+         "required": false,
+         "label_singular": "opinia",
+         "fields": [
+          {
+           "name": "tresc",
+           "label": "Treść",
+           "widget": "text"
+          },
+          {
+           "name": "autor",
+           "label": "Autor",
+           "widget": "string"
+          },
+          {
+           "name": "organizacja",
+           "label": "Organizacja",
+           "widget": "string",
+           "required": false
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "meldunek",
+       "label": "Zrealizowane dostawy",
+       "widget": "object",
+       "hint": "Wyłącznie prawdziwe dostawy, bez nazwy odbiorcy.",
+       "fields": [
+        {
+         "name": "wpisy",
+         "label": "Dostawy",
+         "widget": "list",
+         "required": false,
+         "label_singular": "dostawa",
+         "fields": [
+          {
+           "name": "data",
+           "label": "Miesiąc",
+           "widget": "string",
+           "hint": "RRRR-MM",
+           "pattern": [
+            "^\\d{4}-\\d{2}$",
+            "Wpisz jako RRRR-MM"
+           ]
+          },
+          {
+           "name": "model",
+           "label": "Model",
+           "widget": "string"
+          },
+          {
+           "name": "odbiorca",
+           "label": "Typ odbiorcy",
+           "widget": "string"
+          },
+          {
+           "name": "region",
+           "label": "Region",
+           "widget": "string"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

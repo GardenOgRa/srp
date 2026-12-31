@@ -1,0 +1,25 @@
+{
+  "kolejnosc": 160,
+  "slug": "pozostale-produkty",
+  "name": "Pozostałe produkty",
+  "nazwa_krotka": "Pozostałe produkty",
+  "seria": "akcesoria",
+  "nowosc": false,
+  "short": "Akcesoria i pozostałe pozycje: krew symulacyjna, stazy, materiały do packingu, torby transportowe oraz produkty partnerów.",
+  "fakty": [
+    "Krew symulacyjna",
+    "Stazy",
+    "Torby"
+  ],
+  "features": [
+    "Krew symulacyjna — standardowa i zapachowa",
+    "Stazy taktyczne CAT Gen 7 i SAM XT",
+    "Gaza do tamponady ran, strzykawki ciśnieniowe, butelki, przewody PVC",
+    "SRP Training Lubricant 250 ml — środek poślizgowy do dróg oddechowych manekinów PRO ELITE",
+    "Części do manekina wodnego z RKO: płuca z drogami oddechowymi i twarz",
+    "Torby transportowe i magazynowe ze wzmocnionego PVC",
+    "Produkty firm partnerskich z zakresu symulacji medycznej i defibrylacji — zapytaj o dostępność w Polsce"
+  ],
+  "specs": [],
+  "use": "Uzupełnienie wyposażenia ośrodków szkoleniowych i instruktorów."
+}

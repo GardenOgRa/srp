@@ -1,0 +1,103 @@
+{
+  "wiersze": [
+    {
+      "cecha": "Wzrost",
+      "manekin-pro-elite-military": "180 cm",
+      "manekin-pro-elite": "180 cm",
+      "manekin-pro-military": "180 cm",
+      "manekin-pro": "180 cm",
+      "manekin-standard": "180 cm (dziecięcy 100 cm)",
+      "manekin-rko": "ok. 180 cm"
+    },
+    {
+      "cecha": "Masa",
+      "manekin-pro-elite-military": "50–80 kg (40–90 na zam.)",
+      "manekin-pro-elite": "50–80 kg (40–90 na zam.)",
+      "manekin-pro-military": "50–80 kg (40–90 na zam.)",
+      "manekin-pro": "50–80 kg (40–90 na zam.)",
+      "manekin-standard": "50–80 kg / dziecięcy 15 kg",
+      "manekin-rko": "ok. 45 kg"
+    },
+    {
+      "cecha": "Rany krwawiące (zewn. źródło krwi)",
+      "manekin-pro-elite-military": "3 (amputacja, postrzał, cięta)",
+      "manekin-pro-elite": "3 (złamanie uda, postrzał, cięta)",
+      "manekin-pro-military": "1 (amputacja urazowa)",
+      "manekin-pro": "1 (złamanie uda) + moduły opcjonalne",
+      "manekin-standard": "—",
+      "manekin-rko": "—"
+    },
+    {
+      "cecha": "Drogi oddechowe / intubacja",
+      "manekin-pro-elite-military": "tak — pełny symulator",
+      "manekin-pro-elite": "tak — pełny symulator",
+      "manekin-pro-military": "—",
+      "manekin-pro": "adapter opcjonalny",
+      "manekin-standard": "—",
+      "manekin-rko": "model 15-9181HLRI: intubacja"
+    },
+    {
+      "cecha": "Regulowane tętno (0/70/120)",
+      "manekin-pro-elite-military": "tak, obie ręce",
+      "manekin-pro-elite": "tak, obie ręce",
+      "manekin-pro-military": "—",
+      "manekin-pro": "moduł opcjonalny",
+      "manekin-standard": "—",
+      "manekin-rko": "—"
+    },
+    {
+      "cecha": "Głośnik (oddech, scenariusz)",
+      "manekin-pro-elite-military": "tak",
+      "manekin-pro-elite": "tak",
+      "manekin-pro-military": "—",
+      "manekin-pro": "moduł opcjonalny",
+      "manekin-standard": "—",
+      "manekin-rko": "—"
+    },
+    {
+      "cecha": "Wkłucia obwodowe (PVK)",
+      "manekin-pro-elite-military": "tak",
+      "manekin-pro-elite": "tak",
+      "manekin-pro-military": "tak",
+      "manekin-pro": "tak",
+      "manekin-standard": "—",
+      "manekin-rko": "ramiona opcjonalne"
+    },
+    {
+      "cecha": "Funkcja RKO / defibrylacja",
+      "manekin-pro-elite-military": "—",
+      "manekin-pro-elite": "—",
+      "manekin-pro-military": "—",
+      "manekin-pro": "—",
+      "manekin-standard": "—",
+      "manekin-rko": "tak, zgodny z ShockLink™"
+    },
+    {
+      "cecha": "Termowizja FLIR / IR",
+      "manekin-pro-elite-military": "tak",
+      "manekin-pro-elite": "tak",
+      "manekin-pro-military": "tak",
+      "manekin-pro": "tak",
+      "manekin-standard": "tak",
+      "manekin-rko": "tak"
+    },
+    {
+      "cecha": "Testy ogniowe / TÜV",
+      "manekin-pro-elite-military": "—",
+      "manekin-pro-elite": "—",
+      "manekin-pro-military": "—",
+      "manekin-pro": "—",
+      "manekin-standard": "EN ISO 6941, FAR 25.853b, TÜV",
+      "manekin-rko": "TÜV"
+    },
+    {
+      "cecha": "Typowe zastosowanie",
+      "manekin-pro-elite-military": "TCCC, wojsko, medycyna taktyczna",
+      "manekin-pro-elite": "służby ratownicze, medycyna, wojsko",
+      "manekin-pro-military": "pole walki, masywne krwotoki",
+      "manekin-pro": "ratownictwo polowe, ewakuacja",
+      "manekin-standard": "dym, ogień, woda, ewakuacja",
+      "manekin-rko": "ewakuacja + resuscytacja"
+    }
+  ]
+}

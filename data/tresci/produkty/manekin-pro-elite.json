@@ -1,0 +1,48 @@
+{
+  "kolejnosc": 20,
+  "slug": "manekin-pro-elite",
+  "name": "Manekin ratowniczy PRO ELITE",
+  "nazwa_krotka": "PRO ELITE",
+  "seria": "elite",
+  "nowosc": false,
+  "short": "Zaawansowany manekin do treningu zabezpieczania dróg oddechowych i kontroli krwotoków, z możliwością wkłuć dożylnych i głośnikiem do dźwięków scenariusza.",
+  "fakty": [
+    "Drogi oddechowe",
+    "Wkłucia obwodowe",
+    "3 rany"
+  ],
+  "features": [
+    "Symulator dróg oddechowych: zakładanie rurki nosowo-gardłowej i ustno-gardłowej, i-gel, maski krtaniowej, intubacja",
+    "Wentylacja metodą usta-usta, przez maskę i workiem samorozprężalnym z widoczną pracą klatki piersiowej",
+    "Wyczuwalne, regulowane tętno (0 / 70 / 120/min) na obu rękach",
+    "Wbudowany głośnik — odgłosy oddechu i dźwięki scenariusza",
+    "Trzy rany z zewnętrznym źródłem krwi: otwarte złamanie kości udowej (staza), rana postrzałowa pachwiny (tamponada), rana cięta ramienia (ucisk / opatrunek)",
+    "Miejsca do wkłuć dożylnych na przedramionach i grzbietach dłoni",
+    "Drogi oddechowe wyjmowane przez zamek błyskawiczny i otwierana część brzuszna ułatwiają serwis",
+    "Widoczny w kamerach termowizyjnych (FLIR / IR)",
+    "Rozbudowa: wymienny moduł urazów klatki piersiowej Thorax Trauma Chest (nowość)"
+  ],
+  "specs": [
+    {
+      "nazwa": "Wzrost",
+      "wartosc": "180 cm"
+    },
+    {
+      "nazwa": "Masa",
+      "wartosc": "50 / 60 / 70 / 80 kg (na zamówienie 40–90 kg)"
+    },
+    {
+      "nazwa": "Zakres temperatur pracy",
+      "wartosc": "od −30°C do +70°C"
+    },
+    {
+      "nazwa": "Materiał",
+      "wartosc": "wytrzymała, ekologiczna skóra, elementy silikonowe, wzmocnione przewody PVC"
+    },
+    {
+      "nazwa": "W zestawie",
+      "wartosc": "czarne umundurowanie taktyczne M90, buty na stałe, butelki i przewody do symulacji krwi, lubrykant treningowy SRP do dróg oddechowych"
+    }
+  ],
+  "use": "Zaawansowane szkolenia służb ratowniczych, wojska i personelu medycznego — scenariusze urazowe łączące udrażnianie dróg oddechowych, wentylację i tamowanie krwotoków."
+}

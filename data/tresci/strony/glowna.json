@@ -1,0 +1,83 @@
+{
+  "hero_tytul": "Szwedzkie **manekiny ratownicze** i symulatory ran",
+  "hero_dopisek": "— wyłączny dystrybutor w Polsce",
+  "hero_haslo": "Przenieś swój trening ratowniczy na wyższy poziom",
+  "hero_opis": "Ręcznie wykonywany w Szwecji sprzęt dla straży, wojska, ratownictwa medycznego i wodnego. Ceny są jawne — zobacz cennik albo zapytaj o pakiet ze szkoleniem i dokumenty do przetargu.",
+  "pasek": [
+    "🇸🇪 Made in Sweden — ręcznie od 2009",
+    "Certyfikat TÜV · testy ogniowe EN ISO 6941",
+    "Numery NSN i kod NCAGE",
+    "Serwis i części w Polsce",
+    "Wsparcie zamówień publicznych"
+  ],
+  "produkty_tytul": "Wybierz serię",
+  "produkty_opis": "Manekiny SRP odwzorowują ciało człowieka pod względem masy, ruchomości stawów i oporu — od ewakuacji w dymie po taktyczną opiekę nad poszkodowanym.",
+  "komu_tytul": "Kim jesteś?",
+  "komu_opis": "Wybierz swoją służbę — pokażemy, od czego warto zacząć.",
+  "nowosci_tytul": "Nowości od SRP",
+  "nowosci_opis": "Nowe moduły urazowe i trenażery od producenta. Cenę i termin dostawy podajemy w wycenie.",
+  "jakosc_tytul": "Żeby prawdziwa akcja była już tym drugim razem",
+  "jakosc_opis": "Svenska Räddningsprodukter AB od 2009 roku ręcznie wytwarza manekiny i symulatory ran w miejscowości Sala w Szwecji. Jako wyłączny dystrybutor zapewniamy w Polsce doradztwo, sprzedaż, serwis i szkolenia.",
+  "jakosc_opis_2": "Szkolenia RKO, pierwszej pomocy, Stop the Bleed® i TECC prowadzą instruktorzy z doświadczeniem operacyjnym — na tym samym sprzęcie.",
+  "zaufanie_tytul": "Sprawdzone w codziennej służbie",
+  "zaufanie_opis": "Produkty SRP pracują w jednostkach straży pożarnej, policji, wojska, ratownictwa medycznego i morskiego — tam, gdzie sprzęt musi wytrzymać setki ćwiczeń rocznie.",
+  "liczby": [
+    {
+      "liczba": "Od 2009",
+      "opis": "ręczna produkcja w Szwecji"
+    },
+    {
+      "liczba": "TÜV",
+      "opis": "certyfikat, testy ogniowe EN ISO 6941 i FAR 25.853b"
+    },
+    {
+      "liczba": "NATO",
+      "opis": "numery NSN, kod NCAGE producenta AE82N"
+    },
+    {
+      "liczba": "Do 20 lat",
+      "opis": "gwarancji na wybrane produkty, serwis w Polsce"
+    }
+  ],
+  "zaufanie_testy": "Chcesz sprawdzić sprzęt we własnych procedurach przed zakupem? Porozmawiajmy o testach.",
+  "proces_tytul": "Od pierwszej rozmowy do gotowego ośrodka ćwiczeń",
+  "kroki": [
+    {
+      "tytul": "Konsultacja i dobór",
+      "opis": "Rozmawiamy o Waszych scenariuszach ćwiczeń i budżecie — doradzimy konfigurację zamiast sprzedawać „z katalogu”."
+    },
+    {
+      "tytul": "Rozmowa o produkcie",
+      "opis": "30 minut online lub telefonicznie: pokazujemy sprzęt na filmach instruktażowych, odpowiadamy na pytania o Wasze scenariusze. Pokaz na żywo — na życzenie, gdy egzemplarz demonstracyjny jest dostępny."
+    },
+    {
+      "tytul": "Oferta lub przetarg",
+      "opis": "Przygotowujemy wycenę, dokumentację do zamówień publicznych (OPZ, certyfikaty) i warianty finansowania."
+    },
+    {
+      "tytul": "Dostawa i wdrożenie",
+      "opis": "Dostawa, szkolenie instruktorów z wykorzystania sprzętu w scenariuszach oraz serwis i części w Polsce."
+    }
+  ],
+  "faq_tytul": "Najczęstsze pytania kupujących",
+  "newsletter_tytul": "Bądź na bieżąco",
+  "newsletter_opis": "Nowe produkty, terminy szkoleń otwartych i praktyczne materiały dla instruktorów — maksymalnie raz w miesiącu, bez spamu.",
+  "prasa": [
+    {
+      "zdjecie": "/img/home-10.jpg",
+      "podpis": "Dagens Nyheter — szkolenia z tamowania krwotoków"
+    },
+    {
+      "zdjecie": "/img/home-11.jpg",
+      "podpis": "Kongres strażaków francuskich, Tuluza 2023"
+    },
+    {
+      "zdjecie": "/img/home-12.jpg",
+      "podpis": "Targi Enforce Tac, Norymberga"
+    },
+    {
+      "zdjecie": "/img/home-09.png",
+      "podpis": "SRP należy do SOFF — zrzeszenia szwedzkich firm obronnych"
+    }
+  ]
+}
