@@ -867,12 +867,6 @@
        "label": "Opis pod tytułem",
        "widget": "text",
        "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
-      },
-      {
-       "name": "dobor_opis",
-       "label": "Dobór w 3 pytaniach — opis",
-       "widget": "text",
-       "hint": "Można użyć **pogrubienia** i [linku](/kontakt.html)."
       }
      ]
     },

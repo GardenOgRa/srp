@@ -1,6 +1,6 @@
 {
-  "_opis": "Ceny katalogowe SRP publikowane na stronie. Źródło: sklep.turbomedic.pl (producent SRP), odczyt ręczny. Edytuj w panelu; podajemy cenę brutto, netto liczy build.py — build.py renderuje blok cen na kartach produktów i stronę cennik.html. Ceny zakupu i marże NIGDY tutaj (repozytorium publiczne).",
-  "zrodlo": "https://www.sklep.turbomedic.pl/pl/producer/SRP-Swedish-Rescue-Products/18",
+  "_opis": "Ceny katalogowe SRP publikowane na stronie. Źródło: turbomedic.pl/sprzet (produkty SRP), odczyt ręczny. Edytuj w panelu; podajemy cenę brutto, netto liczy build.py — build.py renderuje blok cen na kartach produktów i stronę cennik.html. Ceny zakupu i marże NIGDY tutaj (repozytorium publiczne).",
+  "zrodlo": "https://turbomedic.pl/sprzet/",
   "stan_na": "2026-09-17",
   "waluta": "PLN",
   "vat_proc": 23,
@@ -11,85 +11,85 @@
       "slug": "manekin-pro-elite-military",
       "nazwa": "Manekin ratowniczy PRO ELITE MILITARY",
       "brutto": 70100.0,
-      "sklep": "https://www.sklep.turbomedic.pl/pl/p/Fantom-wysokiej-wiernosci-PRO-ELITE-MILITARY/69"
+      "sklep": "https://turbomedic.pl/sprzet/fantom-wysokiej-wiernosci-pro-elite-military/"
     },
     {
       "slug": "manekin-pro-elite",
       "nazwa": "Manekin ratowniczy PRO ELITE",
       "brutto": 59990.0,
-      "sklep": "https://www.sklep.turbomedic.pl/pl/p/Fantom-wysokiej-wiernosci-PRO-ELITE/70"
+      "sklep": "https://turbomedic.pl/sprzet/fantom-wysokiej-wiernosci-pro-elite/"
     },
     {
       "slug": "manekin-pro-military",
       "nazwa": "Manekin ratowniczy PRO MILITARY",
       "brutto": 24850.0,
-      "sklep": "https://www.sklep.turbomedic.pl/pl/p/Fantom-wysokiej-wiernosci-RESCUE-MANNIKIN-PRO-MILITARY-/66"
+      "sklep": "https://turbomedic.pl/sprzet/fantom-wysokiej-wiernosci-rescue-mannikin-pro-military/"
     },
     {
       "slug": "manekin-pro",
       "nazwa": "Manekin ratowniczy PRO",
       "brutto": 12000.0,
-      "sklep": "https://www.sklep.turbomedic.pl/pl/p/Fantom-wysokiej-wiernosci-RESCUE-MANNIKIN-PRO/52"
+      "sklep": "https://turbomedic.pl/sprzet/fantom-wysokiej-wiernosci-rescue-mannikin-pro/"
     },
     {
       "slug": "manekin-standard",
       "nazwa": "Manekin ratowniczy Standard — osoba dorosła",
       "brutto": 6199.0,
-      "sklep": "https://www.sklep.turbomedic.pl/pl/p/Manekin-ratowniczy-STANDARD-osoba-dorosla/72"
+      "sklep": "https://turbomedic.pl/sprzet/manekin-ratowniczy-standard-osoba-dorosa/"
     },
     {
       "slug": "manekin-standard",
       "nazwa": "Manekin ratowniczy Standard — dziecko",
       "brutto": 4340.0,
-      "sklep": "https://www.sklep.turbomedic.pl/pl/p/Manekin-ratowniczy-STANDARD-dziecko/73"
+      "sklep": "https://turbomedic.pl/sprzet/manekin-ratowniczy-standard-dziecko/"
     },
     {
       "slug": "manekin-rko",
       "nazwa": "Manekin ratowniczy z funkcją RKO",
       "brutto": 8120.0,
-      "sklep": "https://www.sklep.turbomedic.pl/pl/p/Manekin-ratowniczy-z-funkcja-RKO/74"
+      "sklep": "https://turbomedic.pl/sprzet/manekin-ratowniczy-z-funkcja-rko/"
     },
     {
       "slug": "manekin-wodny-rko",
       "nazwa": "Manekin do ratownictwa wodnego z funkcją RKO",
       "brutto": 7139.0,
-      "sklep": "https://www.sklep.turbomedic.pl/pl/p/Fantom-ratowniczy-wodny-z-funkcja-RKO/75"
+      "sklep": "https://turbomedic.pl/sprzet/fantom-ratowniczy-wodny-z-funkcja-rko/"
     },
     {
       "slug": "manekin-bariatryczny",
       "nazwa": "Manekin bariatryczny",
       "brutto": 14900.0,
-      "sklep": "https://www.sklep.turbomedic.pl/pl/p/Manekin-osoby-otylej/76"
+      "sklep": "https://turbomedic.pl/sprzet/manekin-osoby-otyej/"
     },
     {
       "slug": "manekiny-pozarowe",
       "nazwa": "Manekin pożarowy",
       "brutto": 2539.0,
-      "sklep": "https://www.sklep.turbomedic.pl/pl/p/Manekin-pozarowy/71"
+      "sklep": "https://turbomedic.pl/sprzet/manekin-pozarowy/"
     },
     {
       "slug": "symulatory-ran",
       "nazwa": "Symulator rany postrzałowej",
       "brutto": 2450.0,
-      "sklep": "https://www.sklep.turbomedic.pl/pl/p/Trenazer-pakowania-rany-GUNSHOT-WOUND/50"
+      "sklep": "https://turbomedic.pl/sprzet/trenazer-pakowania-rany-gunshot-wound/"
     },
     {
       "slug": "symulatory-ran",
       "nazwa": "Symulator rany kłutej",
       "brutto": 2450.0,
-      "sklep": "https://www.sklep.turbomedic.pl/pl/p/Trenazer-pakowania-rany-KNIFE-STAB-WOUND/51"
+      "sklep": "https://turbomedic.pl/sprzet/trenazer-pakowania-rany-knife-stab-wound/"
     },
     {
       "slug": "pozostale-produkty",
       "nazwa": "Krew symulacyjna SRP, 1 litr",
       "brutto": 320.0,
-      "sklep": "https://www.sklep.turbomedic.pl/pl/p/Krew-symulacyjna-SRP-1-litr/67"
+      "sklep": "https://turbomedic.pl/sprzet/krew-symulacyjna-srp-1-litr/"
     },
     {
       "slug": "pozostale-produkty",
       "nazwa": "Krew symulacyjna SRP RealScent Trauma, 1 litr",
       "brutto": 390.0,
-      "sklep": "https://www.sklep.turbomedic.pl/pl/p/Krew-symulacyjna-SRP-RealScent-Trauma-1-litr-/68"
+      "sklep": "https://turbomedic.pl/sprzet/krew-symulacyjna-srp-realscent-trauma-1-litr/"
     }
   ],
   "na_zapytanie": {

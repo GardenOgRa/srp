@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wycena manekinów ratowniczych i szkoleń | SRP Polska</title>
-<meta name="description" content="Zapytanie ofertowe na manekiny ratownicze, symulatory ran i szkolenia SRP. Umów rozmowę o produkcie online. Odpowiadamy w jeden dzień roboczy.">
+<meta name="description" content="Zapytanie ofertowe na manekiny ratownicze, symulatory ran i szkolenia SRP. Umów rozmowę o produkcie online. Odpowiadamy zwykle w jeden dzień roboczy.">
 <link rel="icon" type="image/svg+xml" href="img/srp-logo.svg">
 <meta property="og:title" content="Wycena manekinów ratowniczych i szkoleń | SRP Polska">
-<meta property="og:description" content="Zapytanie ofertowe na manekiny ratownicze, symulatory ran i szkolenia SRP. Umów rozmowę o produkcie online. Odpowiadamy w jeden dzień roboczy.">
+<meta property="og:description" content="Zapytanie ofertowe na manekiny ratownicze, symulatory ran i szkolenia SRP. Umów rozmowę o produkcie online. Odpowiadamy zwykle w jeden dzień roboczy.">
 <meta property="og:image" content="https://srp-polska.pl/img/home-02.jpg">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
@@ -40,7 +40,7 @@
 <div class="page-head"><div class="wrap">
 <h1><span class="tylko-pelny">Zapytanie ofertowe</span><span class="quote-only">Umów rozmowę o produkcie</span></h1>
 <p class="tylko-pelny">Wypełnij formularz — przygotujemy wycenę z aktualną dostępnością, terminem dostawy i wariantami finansowania. Odpowiadamy zwykle w ciągu jednego dnia roboczego. Przygotowujemy również kompletną dokumentację do zamówień publicznych.</p>
-<p class="quote-only">Podaj imię i nazwisko oraz e-mail albo telefon — odezwiemy się w ciągu jednego dnia roboczego i ustalimy termin 30-minutowej rozmowy (online lub telefonicznie). Pilne? Zadzwoń: <a href="tel:+48660408679" style="color:#fff">+48 660 408 679</a>.</p>
+<p class="quote-only">Podaj imię i nazwisko oraz e-mail albo telefon — odezwiemy się zwykle w ciągu jednego dnia roboczego i ustalimy termin 30-minutowej rozmowy (online lub telefonicznie). Pilne? Zadzwoń: <a href="tel:+48660408679" style="color:#fff">+48 660 408 679</a>.</p>
 </div></div>
 <section><div class="wrap">
 <form action="https://n8n.ogrodowiak.pl/webhook/srp-lead" method="post" data-lead-form="1" id="zapytanie" data-check="srpCheck" style="max-width:820px">
@@ -109,7 +109,7 @@
   var lista=document.getElementById('produkty-lista'), ile=document.getElementById('produkty-ile');
   function licz(){ var n=f.querySelectorAll('[name=products]:checked').length; ile.textContent=n?'— zaznaczono: '+n:'(zaznacz dowolne)'; }
   f.querySelectorAll('[name=products]').forEach(function(c){ c.addEventListener('change',licz); });
-  var slug=q.get('produkt');
+  var slug=q.get('produkt'); if(!Object.prototype.hasOwnProperty.call(NAZWY,slug)) slug='';
   if(slug){ var c=f.querySelector('[name=products][value="'+slug.replace(/[^a-z0-9-]/g,'')+'"]'); if(c){ c.checked=true; lista.open=true; } }
   if(NAZWY[slug]){ var po=document.getElementById('pytasz-o'); po.textContent='Pytasz o: '+NAZWY[slug]; po.hidden=false; }
   if(q.get('karta')==='1' && NAZWY[slug]) msg.value='Proszę o kartę katalogową (PDF): '+NAZWY[slug]+'.';

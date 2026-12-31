@@ -5,7 +5,7 @@
   "nazwa_krotka": "manekin Standard",
   "seria": "ewakuacja",
   "nowosc": false,
-  "short": "Klasyczny, niezwykle wytrzymały manekin ewakuacyjny do ćwiczeń w dymie, wysokiej temperaturze i na wodzie. Wersja dorosła i dziecięca.",
+  "short": "Klasyczny, niezwykle wytrzymały manekin ewakuacyjny do ćwiczeń w dymie i wysokiej temperaturze. Wersja dorosła i dziecięca.",
   "fakty": [
     "Dorosły i dziecko",
     "Ogień i dym",
@@ -33,5 +33,5 @@
       "wartosc": "torba transportowa ze wzmocnionego PVC (nr art. 15-5150)"
     }
   ],
-  "use": "Przeszukiwanie pomieszczeń w dymie i wysokiej temperaturze, ratownictwo wodne, wypadki komunikacyjne (ewakuacja i stabilizacja), ćwiczenia z termowizją, ewakuacja budynków, ratownictwo wysokościowe, nauka technik podnoszenia pacjentów."
+  "use": "Przeszukiwanie pomieszczeń w dymie i wysokiej temperaturze, wypadki komunikacyjne (ewakuacja i stabilizacja), ćwiczenia z termowizją, ewakuacja budynków, ratownictwo wysokościowe, nauka technik podnoszenia pacjentów."
 }

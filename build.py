@@ -375,22 +375,22 @@ SEO_OPISY = {
                    "zamówienie w sklepie lub oferta indywidualna dla jednostek i przetargów.",
     "dla-kogo.html": "Dobór manekinów treningowych dla straży pożarnej, wojska, ratownictwa medycznego "
                      "i wodnego, szpitali i ośrodków szkoleniowych. Polecane modele SRP.",
-    "porownanie-manekinow.html": "Porównanie manekinów ratowniczych SRP: masa, materiał, funkcje RKO, praca "
-                                 "w wodzie i ogniu. Tabela pomaga wybrać model do Waszych ćwiczeń.",
+    "porownanie-manekinow.html": "Porównanie manekinów ratowniczych SRP: masa, rany krwawiące, drogi oddechowe, "
+                                 "RKO i testy ogniowe. Tabela pomaga wybrać model do Waszych ćwiczeń.",
     "zamowienia-publiczne.html": "Manekiny ratownicze w zamówieniach publicznych: opis przedmiotu zamówienia, "
                                  "numery NSN, certyfikaty oraz wsparcie w postępowaniu.",
     "do-pobrania.html": "Karty katalogowe, certyfikaty i materiały informacyjne o manekinach ratowniczych "
-                        "i symulatorach ran SRP do pobrania.",
+                        "i symulatorach ran SRP — wysyłamy na życzenie.",
     "faq.html": "Najczęstsze pytania o zakup manekinów ratowniczych SRP: ceny, czas dostawy, gwarancja, "
                 "serwis, masy niestandardowe i pokazy sprzętu.",
     "wiedza/index.html": "Strefa wiedzy SRP Polska: jak wybrać manekin ratowniczy, scenariusze ćwiczeń, "
                          "kontrola krwotoków. Artykuły dla instruktorów i jednostek.",
     "szkolenia.html": "Szkolenia RKO, pierwszej pomocy, Stop the Bleed i TECC z użyciem manekinów "
                       "i symulatorów ran SRP. Certyfikowani instruktorzy, zajęcia u klienta.",
-    "warunki-zakupu.html": "Warunki zakupu sprzętu SRP: zamówienie, płatność, czas i koszt dostawy, "
-                           "gwarancja i serwis w Polsce. Informacje dla firm i instytucji.",
+    "warunki-zakupu.html": "Warunki zakupu sprzętu SRP: płatność, dostawa, gwarancja, zwroty "
+                           "i reklamacje. Informacje dla instytucji, firm i klientów indywidualnych.",
     "zapytanie-ofertowe.html": "Zapytanie ofertowe na manekiny ratownicze, symulatory ran i szkolenia SRP. "
-                               "Umów rozmowę o produkcie online. Odpowiadamy w jeden dzień roboczy.",
+                               "Umów rozmowę o produkcie online. Odpowiadamy zwykle w jeden dzień roboczy.",
     "o-nas.html": "SRP Polska (TURBOMEDIC Sp. z o.o.) — wyłączny dystrybutor szwedzkich manekinów "
                   "ratowniczych SRP. Doradztwo, sprzedaż, serwis i szkolenia w całej Polsce.",
     "aktualnosci.html": "Aktualności SRP Polska: wdrożenia manekinów ratowniczych, szkolenia, pokazy "
@@ -747,7 +747,7 @@ section.dark .card p{color:#b5b5b5}
 .ph.has-img img{width:100%;height:100%;object-fit:cover;display:block}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
 .gallery img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border:1px solid var(--line);cursor:pointer}
-video{width:100%;display:block;background:#000;margin-top:14px}
+video{width:100%;max-height:80vh;display:block;background:#000;margin-top:14px}
 
 /* strona produktu */
 .crumbs{font-size:13px;color:var(--muted);margin:26px 0 6px;text-transform:uppercase;letter-spacing:1px}
@@ -830,7 +830,7 @@ table.specs td,table.specs th{border-bottom:1px solid var(--line);padding-top:10
 form{display:grid;gap:16px;max-width:680px}
 label{font-weight:600;font-size:14px;display:grid;gap:6px}
 input,textarea,select{font:inherit;padding:11px 13px;border:1.5px solid #cfcfcf;background:#fff;width:100%}
-input:focus,textarea:focus,select:focus{outline:2px solid var(--yellow)}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--black);box-shadow:0 0 0 4px var(--yellow)}
 form .btn{justify-self:start;cursor:pointer;background:var(--yellow);border-color:var(--yellow);color:var(--black);font-family:inherit}
 .note{font-size:13px;color:var(--muted)}
 
@@ -960,21 +960,8 @@ details.more>.inner{display:grid;gap:16px;padding-bottom:18px}
 .fact span{font-size:14px;color:var(--muted)}
 .press{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
 .press figure{border:1px solid var(--line);background:#fff}
-.press img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.press img{width:100%;aspect-ratio:4/3;object-fit:contain;padding:8px;display:block}
 .press figcaption{font-size:12.5px;color:var(--muted);padding:8px 10px;text-transform:uppercase;letter-spacing:.5px}
-.picker{background:#fff;border:2px solid var(--black);padding:26px 28px;margin-bottom:40px}
-.picker h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:6px}
-.picker fieldset{border:0;margin-top:18px}
-.picker legend{font-weight:700;margin-bottom:8px}
-.picker .opts{display:flex;flex-wrap:wrap;gap:8px}
-.picker .opts label{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #cfcfcf;padding:10px 14px;font-weight:600;cursor:pointer;min-height:44px}
-.picker .opts input{width:auto}
-.picker .opts label:has(input:checked){border-color:var(--black);background:var(--yellow)}
-.picker-out{margin-top:22px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.pick{border:1px solid var(--line);border-left:5px solid var(--yellow);padding:18px 20px;display:flex;flex-direction:column;gap:8px}
-.pick h3{font-family:'Barlow Condensed';font-style:italic;font-weight:800;font-size:22px;margin:0}
-.pick p{font-size:14.5px;color:var(--muted)}
-.pick .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
 .contact-quick{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .btn.wa{background:#25D366;border-color:#25D366;color:#0d0d0d}
 .hero .sub{font-family:'Barlow Condensed';font-style:italic;font-weight:600;font-size:clamp(20px,2.6vw,28px);color:#fff;text-transform:uppercase;margin-top:14px}
@@ -983,7 +970,7 @@ details.more>.inner{display:grid;gap:16px;padding-bottom:18px}
 .hero .hero-title .disp{color:#fff;-webkit-text-stroke:0;text-wrap:balance}
 .hero .hero-title .disp .solid{color:var(--yellow)}
 .sticky-cta{display:none}
-@media(max-width:960px){.facts,.press{grid-template-columns:repeat(2,1fr)}.who-grid{grid-template-columns:repeat(2,1fr)}.picker-out{grid-template-columns:1fr}}
+@media(max-width:960px){.facts,.press{grid-template-columns:repeat(2,1fr)}.who-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){
   .who-grid{grid-template-columns:1fr}
   .hero{padding:72px 0 80px}
@@ -1005,7 +992,6 @@ details.more>.inner{display:grid;gap:16px;padding-bottom:18px}
   .cena{padding:14px 14px}
   .gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
   .facts,.press{grid-template-columns:1fr 1fr}
-  .picker{padding:20px 16px}
 }
 
 /* --- przebudowa 12.2026: równe zdjęcia, serie, galeria --- */
@@ -1014,7 +1000,7 @@ details.more>.inner{display:grid;gap:16px;padding-bottom:18px}
 [hidden]{display:none!important}
 .skip{position:absolute;left:-9999px;background:var(--yellow);color:var(--black);padding:12px 18px;font-weight:700;z-index:100}
 .skip:focus{left:8px;top:8px}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--black);outline-offset:3px;box-shadow:0 0 0 3px var(--yellow)}
 nav a[aria-current="page"]:not(.nav-cta){color:var(--yellow);box-shadow:inset 0 -3px 0 var(--yellow)}
 
 .tag{align-self:flex-start;display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:#f4f4f2;border-left:3px solid var(--yellow);padding:3px 9px;color:var(--ink)}
@@ -1025,7 +1011,7 @@ nav a[aria-current="page"]:not(.nav-cta){color:var(--yellow);box-shadow:inset 0 
 .pcard h3 a{text-decoration:none;color:var(--ink)}
 .pcard .stretch::after{content:"";position:absolute;inset:0}
 .pcard .stretch:focus-visible{outline:0}
-.pcard:focus-within{outline:3px solid var(--yellow);outline-offset:2px}
+.pcard:focus-within{outline:3px solid var(--black);outline-offset:3px;box-shadow:0 0 0 3px var(--yellow)}
 .pcard p{flex:0}
 .chips-facts{list-style:none;display:flex;flex-wrap:wrap;gap:6px;flex:1;align-content:flex-start}
 .chips-facts li{font-size:12.5px;font-weight:600;border:1px solid var(--line);border-radius:20px;padding:3px 10px;color:#3d3d3d}
@@ -1203,7 +1189,7 @@ def page_home():
     <p class="lead">{T("glowna", "produkty_opis")}</p>
     <div style="margin-top:30px">{serie_kafle()}</div>
     <div class="prod-actions" style="margin-top:28px">{btn("produkty/index.html", "Wszystkie produkty")}
-    <a class="btn" href="porownanie-manekinow.html#dobor">Dobierz manekin w 3 pytaniach <span class="arr">→</span></a></div>
+    <a class="btn" href="porownanie-manekinow.html">Porównaj manekiny <span class="arr">→</span></a></div>
   </div>
 </section>
 
@@ -1234,7 +1220,7 @@ def page_home():
       <p class="lead" style="margin-top:14px">{T("glowna", "jakosc_opis_2")}</p>
       <div class="prod-actions" style="margin-top:22px">{btn("szkolenia.html", "Szkolenia")} {btn("o-nas.html", "O producencie")}</div>
     </div>
-    {pic("home-04.jpg", "Ćwiczenia służb ratowniczych z manekinem SRP", "ph", thumb=True)}
+    {pic("home-04.jpg", "Funkcjonariusze w kamizelkach odblaskowych podczas działań w lesie", "ph")}
   </div>
 </section>
 
@@ -1279,7 +1265,7 @@ def page_home():
     <p style="margin:6px 0 18px;max-width:640px">{T("glowna", "newsletter_opis")}</p>
     <form {form_attrs}>
   <div class="hp" aria-hidden="true"><label>Strona www <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-      <input type="email" name="email" placeholder="Twój adres e-mail" autocomplete="email" required>
+      <input type="email" name="email" aria-label="Twój adres e-mail" placeholder="Twój adres e-mail" autocomplete="email" required>
       <button class="btn" type="submit">Zapisz się</button>
     <input type="hidden" name="typ" value="newsletter">
     <label class="consent"><input type="checkbox" name="zgoda_marketing" required> <span>Chcę otrzymywać materiały i informacje o produktach oraz szkoleniach na podany adres e-mail. Zgodę mogę wycofać w każdej chwili, a jej brak nie wpływa na możliwość kontaktu z nami. <a href="/polityka-prywatnosci.html">Informacja o przetwarzaniu danych</a>.</span></label>
@@ -1303,7 +1289,7 @@ def page_products_index():
     body = f"""
 <div class="page-head"><div class="wrap"><h1>Produkty</h1>
 <p>{T("produkty", "opis")}</p>
-<div class="prod-actions" style="margin-top:20px"><a class="btn solid" href="../porownanie-manekinow.html#dobor">Dobierz manekin w 3 pytaniach <span class="arr">→</span></a>
+<div class="prod-actions" style="margin-top:20px"><a class="btn solid" href="../porownanie-manekinow.html">Porównaj manekiny <span class="arr">→</span></a>
 <a class="btn" href="../cennik.html">Cennik</a></div></div></div>
 <div class="filters"><div class="wrap" role="group" aria-label="Filtruj według serii">{chips}</div></div>
 <section class="katalog"><div class="wrap">{grupy}</div></section>
@@ -1337,7 +1323,7 @@ def render_cena_produktu(slug, ceny, depth=1):
         if not info:
             return ""
         return (f'<div class="cena"><div class="cena-h">Cena</div><p class="cena-info">{esc(info)}</p>'
-                f'<p class="note">Wycena w ciągu jednego dnia roboczego — <a href="{p}zapytanie-ofertowe.html">wyślij zapytanie</a>.</p></div>')
+                f'<p class="note">Wycena zwykle w ciągu jednego dnia roboczego — <a href="{p}zapytanie-ofertowe.html">wyślij zapytanie</a>.</p></div>')
     prog = CENNIK.get("prog_sklep_netto", 10000)
     rows = []
     for c in ceny:
@@ -1410,7 +1396,7 @@ def page_product(p):
     podobne_html = "".join(product_card(x, depth=1, prefix="") for x in podobne[:3])
     is_manikin = p["slug"] in {c[0] for c in COMPARE_COLS}
     cmp_link = ('<p class="note" style="margin-top:14px">Nie wiesz, który model wybrać? '
-                '<a href="../porownanie-manekinow.html#dobor"><strong>Dobór w 3 pytaniach i porównanie manekinów →</strong></a></p>') if is_manikin else ""
+                '<a href="../porownanie-manekinow.html"><strong>Porównanie manekinów w jednej tabeli →</strong></a></p>') if is_manikin else ""
     karta = pliki_do_pobrania(f"karta-{p['slug']}")
     karta_btn = (f'<a class="btn" href="../{karta.get("pl") or karta.get("en")}" download>Pobierz kartę katalogową (PDF)</a>' if karta else
                  f'<a class="btn" href="../zapytanie-ofertowe.html?produkt={p["slug"]}&amp;karta=1">Poproś o kartę katalogową</a>')
@@ -1598,7 +1584,7 @@ def page_quote():
   var lista=document.getElementById('produkty-lista'), ile=document.getElementById('produkty-ile');
   function licz(){{ var n=f.querySelectorAll('[name=products]:checked').length; ile.textContent=n?'— zaznaczono: '+n:'(zaznacz dowolne)'; }}
   f.querySelectorAll('[name=products]').forEach(function(c){{ c.addEventListener('change',licz); }});
-  var slug=q.get('produkt');
+  var slug=q.get('produkt'); if(!Object.prototype.hasOwnProperty.call(NAZWY,slug)) slug='';
   if(slug){{ var c=f.querySelector('[name=products][value="'+slug.replace(/[^a-z0-9-]/g,'')+'"]'); if(c){{ c.checked=true; lista.open=true; }} }}
   if(NAZWY[slug]){{ var po=document.getElementById('pytasz-o'); po.textContent='Pytasz o: '+NAZWY[slug]; po.hidden=false; }}
   if(q.get('karta')==='1' && NAZWY[slug]) msg.value='Proszę o kartę katalogową (PDF): '+NAZWY[slug]+'.';
@@ -1634,10 +1620,10 @@ def page_about():
     <p class="lead">{T("o-nas", "producent_opis")}</p>
     <p class="lead" style="margin-top:14px">{T("o-nas", "producent_opis_2")}</p>
   </div>
-  {pic("home-05.jpg", "Produkty SRP", "ph tall", thumb=True)}
-</section>
+  {pic("home-05.jpg", "Śmigłowiec i łódź ratunkowa podczas akcji na morzu", "ph")}
+</div></section>
 <section class="gray"><div class="wrap grid2">
-  {pic("home-04.jpg", "Ćwiczenia służb ratowniczych z manekinem SRP", "ph", thumb=True)}
+  {pic("home-04.jpg", "Funkcjonariusze w kamizelkach odblaskowych podczas działań w lesie", "ph")}
   <div>
     <span class="badge">Dystrybutor</span>
     <h2>{BRAND}</h2>
@@ -1734,31 +1720,9 @@ def page_compare():
     links = "<tr><th>Karta produktu</th>" + "".join(
         f'<td><a href="produkty/{sl}.html"><strong>Zobacz →</strong></a></td>' for sl, _ in COMPARE_COLS) + "</tr>"
     body = f"""
-<div class="page-head"><div class="wrap"><h1>Dobór i porównanie manekinów</h1>
+<div class="page-head"><div class="wrap"><h1>Porównanie manekinów</h1>
 <p>{T("porownanie", "opis")}</p></div></div>
 <section><div class="wrap">
-  <div class="picker" id="dobor">
-    <span class="badge">Dobór w 3 pytaniach</span>
-    <h2>Który manekin wybrać?</h2>
-    <p class="note">{T("porownanie", "dobor_opis")}</p>
-    <fieldset><legend>1. Co chcecie ćwiczyć przede wszystkim?</legend><div class="opts">
-      <label><input type="radio" name="cel" value="ewak" checked> Ewakuacja, przeszukiwanie, transport</label>
-      <label><input type="radio" name="cel" value="krew"> Krwotoki i urazy</label>
-      <label><input type="radio" name="cel" value="dog"> Drogi oddechowe + krwotoki</label>
-      <label><input type="radio" name="cel" value="rko"> Resuscytacja (RKO, AED)</label>
-    </div></fieldset>
-    <fieldset><legend>2. Gdzie?</legend><div class="opts">
-      <label><input type="radio" name="gdzie" value="lad" checked> Budynki, dym, ogień</label>
-      <label><input type="radio" name="gdzie" value="teren"> Teren, pole walki</label>
-      <label><input type="radio" name="gdzie" value="woda"> Woda, lód</label>
-    </div></fieldset>
-    <fieldset><legend>3. Budżet na jeden manekin (brutto)?</legend><div class="opts">
-      <label><input type="radio" name="bud" value="1"> do 15 000 zł</label>
-      <label><input type="radio" name="bud" value="2"> do 30 000 zł</label>
-      <label><input type="radio" name="bud" value="3" checked> bez sztywnego limitu</label>
-    </div></fieldset>
-    <div class="picker-out" aria-live="polite"></div>
-  </div>
   <div class="cmp-scroll"><table class="cmp"><thead>{thead}</thead><tbody>{rows}{links}</tbody></table></div>
   <p class="note" style="margin-top:16px">Do ćwiczeń w wodzie zobacz osobno:
   <a href="produkty/manekiny-ratownictwa-wodnego.html">manekiny do ratownictwa wodnego</a> oraz
@@ -1766,43 +1730,7 @@ def page_compare():
   <div style="margin-top:26px"><a class="btn solid" href="zapytanie-ofertowe.html">Poproś o wycenę wybranych modeli <span class="arr">→</span></a></div>
 </div></section>
 """
-    dane = {p["slug"]: {"n": p["name"], "s": p["short"],
-                         "k": min([x["brutto"] for x in cennik_dla(p["slug"])] or [0]),
-                         "c": (cena_pln(min(x["brutto"] for x in cennik_dla(p["slug"]))) if cennik_dla(p["slug"]) else "")}
-            for p in PRODUCTS}
-    js = """<script>
-(function(){
-  var P=%s, box=document.getElementById('dobor'); if(!box) return;
-  var out=box.querySelector('.picker-out');
-  function v(n){ var e=box.querySelector('input[name='+n+']:checked'); return e?e.value:''; }
-  function wybierz(cel,gdzie,bud){
-    if(gdzie==='woda') return cel==='rko'||cel==='dog' ? ['manekin-wodny-rko','manekiny-ratownictwa-wodnego'] : ['manekiny-ratownictwa-wodnego','manekin-wodny-rko'];
-    if(cel==='rko') return ['manekin-rko','manekin-standard'];
-    if(cel==='ewak') return gdzie==='teren' ? ['manekin-pro','manekin-standard'] : ['manekin-standard','manekin-bariatryczny'];
-    if(cel==='krew'){
-      if(bud==='1') return ['manekin-pro','symulatory-ran'];
-      if(bud==='2') return gdzie==='teren' ? ['manekin-pro-military','manekin-pro'] : ['manekin-pro','manekin-pro-military'];
-      return gdzie==='teren' ? ['manekin-pro-elite-military','manekin-pro-military'] : ['manekin-pro-elite','manekin-pro'];
-    }
-    /* drogi oddechowe + krwotoki */
-    if(bud==='1'||bud==='2') return ['manekin-pro','manekin-pro-elite'];
-    return gdzie==='teren' ? ['manekin-pro-elite-military','manekin-pro-elite'] : ['manekin-pro-elite','manekin-pro-elite-military'];
-  }
-  function pokaz(){
-    var lista=wybierz(v('cel'),v('gdzie'),v('bud')), dop=(v('cel')==='dog'&&v('bud')!=='3');
-    var limit={'1':15000,'2':30000}[v('bud')]||Infinity;
-    out.innerHTML=lista.map(function(s,i){ var p=P[s]; if(!p) return '';
-      return '<div class="pick"><span class="note">'+(i?'Alternatywa':'Polecamy')+(p.k>limit?' — <strong>powyżej wybranego budżetu</strong>':'')+'</span><h3>'+p.n+'</h3><p>'+p.s+'</p>'
-        +(i===0&&dop&&s==='manekin-pro'?'<p><strong>W tym budżecie:</strong> PRO z opcjonalnym adapterem dróg oddechowych; pełny symulator dróg oddechowych ma PRO ELITE.</p>':'')
-        +(p.c?'<p class="price-from">od <b>'+p.c+'</b> brutto</p>':'<p class="price-from">cena na zapytanie</p>')
-        +'<div class="row"><a class="btn solid" href="zapytanie-ofertowe.html?produkt='+s+'">Zapytaj o ofertę</a>'
-        +'<a class="btn" href="produkty/'+s+'.html">Zobacz produkt</a></div></div>';
-    }).join('');
-  }
-  box.addEventListener('change',pokaz); pokaz();
-})();
-</script>""" % json.dumps(dane, ensure_ascii=False)
-    return head("Porównanie manekinów ratowniczych") + body + js + footer()
+    return head("Porównanie manekinów ratowniczych") + body + footer()
 
 def page_tenders():
     wsparcie, parametry = ("\n".join(f"      <li>{fmt(x)}</li>" for x in STRONY["przetargi"][k]) for k in ("wsparcie", "parametry"))
@@ -1913,7 +1841,7 @@ def page_articles_index():
   <p class="lead">{T("wiedza", "newsletter_opis")}</p>
   <form {form_attrs} style="display:flex;flex-wrap:wrap;gap:12px;max-width:560px;margin-top:18px">
   <div class="hp" aria-hidden="true"><label>Strona www <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-    <input type="email" name="email" placeholder="Twój adres e-mail" autocomplete="email" required>
+    <input type="email" name="email" aria-label="Twój adres e-mail" placeholder="Twój adres e-mail" autocomplete="email" required>
     <button class="btn solid" type="submit">Zapisz się</button>
   <input type="hidden" name="typ" value="newsletter">
   <label class="consent"><input type="checkbox" name="zgoda_marketing" required> <span>Chcę otrzymywać materiały i informacje o produktach oraz szkoleniach na podany adres e-mail. Zgodę mogę wycofać w każdej chwili, a jej brak nie wpływa na możliwość kontaktu z nami. <a href="/polityka-prywatnosci.html">Informacja o przetwarzaniu danych</a>.</span></label>
@@ -1937,6 +1865,9 @@ def page_article(a):
 """
     return head(a.get("seo_title") or a["title"], 1, a.get("desc") or a["lead"]) + body + footer(1)
 
+# Data wersji polityki — zmieniać ręcznie przy każdej zmianie jej treści (niezależna od cennika).
+POLITYKA_WERSJA = "2026-12-31"
+
 def page_privacy():
     captcha_priv = (f'''<p style="margin-top:12px">Formularze chroni przed automatycznym spamem usługa {CAPTCHA_NAME}.
   Podczas wypełniania formularza przetwarza ona dane techniczne przeglądarki i adres IP w celu odróżnienia ludzi od botów
@@ -1946,7 +1877,7 @@ def page_privacy():
                "reCAPTCHA może zapisywać pliki cookie Google niezbędne do ochrony formularza przed botami.")
     body = f"""
 <div class="page-head"><div class="wrap"><h1>Polityka prywatności</h1>
-<p>Informacja o przetwarzaniu danych osobowych w serwisie srp-polska.pl. Wersja z {data_pl(CENNIK.get("stan_na","2026-09-17"))}.</p></div></div>
+<p>Informacja o przetwarzaniu danych osobowych w serwisie srp-polska.pl. Wersja z {data_pl(POLITYKA_WERSJA)}.</p></div></div>
 <section><div class="wrap" style="max-width:860px">
   <h3>1. Administrator danych</h3>
   <p>Administratorem Twoich danych osobowych jest:</p>
@@ -1955,10 +1886,12 @@ def page_privacy():
   <p style="margin-top:8px">Kontakt w sprawach danych osobowych: <a href="mailto:{EMAIL}">{EMAIL}</a>,
   telefon {PHONE}. Spółka prowadzi sprzedaż produktów SRP w Polsce pod marką {BRAND}.</p>
   <h3 style="margin-top:26px">2. Jakie dane przetwarzamy i po co</h3>
-  <p>Przetwarzamy wyłącznie dane przekazane dobrowolnie w formularzach: imię i nazwisko, nazwę
+  <p>Przetwarzamy dane przekazane dobrowolnie w formularzach: imię i nazwisko, nazwę
   organizacji, adres e-mail, numer telefonu, NIP oraz treść wiadomości — w celu obsługi zapytania
-  ofertowego lub kontaktowego (art. 6 ust. 1 lit. b i f RODO), a po zapisie na materiały — w celu ich
-  wysyłki (art. 6 ust. 1 lit. a RODO, zgoda).</p>
+  ofertowego lub kontaktowego (art. 6 ust. 1 lit. b i f RODO; nasz prawnie uzasadniony interes to odpowiedź na
+  zapytanie oraz ustalenie, dochodzenie i obrona roszczeń), a po zapisie na materiały — w celu ich
+  wysyłki (art. 6 ust. 1 lit. a RODO, zgoda). Serwer strony zapisuje też adres IP w logach technicznych
+  (art. 6 ust. 1 lit. f RODO — bezpieczeństwo i działanie serwisu).</p>
   <h3 style="margin-top:26px">3. Okres przechowywania</h3>
   <p>Dane z zapytań przechowujemy przez czas korespondencji oraz okres wymagany przepisami
   (np. podatkowymi przy zawarciu umowy). Dane newslettera — do wycofania zgody.</p>
@@ -1970,10 +1903,13 @@ def page_privacy():
   prowadzoną w usłudze Google Workspace/Gmail (Google Ireland Ltd.). Nie sprzedajemy danych i nie przekazujemy ich
   osobom trzecim do celów marketingowych. Zmiana listy odbiorców (np. system CRM, asystent AI na stronie) zostanie
   odnotowana w tej polityce przed uruchomieniem usługi.</p>
+  <p style="margin-top:8px">GitHub, Inc. ma siedzibę w USA, dlatego adres IP z logów może być przekazywany poza Europejski Obszar
+  Gospodarczy. Podstawą są uczestnictwo tej firmy w programie EU-U.S. Data Privacy Framework oraz standardowe klauzule umowne
+  zatwierdzone przez Komisję Europejską.</p>
   {captcha_priv}
   <h3 style="margin-top:26px">5. Twoje prawa</h3>
   <p>Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania,
-  przenoszenia, sprzeciwu oraz wniesienia skargi do Prezesa UODO. Wycofanie zgody nie wpływa
+  przenoszenia, sprzeciwu oraz wniesienia skargi do Prezesa UODO. Zgodę możesz wycofać w każdej chwili, pisząc na {EMAIL}; nie wpływa to
   na zgodność z prawem wcześniejszego przetwarzania.</p>
   <h3 style="margin-top:26px">6. Pliki cookies</h3>
   <p>{cookies} Czcionki są serwowane z naszego serwera,
@@ -2000,7 +1936,7 @@ def page_404():
       <p>Główne manekiny lądowe w jednej tabeli — od ewakuacji po medycynę taktyczną.</p>
       {btn("/porownanie-manekinow.html", "Porównaj")}</div></div>
     <div class="card"><div class="body"><h3>Kontakt</h3>
-      <p>Zadzwoń: {PHONE} lub napisz na {EMAIL} — odpowiadamy w ciągu dnia roboczego.</p>
+      <p>Zadzwoń: {PHONE} lub napisz na {EMAIL} — odpowiadamy zwykle w ciągu jednego dnia roboczego.</p>
       {btn("/kontakt.html", "Napisz do nas")}</div></div>
   </div>
 </div></section>

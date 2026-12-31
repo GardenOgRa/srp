@@ -11,7 +11,7 @@
     },
     {
       "cecha": "Masa",
-      "manekin-pro-elite-military": "50–80 kg (40–90 na zam.)",
+      "manekin-pro-elite-military": "50–80 kg (40–80 na zam.)",
       "manekin-pro-elite": "50–80 kg (40–90 na zam.)",
       "manekin-pro-military": "50–80 kg (40–90 na zam.)",
       "manekin-pro": "50–80 kg (40–90 na zam.)",
@@ -22,7 +22,7 @@
       "cecha": "Rany krwawiące (zewn. źródło krwi)",
       "manekin-pro-elite-military": "3 (amputacja, postrzał, cięta)",
       "manekin-pro-elite": "3 (złamanie uda, postrzał, cięta)",
-      "manekin-pro-military": "1 (amputacja urazowa)",
+      "manekin-pro-military": "1 (amputacja urazowa) + moduły opcjonalne",
       "manekin-pro": "1 (złamanie uda) + moduły opcjonalne",
       "manekin-standard": "—",
       "manekin-rko": "—"
@@ -31,8 +31,8 @@
       "cecha": "Drogi oddechowe / intubacja",
       "manekin-pro-elite-military": "tak — pełny symulator",
       "manekin-pro-elite": "tak — pełny symulator",
-      "manekin-pro-military": "—",
-      "manekin-pro": "adapter opcjonalny",
+      "manekin-pro-military": "tylko rurka NPA — moduł opcjonalny",
+      "manekin-pro": "tylko rurka NPA — moduł opcjonalny",
       "manekin-standard": "—",
       "manekin-rko": "model 15-9181HLRI: intubacja"
     },
@@ -40,7 +40,7 @@
       "cecha": "Regulowane tętno (0/70/120)",
       "manekin-pro-elite-military": "tak, obie ręce",
       "manekin-pro-elite": "tak, obie ręce",
-      "manekin-pro-military": "—",
+      "manekin-pro-military": "moduł opcjonalny",
       "manekin-pro": "moduł opcjonalny",
       "manekin-standard": "—",
       "manekin-rko": "—"
@@ -49,7 +49,7 @@
       "cecha": "Głośnik (oddech, scenariusz)",
       "manekin-pro-elite-military": "tak",
       "manekin-pro-elite": "tak",
-      "manekin-pro-military": "—",
+      "manekin-pro-military": "moduł opcjonalny",
       "manekin-pro": "moduł opcjonalny",
       "manekin-standard": "—",
       "manekin-rko": "—"
@@ -65,8 +65,8 @@
     },
     {
       "cecha": "Funkcja RKO / defibrylacja",
-      "manekin-pro-elite-military": "—",
-      "manekin-pro-elite": "—",
+      "manekin-pro-elite-military": "RKO: uciśnięcia ręczne i mechaniczne",
+      "manekin-pro-elite": "RKO: uciśnięcia ręczne i mechaniczne",
       "manekin-pro-military": "—",
       "manekin-pro": "—",
       "manekin-standard": "—",
@@ -96,7 +96,7 @@
       "manekin-pro-elite": "służby ratownicze, medycyna, wojsko",
       "manekin-pro-military": "pole walki, masywne krwotoki",
       "manekin-pro": "ratownictwo polowe, ewakuacja",
-      "manekin-standard": "dym, ogień, woda, ewakuacja",
+      "manekin-standard": "dym, ogień, ewakuacja",
       "manekin-rko": "ewakuacja + resuscytacja"
     }
   ]

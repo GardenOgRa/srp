@@ -37,11 +37,10 @@
     },
     {
       "name": "Ratownictwo wodne (WOPR, baseny)",
-      "desc": "Ratownictwo powierzchniowe i lodowe, ratownictwo nurkowe (wariant tonący), RKO bezpośrednio w wodzie, ćwiczenia na wodzie płynącej.",
+      "desc": "Ratownictwo powierzchniowe i lodowe, ratownictwo nurkowe (wariant tonący), wdechy ratownicze w wodzie i RKO po podjęciu na deskę lub brzeg, ćwiczenia na wodzie płynącej.",
       "products": [
         "manekiny-ratownictwa-wodnego",
-        "manekin-wodny-rko",
-        "manekin-standard"
+        "manekin-wodny-rko"
       ],
       "anchor": "ratownictwo-wodne"
     },

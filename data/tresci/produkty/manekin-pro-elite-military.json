@@ -14,6 +14,7 @@
   "features": [
     "Zintegrowany symulator dróg oddechowych: zakładanie rurki nosowo-gardłowej i ustno-gardłowej, i-gel i maski krtaniowej oraz intubacja",
     "Unoszenie klatki piersiowej przy prawidłowej wentylacji; unoszenie się nadbrzusza sygnalizuje błąd techniki",
+    "RKO: uciśnięcia ręczne oraz mechaniczne urządzenia do kompresji klatki piersiowej",
     "Wyczuwalne, regulowane tętno (0 / 70 / 120 uderzeń na minutę) na obu rękach",
     "Wbudowany głośnik — odgłosy oddechu i dźwięki scenariusza",
     "Trzy realistyczne rany z możliwością podłączenia zewnętrznego źródła krwi: amputacja urazowa lewej nogi (staza taktyczna), rana postrzałowa prawej pachwiny (tamponada), rana cięta lewego ramienia (ucisk bezpośredni / opatrunek uciskowy)",
@@ -26,7 +27,7 @@
     },
     {
       "nazwa": "Masa",
-      "wartosc": "50 / 60 / 70 / 80 kg (na zamówienie 40–90 kg)"
+      "wartosc": "50 / 60 / 70 / 80 kg (na zamówienie 40–80 kg)"
     },
     {
       "nazwa": "Zakres temperatur pracy",
