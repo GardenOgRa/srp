@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manekiny ratownicze w przetargach | SRP Polska</title>
-<meta name="description" content="Manekiny ratownicze w zamówieniach publicznych: opis przedmiotu zamówienia, kody CPV i NATO, certyfikaty oraz wsparcie w postępowaniu.">
+<meta name="description" content="Manekiny ratownicze w zamówieniach publicznych: opis przedmiotu zamówienia, numery NSN, certyfikaty oraz wsparcie w postępowaniu.">
 <link rel="icon" type="image/svg+xml" href="img/srp-logo.svg">
 <meta property="og:title" content="Manekiny ratownicze w przetargach | SRP Polska">
-<meta property="og:description" content="Manekiny ratownicze w zamówieniach publicznych: opis przedmiotu zamówienia, kody CPV i NATO, certyfikaty oraz wsparcie w postępowaniu.">
+<meta property="og:description" content="Manekiny ratownicze w zamówieniach publicznych: opis przedmiotu zamówienia, numery NSN, certyfikaty oraz wsparcie w postępowaniu.">
 <meta property="og:image" content="https://srp-polska.pl/img/home-02.jpg">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
@@ -17,6 +17,7 @@
 <meta property="og:url" content="https://srp-polska.pl/zamowienia-publiczne.html">
 </head>
 <body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
 <header class="topbar">
   <div class="wrap nav-wrap">
     <a class="logo" href="index.html"><img class="logo-img" src="img/srp-logo.svg" alt="SRP — Svenska Räddningsprodukter"></a>
@@ -26,15 +27,15 @@
       <a href="cennik.html">Cennik</a>
       <a href="dla-kogo.html">Dla kogo</a>
       <a href="szkolenia.html">Szkolenia</a>
-      <a href="zamowienia-publiczne.html">Przetargi</a>
-      <a href="wiedza/index.html">Wiedza</a>
+      <a aria-current="page" href="zamowienia-publiczne.html">Przetargi</a>
       <a href="o-nas.html">O nas</a>
       <a href="kontakt.html">Kontakt</a>
       <a class="nav-tel" href="tel:+48660408679">+48 660 408 679</a>
-      <a class="nav-cta" href="zapytanie-ofertowe.html?rozmowa=1">Umów rozmowę / wycena</a>
+      <a class="nav-cta" href="zapytanie-ofertowe.html?rozmowa=1">Umów rozmowę</a>
     </nav>
   </div>
 </header>
+<main id="tresc">
 
 <div class="page-head"><div class="wrap"><h1>Zamówienia publiczne</h1>
 <p>Kupujesz w trybie ustawy Pzp? Przygotowanie dobrego postępowania na sprzęt szkoleniowy to nasza
@@ -54,7 +55,7 @@ codzienność — pomagamy na każdym etapie, od szacowania wartości po dostaw�
   <div>
     <h2>Dlaczego parametry mają znaczenie</h2>
     <p class="lead">Najtańszy manekin w postępowaniu rzadko jest najtańszy w eksploatacji. Parametry,
-    które warto ująć w kryteriach, by porównywać porównywalne:</p>
+    które warto ująć w kryteriach, aby porównywać oferty rzeczywiście porównywalne:</p>
     <ul class="feat">
       <li>materiał poszycia i konstrukcja szwów (skóra, podwójne szwy, wzmocnione punkty przeciążeń)</li>
       <li>certyfikowana odporność ogniowa przy ćwiczeniach z temperaturą</li>
@@ -66,6 +67,7 @@ codzienność — pomagamy na każdym etapie, od szacowania wartości po dostaw�
   </div>
 </div></section>
 
+</main>
 <div class="sticky-cta"><a href="tel:+48660408679" class="btn">Zadzwoń</a><a href="zapytanie-ofertowe.html" class="btn solid">Zapytaj o wycenę</a></div>
 <footer class="has-cta">
   <div class="wrap foot-grid">
@@ -99,7 +101,7 @@ codzienność — pomagamy na każdym etapie, od szacowania wartości po dostaw�
       <a href="kontakt.html">Kontakt</a></p>
     </div>
   </div>
-  <div class="wrap copyright">© 2026 SRP Polska — Wyłączny dystrybutor produktów SRP w Polsce. Szwedzka jakość. Polska dystrybucja. Produkty SRP® są znakiem towarowym Svenska Räddningsprodukter AB. MADE IN SWEDEN.</div>
+  <div class="wrap copyright">© 2026 SRP Polska — Wyłączny dystrybutor produktów SRP w Polsce. Szwedzka jakość. Polska dystrybucja. SRP® jest znakiem towarowym Svenska Räddningsprodukter AB. MADE IN SWEDEN.</div>
 </footer>
 <script>
 /* menu mobilne: przycisk z aria-expanded, ikona ☰ / ✕ */
@@ -128,14 +130,14 @@ codzienność — pomagamy na każdym etapie, od szacowania wartości po dostaw�
       if(data.website){ f.innerHTML='<div class="form-ok"><strong>Dziękujemy.</strong></div>'; return; } /* pułapka na boty */
       delete data.website;
       if(CAPTCHA && f.querySelector('.captcha') && !data[CAPTCHA]){
-        alert('Zaznacz potwierdzenie, że nie jesteś robotem (pole nad przyciskiem), i wyślij ponownie.'); return; }
+        alert('Dokończ weryfikację „nie jestem robotem” (pole nad przyciskiem) i wyślij ponownie.'); return; }
       if(btn){ btn.disabled=true; btn.innerHTML='Wysyłanie…'; }
       data._strona=location.pathname; data._czas=new Date().toISOString();
       fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
         .then(function(r){ if(!r.ok) throw 0;
           f.innerHTML = (data.typ==='newsletter')
             ? '<div class="form-ok"><strong>Dziękujemy — jesteś na liście.</strong><p>Materiały wysyłamy najwyżej raz w miesiącu. Zgodę możesz wycofać w każdej chwili.</p></div>'
-            : '<div class="form-ok" role="status"><strong>Dziękujemy — odezwiemy się w ciągu 1 dnia roboczego.</strong><p>Pilne? Zadzwoń: <a href="tel:+48660408679">+48 660 408 679</a>.</p></div>'; })
+            : '<div class="form-ok" role="status"><strong>Dziękujemy — odezwiemy się zwykle w ciągu jednego dnia roboczego.</strong><p>Pilne? Zadzwoń: <a href="tel:+48660408679">+48 660 408 679</a>.</p></div>'; })
         .catch(function(){ if(btn){ btn.disabled=false; btn.innerHTML=old; } resetCaptcha(f);
           alert('Nie udało się wysłać. Napisz na kontakt@srp-polska.pl lub zadzwoń: +48 660 408 679.'); });
     });

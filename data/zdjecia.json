@@ -1,0 +1,21 @@
+{
+  "_opis": "Zdjęcie główne każdego produktu. plik = nazwa z img/. tryb: cale = całe zdjęcie na białym tle, kadr = wypełnia ramkę, przycięte wokół punktu (x, y od 0 do 1). Po zmianie uruchom: python3 zdjecia.py",
+  "glowne": {
+    "manekin-pro-elite-military": {"plik": "manekin-pro-elite-military-28.jpg", "tryb": "kadr", "x": 0.5, "y": 0.3},
+    "manekin-pro-elite": {"plik": "manekin-pro-elite-01.jpg", "tryb": "kadr", "x": 0.5, "y": 0.45},
+    "manekin-pro-military": {"plik": "manekin-pro-military-01.jpg", "tryb": "kadr", "x": 0.4, "y": 0.5},
+    "manekin-pro": {"plik": "manekin-pro-01.jpg", "tryb": "cale"},
+    "manekin-standard": {"plik": "manekin-standard-01.jpg", "tryb": "cale"},
+    "manekin-rko": {"plik": "manekin-rko-03.jpg", "tryb": "cale"},
+    "manekin-wodny-rko": {"plik": "manekin-wodny-rko-02.jpg", "tryb": "kadr", "x": 0.5, "y": 0.45},
+    "manekiny-ratownictwa-wodnego": {"plik": "manekiny-ratownictwa-wodnego-01.jpg", "tryb": "kadr", "x": 0.5, "y": 0.35},
+    "manekin-bariatryczny": {"plik": "manekin-bariatryczny-01.jpg", "tryb": "cale"},
+    "manekiny-pozarowe": {"plik": "manekiny-pozarowe-04.jpg", "tryb": "kadr"},
+    "symulatory-ran": {"plik": "symulatory-ran-19.jpg", "tryb": "cale"},
+    "symulacja-medyczna": {"plik": "symulacja-medyczna-03.jpg", "tryb": "kadr"},
+    "thorax-trauma-chest": {"plik": "thorax-trauma-chest-02.jpg", "tryb": "kadr", "x": 0.5, "y": 0.2},
+    "tactical-trauma-leg": {"plik": "tactical-trauma-leg-01.jpg", "tryb": "kadr"},
+    "surgical-skin-trainer": {"plik": "surgical-skin-trainer-01.jpg", "tryb": "kadr"},
+    "pozostale-produkty": {"plik": "manekin-pro-elite-military-30.jpg", "tryb": "cale"}
+  }
+}

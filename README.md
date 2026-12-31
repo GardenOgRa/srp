@@ -19,6 +19,12 @@ przygotowana pod wprowadzenie produktów SRP na rynek polski.
 - `build.py` — generator: **treści edytuj w tym pliku** (dane produktów w `PRODUCTS`, szkolenia w `COURSES`,
   dane firmy na górze pliku), potem `python3 build.py` żeby przebudować wszystkie strony.
 
+## Serie i zdjęcia w jednym rozmiarze
+
+- Seria (filtr w katalogu) i hasła na karcie produktu: `SERIE` i `KARTY` w `build.py`. Nowy produkt musi mieć wpis w `KARTY`.
+- Zdjęcie główne produktu: `data/zdjecia.json`. Po dodaniu lub zmianie zdjęć uruchom `python3 zdjecia.py`
+  (wymaga Pillow) i dodaj `img/card/` oraz `img/tile/` do repozytorium — serwer ich nie generuje.
+
 ## Własna domena: srp-polska.pl
 
 Przełączenie jest jednym ruchem, ale **dopiero po ustawieniu DNS** — inaczej strona

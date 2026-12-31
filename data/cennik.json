@@ -9,42 +9,42 @@
  "pozycje": [
   {
    "slug": "manekin-pro-elite-military",
-   "nazwa": "Fantom wysokiej wierności PRO ELITE MILITARY",
+   "nazwa": "Manekin ratowniczy PRO ELITE MILITARY",
    "netto": 56991.87,
    "brutto": 70100.0,
    "sklep": "https://www.sklep.turbomedic.pl/pl/p/Fantom-wysokiej-wiernosci-PRO-ELITE-MILITARY/69"
   },
   {
    "slug": "manekin-pro-elite",
-   "nazwa": "Fantom wysokiej wierności PRO ELITE",
+   "nazwa": "Manekin ratowniczy PRO ELITE",
    "netto": 48772.36,
    "brutto": 59990.0,
    "sklep": "https://www.sklep.turbomedic.pl/pl/p/Fantom-wysokiej-wiernosci-PRO-ELITE/70"
   },
   {
    "slug": "manekin-pro-military",
-   "nazwa": "Rescue Manikin PRO MILITARY",
+   "nazwa": "Manekin ratowniczy PRO MILITARY",
    "netto": 20203.25,
    "brutto": 24850.0,
    "sklep": "https://www.sklep.turbomedic.pl/pl/p/Fantom-wysokiej-wiernosci-RESCUE-MANNIKIN-PRO-MILITARY-/66"
   },
   {
    "slug": "manekin-pro",
-   "nazwa": "Rescue Manikin PRO",
+   "nazwa": "Manekin ratowniczy PRO",
    "netto": 9756.1,
    "brutto": 12000.0,
    "sklep": "https://www.sklep.turbomedic.pl/pl/p/Fantom-wysokiej-wiernosci-RESCUE-MANNIKIN-PRO/52"
   },
   {
    "slug": "manekin-standard",
-   "nazwa": "Manekin ratowniczy STANDARD — osoba dorosła",
+   "nazwa": "Manekin ratowniczy Standard — osoba dorosła",
    "netto": 5039.84,
    "brutto": 6199.0,
    "sklep": "https://www.sklep.turbomedic.pl/pl/p/Manekin-ratowniczy-STANDARD-osoba-dorosla/72"
   },
   {
    "slug": "manekin-standard",
-   "nazwa": "Manekin ratowniczy STANDARD — dziecko",
+   "nazwa": "Manekin ratowniczy Standard — dziecko",
    "netto": 3528.46,
    "brutto": 4340.0,
    "sklep": "https://www.sklep.turbomedic.pl/pl/p/Manekin-ratowniczy-STANDARD-dziecko/73"
@@ -58,14 +58,14 @@
   },
   {
    "slug": "manekin-wodny-rko",
-   "nazwa": "Fantom ratowniczy wodny z funkcją RKO",
+   "nazwa": "Manekin do ratownictwa wodnego z funkcją RKO",
    "netto": 5804.07,
    "brutto": 7139.0,
    "sklep": "https://www.sklep.turbomedic.pl/pl/p/Fantom-ratowniczy-wodny-z-funkcja-RKO/75"
   },
   {
    "slug": "manekin-bariatryczny",
-   "nazwa": "Manekin osoby otyłej (bariatryczny)",
+   "nazwa": "Manekin bariatryczny",
    "netto": 12113.82,
    "brutto": 14900.0,
    "sklep": "https://www.sklep.turbomedic.pl/pl/p/Manekin-osoby-otylej/76"
@@ -79,14 +79,14 @@
   },
   {
    "slug": "symulatory-ran",
-   "nazwa": "Trenażer pakowania rany „GUNSHOT WOUND”",
+   "nazwa": "Symulator rany postrzałowej",
    "netto": 1991.87,
    "brutto": 2450.0,
    "sklep": "https://www.sklep.turbomedic.pl/pl/p/Trenazer-pakowania-rany-GUNSHOT-WOUND/50"
   },
   {
    "slug": "symulatory-ran",
-   "nazwa": "Trenażer pakowania rany „KNIFE STAB WOUND”",
+   "nazwa": "Symulator rany kłutej",
    "netto": 1991.87,
    "brutto": 2450.0,
    "sklep": "https://www.sklep.turbomedic.pl/pl/p/Trenazer-pakowania-rany-KNIFE-STAB-WOUND/51"
@@ -107,7 +107,10 @@
   }
  ],
  "na_zapytanie": {
-  "manekiny-ratownictwa-wodnego": "Warianty pływające i tonące (dorosły/dziecko) wyceniamy indywidualnie — ceny do potwierdzenia u producenta.",
-  "symulacja-medyczna": "Zestawy do symulacji medycznej konfigurujemy pod scenariusze ośrodka — wycena indywidualna."
+  "manekiny-ratownictwa-wodnego": "Wariant pływający (dorosły) i tonący (dziecięcy) wyceniamy indywidualnie.",
+  "symulacja-medyczna": "Zestawy do symulacji medycznej konfigurujemy pod scenariusze ośrodka — wycena indywidualna.",
+  "thorax-trauma-chest": "Nowość w ofercie producenta — cena na zapytanie.",
+  "tactical-trauma-leg": "Nowość w ofercie producenta — cena na zapytanie.",
+  "surgical-skin-trainer": "Cena na zapytanie."
  }
 }

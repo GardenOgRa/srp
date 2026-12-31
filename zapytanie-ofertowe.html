@@ -17,6 +17,7 @@
 <meta property="og:url" content="https://srp-polska.pl/zapytanie-ofertowe.html">
 </head>
 <body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
 <header class="topbar">
   <div class="wrap nav-wrap">
     <a class="logo" href="index.html"><img class="logo-img" src="img/srp-logo.svg" alt="SRP — Svenska Räddningsprodukter"></a>
@@ -27,21 +28,21 @@
       <a href="dla-kogo.html">Dla kogo</a>
       <a href="szkolenia.html">Szkolenia</a>
       <a href="zamowienia-publiczne.html">Przetargi</a>
-      <a href="wiedza/index.html">Wiedza</a>
       <a href="o-nas.html">O nas</a>
       <a href="kontakt.html">Kontakt</a>
       <a class="nav-tel" href="tel:+48660408679">+48 660 408 679</a>
-      <a class="nav-cta" href="zapytanie-ofertowe.html?rozmowa=1">Umów rozmowę / wycena</a>
+      <a class="nav-cta" href="zapytanie-ofertowe.html?rozmowa=1">Umów rozmowę</a>
     </nav>
   </div>
 </header>
+<main id="tresc">
 
 <div class="page-head"><div class="wrap">
 <h1><span class="tylko-pelny">Zapytanie ofertowe</span><span class="quote-only">Umów rozmowę o produkcie</span></h1>
 <p class="tylko-pelny">Wypełnij formularz — przygotujemy wycenę z aktualną dostępnością, terminem dostawy i wariantami
 finansowania. Odpowiadamy zwykle w ciągu jednego dnia roboczego. Przygotowujemy również kompletną
 dokumentację do zamówień publicznych.</p>
-<p class="quote-only">Zostaw imię i e-mail albo telefon — odezwiemy się w ciągu jednego dnia roboczego i ustalimy
+<p class="quote-only">Podaj imię i nazwisko oraz e-mail albo telefon — odezwiemy się w ciągu jednego dnia roboczego i ustalimy
 termin 30-minutowej rozmowy (online lub telefonicznie). Pilne? Zadzwoń: <a href="tel:+48660408679" style="color:#fff">+48 660 408 679</a>.</p>
 </div></div>
 <section><div class="wrap">
@@ -52,6 +53,7 @@ termin 30-minutowej rozmowy (online lub telefonicznie). Pilne? Zadzwoń: <a href
     <label>E-mail służbowy <input type="email" name="email" autocomplete="email" required></label>
     <label>Telefon <input type="tel" name="phone" autocomplete="tel"></label>
   </div>
+  <p class="usebox" id="pytasz-o" style="margin:0" hidden></p>
   <p class="note quote-only" id="kontakt-info">Wystarczy e-mail <strong>albo</strong> telefon.</p>
   <details class="more" id="szczegoly" open>
     <summary>Szczegóły zapytania <span class="quote-only">(opcjonalnie)</span></summary>
@@ -66,9 +68,10 @@ termin 30-minutowej rozmowy (online lub telefonicznie). Pilne? Zadzwoń: <a href
           <option>Uczelnia / ośrodek szkoleniowy</option><option>Inna</option></select></label>
       </div>
       <details class="more" id="produkty-lista">
-        <summary>Interesujące produkty <span id="produkty-ile" class="note"></span></summary>
+        <summary>Produkty, które Cię interesują <span id="produkty-ile" class="note"></span></summary>
         <div class="checks inner"><label><input type="checkbox" name="products" value="manekin-pro-elite-military"> Manekin ratowniczy PRO ELITE MILITARY</label>
 <label><input type="checkbox" name="products" value="manekin-pro-elite"> Manekin ratowniczy PRO ELITE</label>
+<label><input type="checkbox" name="products" value="thorax-trauma-chest"> Thorax Trauma Chest — moduł urazów klatki piersiowej</label>
 <label><input type="checkbox" name="products" value="manekin-pro-military"> Manekin ratowniczy PRO MILITARY</label>
 <label><input type="checkbox" name="products" value="manekin-pro"> Manekin ratowniczy PRO</label>
 <label><input type="checkbox" name="products" value="manekin-standard"> Manekin ratowniczy Standard</label>
@@ -79,12 +82,14 @@ termin 30-minutowej rozmowy (online lub telefonicznie). Pilne? Zadzwoń: <a href
 <label><input type="checkbox" name="products" value="manekin-bariatryczny"> Manekin bariatryczny</label>
 <label><input type="checkbox" name="products" value="manekiny-pozarowe"> Manekiny pożarowe</label>
 <label><input type="checkbox" name="products" value="symulacja-medyczna"> Symulacja medyczna</label>
+<label><input type="checkbox" name="products" value="tactical-trauma-leg"> Tactical Trauma Leg — noga urazowa</label>
+<label><input type="checkbox" name="products" value="surgical-skin-trainer"> Surgical Skin Trainer — trenażer szycia ran</label>
 <label><input type="checkbox" name="products" value="pozostale-produkty"> Pozostałe produkty</label>
           <label><input type="checkbox" name="products" value="szkolenie"> Szkolenie / kurs</label>
         </div>
       </details>
       <div class="checks">
-        <label><input type="checkbox" name="demo"> Chcę umówić <strong>rozmowę o produkcie</strong> (30 min, online lub telefon)</label>
+        <label><input type="checkbox" name="demo"> Chcę umówić <strong>rozmowę o produkcie</strong> (30 min, online lub telefonicznie)</label>
         <label><input type="checkbox" name="pokaz_zywo"> Interesuje mnie <strong>pokaz na żywo</strong>, gdy egzemplarz demonstracyjny będzie dostępny</label>
         <label><input type="checkbox" name="tender"> Zapytanie dotyczy <strong>postępowania przetargowego</strong></label>
         <label><input type="checkbox" name="financing"> Interesuje mnie <strong>leasing / najem / raty</strong></label>
@@ -101,7 +106,7 @@ termin 30-minutowej rozmowy (online lub telefonicznie). Pilne? Zadzwoń: <a href
 </div></section>
 <script>
 (function(){
-  var NAZWY={"manekin-pro-elite-military": "Manekin ratowniczy PRO ELITE MILITARY", "manekin-pro-elite": "Manekin ratowniczy PRO ELITE", "manekin-pro-military": "Manekin ratowniczy PRO MILITARY", "manekin-pro": "Manekin ratowniczy PRO", "manekin-standard": "Manekin ratowniczy Standard", "symulatory-ran": "Symulatory ran", "manekin-rko": "Manekin ratowniczy z funkcją RKO", "manekin-wodny-rko": "Manekin do ratownictwa wodnego z funkcją RKO", "manekiny-ratownictwa-wodnego": "Manekiny do ratownictwa wodnego", "manekin-bariatryczny": "Manekin bariatryczny", "manekiny-pozarowe": "Manekiny pożarowe", "symulacja-medyczna": "Symulacja medyczna", "pozostale-produkty": "Pozostałe produkty"};
+  var NAZWY={"manekin-pro-elite-military": "Manekin ratowniczy PRO ELITE MILITARY", "manekin-pro-elite": "Manekin ratowniczy PRO ELITE", "thorax-trauma-chest": "Thorax Trauma Chest — moduł urazów klatki piersiowej", "manekin-pro-military": "Manekin ratowniczy PRO MILITARY", "manekin-pro": "Manekin ratowniczy PRO", "manekin-standard": "Manekin ratowniczy Standard", "symulatory-ran": "Symulatory ran", "manekin-rko": "Manekin ratowniczy z funkcją RKO", "manekin-wodny-rko": "Manekin do ratownictwa wodnego z funkcją RKO", "manekiny-ratownictwa-wodnego": "Manekiny do ratownictwa wodnego", "manekin-bariatryczny": "Manekin bariatryczny", "manekiny-pozarowe": "Manekiny pożarowe", "symulacja-medyczna": "Symulacja medyczna", "tactical-trauma-leg": "Tactical Trauma Leg — noga urazowa", "surgical-skin-trainer": "Surgical Skin Trainer — trenażer szycia ran", "pozostale-produkty": "Pozostałe produkty"};
   var q=new URLSearchParams(location.search), f=document.getElementById('zapytanie'); if(!f) return;
   var email=f.querySelector('[name=email]'), phone=f.querySelector('[name=phone]'), msg=f.querySelector('[name=msg]');
   var lista=document.getElementById('produkty-lista'), ile=document.getElementById('produkty-ile');
@@ -109,6 +114,7 @@ termin 30-minutowej rozmowy (online lub telefonicznie). Pilne? Zadzwoń: <a href
   f.querySelectorAll('[name=products]').forEach(function(c){ c.addEventListener('change',licz); });
   var slug=q.get('produkt');
   if(slug){ var c=f.querySelector('[name=products][value="'+slug.replace(/[^a-z0-9-]/g,'')+'"]'); if(c){ c.checked=true; lista.open=true; } }
+  if(NAZWY[slug]){ var po=document.getElementById('pytasz-o'); po.textContent='Pytasz o: '+NAZWY[slug]; po.hidden=false; }
   if(q.get('karta')==='1' && NAZWY[slug]) msg.value='Proszę o kartę katalogową (PDF): '+NAZWY[slug]+'.';
   if(q.get('rozmowa')==='1'){
     document.documentElement.classList.add('rozmowa');
@@ -124,12 +130,13 @@ termin 30-minutowej rozmowy (online lub telefonicznie). Pilne? Zadzwoń: <a href
     if(!document.documentElement.classList.contains('rozmowa')) return true;
     if(email.value.trim()||phone.value.trim()){ phone.setCustomValidity(''); return true; }
     phone.setCustomValidity('Podaj e-mail albo telefon.'); phone.reportValidity();
-    phone.addEventListener('input',function(){ phone.setCustomValidity(''); },{once:true});
+    [phone,email].forEach(function(el){ el.addEventListener('input',function(){ phone.setCustomValidity(''); }); });
     return false;
   };
 })();
 </script>
 
+</main>
 <footer>
   <div class="wrap foot-grid">
     <div>
@@ -162,7 +169,7 @@ termin 30-minutowej rozmowy (online lub telefonicznie). Pilne? Zadzwoń: <a href
       <a href="kontakt.html">Kontakt</a></p>
     </div>
   </div>
-  <div class="wrap copyright">© 2026 SRP Polska — Wyłączny dystrybutor produktów SRP w Polsce. Szwedzka jakość. Polska dystrybucja. Produkty SRP® są znakiem towarowym Svenska Räddningsprodukter AB. MADE IN SWEDEN.</div>
+  <div class="wrap copyright">© 2026 SRP Polska — Wyłączny dystrybutor produktów SRP w Polsce. Szwedzka jakość. Polska dystrybucja. SRP® jest znakiem towarowym Svenska Räddningsprodukter AB. MADE IN SWEDEN.</div>
 </footer>
 <script>
 /* menu mobilne: przycisk z aria-expanded, ikona ☰ / ✕ */
@@ -191,14 +198,14 @@ termin 30-minutowej rozmowy (online lub telefonicznie). Pilne? Zadzwoń: <a href
       if(data.website){ f.innerHTML='<div class="form-ok"><strong>Dziękujemy.</strong></div>'; return; } /* pułapka na boty */
       delete data.website;
       if(CAPTCHA && f.querySelector('.captcha') && !data[CAPTCHA]){
-        alert('Zaznacz potwierdzenie, że nie jesteś robotem (pole nad przyciskiem), i wyślij ponownie.'); return; }
+        alert('Dokończ weryfikację „nie jestem robotem” (pole nad przyciskiem) i wyślij ponownie.'); return; }
       if(btn){ btn.disabled=true; btn.innerHTML='Wysyłanie…'; }
       data._strona=location.pathname; data._czas=new Date().toISOString();
       fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
         .then(function(r){ if(!r.ok) throw 0;
           f.innerHTML = (data.typ==='newsletter')
             ? '<div class="form-ok"><strong>Dziękujemy — jesteś na liście.</strong><p>Materiały wysyłamy najwyżej raz w miesiącu. Zgodę możesz wycofać w każdej chwili.</p></div>'
-            : '<div class="form-ok" role="status"><strong>Dziękujemy — odezwiemy się w ciągu 1 dnia roboczego.</strong><p>Pilne? Zadzwoń: <a href="tel:+48660408679">+48 660 408 679</a>.</p></div>'; })
+            : '<div class="form-ok" role="status"><strong>Dziękujemy — odezwiemy się zwykle w ciągu jednego dnia roboczego.</strong><p>Pilne? Zadzwoń: <a href="tel:+48660408679">+48 660 408 679</a>.</p></div>'; })
         .catch(function(){ if(btn){ btn.disabled=false; btn.innerHTML=old; } resetCaptcha(f);
           alert('Nie udało się wysłać. Napisz na kontakt@srp-polska.pl lub zadzwoń: +48 660 408 679.'); });
     });
