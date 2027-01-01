@@ -16,7 +16,7 @@
 <link rel="canonical" href="https://srp-polska.pl/">
 <meta property="og:url" content="https://srp-polska.pl/">
 </head>
-<body>
+<body class="start">
 <a class="skip" href="#tresc">Przejdź do treści</a>
 <header class="topbar">
   <div class="wrap nav-wrap">
@@ -49,28 +49,26 @@
     <div class="btns"><a class="btn solid" href="zapytanie-ofertowe.html?rozmowa=1">Umów rozmowę o produkcie <span class="arr">→</span></a>
     <a class="btn" href="cennik.html">Zobacz cennik <span class="arr">→</span></a></div>
   </div>
-  <div class="baner-ster" hidden><div class="wrap"><button type="button" class="kropka" aria-label="Zdjęcie 1: wojsko" aria-current="true"></button><button type="button" class="kropka" aria-label="Zdjęcie 2: straż pożarna"></button><button type="button" class="kropka" aria-label="Zdjęcie 3: ratownictwo medyczne"></button><button type="button" class="kropka" aria-label="Zdjęcie 4: policja"></button><button type="button" class="kropka" aria-label="Zdjęcie 5: ratownictwo wodne"></button><button type="button" class="baner-stop" aria-label="Zatrzymaj zmianę zdjęć">❚❚</button></div></div>
-  <script>
+</div>
+<script>
 (function(){
-  var h=document.querySelector('.hero.has-banery'); if(!h) return;
-  var im=[].slice.call(h.querySelectorAll('.banery img')), k=[].slice.call(h.querySelectorAll('.kropka')), st=h.querySelector('.baner-stop'),
-      i=0, czas=null, stoi=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* menu leży na zdjęciu, a po przewinięciu dostaje czarne tło */
+  var t=document.querySelector('.topbar');
+  function tlo(){ t.classList.toggle('pelny',window.scrollY>40); }
+  window.addEventListener('scroll',tlo,{passive:true}); tlo();
+  /* zmiana zdjęć co 8 sekund; wyłączona u osób, które ograniczyły animacje w systemie */
+  var im=[].slice.call(document.querySelectorAll('.banery img')), i=0;
+  if(im.length<2||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
   function laduj(n){ var x=im[n]; if(x.dataset.src){ x.src=x.dataset.src; x.removeAttribute('data-src'); } return x; }
-  function pokaz(n){
-    n=(n+im.length)%im.length; i=n; var x=laduj(n);
-    function zmien(){ if(i!==n) return; im.forEach(function(y,j){ y.classList.toggle('on',j===n); });
-      k.forEach(function(y,j){ if(j===n) y.setAttribute('aria-current','true'); else y.removeAttribute('aria-current'); }); laduj((n+1)%im.length); }
-    if(x.complete&&x.naturalWidth) zmien(); else x.addEventListener('load',zmien,{once:true});
-  }
-  function graj(){ clearInterval(czas); if(!stoi) czas=setInterval(function(){ if(!document.hidden) pokaz(i+1); },8000);
-    st.textContent=stoi?'►':'❚❚'; st.setAttribute('aria-label',stoi?'Włącz zmianę zdjęć':'Zatrzymaj zmianę zdjęć'); }
-  k.forEach(function(y,j){ y.addEventListener('click',function(){ pokaz(j); graj(); }); });
-  st.addEventListener('click',function(){ stoi=!stoi; graj(); });
-  h.querySelector('.baner-ster').hidden=false;
-  window.addEventListener('load',function(){ if(!stoi) laduj(1); }); graj();
+  window.addEventListener('load',function(){ laduj(1); });
+  setInterval(function(){
+    if(document.hidden) return;
+    var n=(i+1)%im.length, x=laduj(n);
+    if(!x.complete||!x.naturalWidth) return;
+    im[i].classList.remove('on'); x.classList.add('on'); i=n; laduj((n+1)%im.length);
+  },8000);
 })();
 </script>
-</div>
 
 <div class="trustbar"><div class="wrap">
   <span>🇸🇪 Made in Sweden — ręcznie od 2009</span>

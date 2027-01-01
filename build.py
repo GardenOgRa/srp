@@ -1095,24 +1095,16 @@ table.cmp tbody th,table.cmp thead th:first-child{position:sticky;left:0;z-index
   .sticky-cta .btn:not(.solid){background:transparent;border-color:#fff;color:#fff}
 }
 
-/* banery na górze strony głównej */
-.hero.has-banery{overflow:hidden;background:#12140f;isolation:isolate}
+/* pełnoekranowy slider na stronie głównej, jak na srp.se */
+body.start .topbar{position:fixed;left:0;right:0;background:linear-gradient(rgba(0,0,0,.55),transparent);transition:background-color .3s}
+body.start .topbar.pelny,body.start .topbar:has(nav.open){background:var(--black)}
+.hero.has-banery{display:flex;align-items:center;min-height:100vh;min-height:100svh;padding:120px 0 70px;overflow:hidden;background:#12140f;isolation:isolate}
+.hero.has-banery>.wrap{width:100%}
 .banery{position:absolute;inset:0;z-index:-1}
 .banery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
 .banery img.on{opacity:1}
-.banery::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,12,8,.82),rgba(10,12,8,.62) 50%,rgba(10,12,8,.2)),linear-gradient(rgba(10,12,8,.1),rgba(10,12,8,.35))}
-.baner-ster{position:absolute;left:0;right:0;bottom:14px}
-.baner-ster .wrap{display:flex;align-items:center;margin-left:auto;margin-right:auto}
-.baner-ster button{width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center;font-size:13px}
-.kropka:first-child{margin-left:-6px}
-.kropka::before{content:"";width:30px;height:5px;background:rgba(255,255,255,.55);transition:background .2s}
-.kropka:hover::before{background:#fff}
-.kropka[aria-current]::before{background:var(--yellow)}
-.baner-stop{margin-left:6px}
-@media(max-width:640px){
-  .hero.has-banery{padding-bottom:84px}
-  .banery::after{background:linear-gradient(rgba(10,12,8,.66),rgba(10,12,8,.72))}
-}
+.banery::after{content:"";position:absolute;inset:0;background:rgba(18,18,18,.58)}
+@media(max-width:640px){.hero.has-banery{padding:110px 0 100px}}
 @media(prefers-reduced-motion:reduce){.banery img{transition:none}}
 
 /* filmy */
@@ -1169,7 +1161,7 @@ def serie_kafle(depth=0, prefix="produkty/"):
 NAZWY_KROTKIE = {p["slug"]: p.get("nazwa_krotka") or p["name"] for p in PRODUCTS}
 
 def render_banery(banery):
-    """zdjęcia przesuwane w tle nagłówka (jak na srp.se) + przyciski; kolejne zdjęcia dociągane po pierwszym"""
+    """pełnoekranowy slider w tle nagłówka, jak na srp.se; kolejne zdjęcia dociągane po pierwszym"""
     b = [x for x in banery if os.path.exists(os.path.join(ROOT, (x.get("zdjecie") or "-").lstrip("/")))]
     if not b:
         return "", ""
@@ -1177,35 +1169,25 @@ def render_banery(banery):
     slajdy = "".join(
         f'<img class="on" src="{src(x)}" alt="" fetchpriority="high">' if i == 0 else f'<img data-src="{src(x)}" alt="">'
         for i, x in enumerate(b))
-    tlo = f'  <div class="banery" aria-hidden="true">{slajdy}</div>\n'
-    if len(b) < 2:
-        return tlo, ""
-    kropki = "".join(
-        f'<button type="button" class="kropka" aria-label="Zdjęcie {i}: {esc(x["podpis"]).replace(chr(34), "&quot;")}"'
-        f'{" aria-current=" + chr(34) + "true" + chr(34) if i == 1 else ""}></button>' for i, x in enumerate(b, 1))
-    ster = f'''  <div class="baner-ster" hidden><div class="wrap">{kropki}<button type="button" class="baner-stop" aria-label="Zatrzymaj zmianę zdjęć">❚❚</button></div></div>
-  <script>{BANERY_JS}</script>
-'''
-    return tlo, ster
+    return f'  <div class="banery" aria-hidden="true">{slajdy}</div>\n', f"<script>{BANERY_JS}</script>\n"
 
 BANERY_JS = """
 (function(){
-  var h=document.querySelector('.hero.has-banery'); if(!h) return;
-  var im=[].slice.call(h.querySelectorAll('.banery img')), k=[].slice.call(h.querySelectorAll('.kropka')), st=h.querySelector('.baner-stop'),
-      i=0, czas=null, stoi=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* menu leży na zdjęciu, a po przewinięciu dostaje czarne tło */
+  var t=document.querySelector('.topbar');
+  function tlo(){ t.classList.toggle('pelny',window.scrollY>40); }
+  window.addEventListener('scroll',tlo,{passive:true}); tlo();
+  /* zmiana zdjęć co 8 sekund; wyłączona u osób, które ograniczyły animacje w systemie */
+  var im=[].slice.call(document.querySelectorAll('.banery img')), i=0;
+  if(im.length<2||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
   function laduj(n){ var x=im[n]; if(x.dataset.src){ x.src=x.dataset.src; x.removeAttribute('data-src'); } return x; }
-  function pokaz(n){
-    n=(n+im.length)%im.length; i=n; var x=laduj(n);
-    function zmien(){ if(i!==n) return; im.forEach(function(y,j){ y.classList.toggle('on',j===n); });
-      k.forEach(function(y,j){ if(j===n) y.setAttribute('aria-current','true'); else y.removeAttribute('aria-current'); }); laduj((n+1)%im.length); }
-    if(x.complete&&x.naturalWidth) zmien(); else x.addEventListener('load',zmien,{once:true});
-  }
-  function graj(){ clearInterval(czas); if(!stoi) czas=setInterval(function(){ if(!document.hidden) pokaz(i+1); },8000);
-    st.textContent=stoi?'►':'❚❚'; st.setAttribute('aria-label',stoi?'Włącz zmianę zdjęć':'Zatrzymaj zmianę zdjęć'); }
-  k.forEach(function(y,j){ y.addEventListener('click',function(){ pokaz(j); graj(); }); });
-  st.addEventListener('click',function(){ stoi=!stoi; graj(); });
-  h.querySelector('.baner-ster').hidden=false;
-  window.addEventListener('load',function(){ if(!stoi) laduj(1); }); graj();
+  window.addEventListener('load',function(){ laduj(1); });
+  setInterval(function(){
+    if(document.hidden) return;
+    var n=(i+1)%im.length, x=laduj(n);
+    if(!x.complete||!x.naturalWidth) return;
+    im[i].classList.remove('on'); x.classList.add('on'); i=n; laduj((n+1)%im.length);
+  },8000);
 })();
 """
 
@@ -1257,8 +1239,8 @@ def page_home():
     <div class="btns"><a class="btn solid" href="zapytanie-ofertowe.html?rozmowa=1">Umów rozmowę o produkcie <span class="arr">→</span></a>
     {btn("cennik.html", "Zobacz cennik")}</div>
   </div>
-{banery_ster}</div>
-
+</div>
+{banery_ster}
 <div class="trustbar"><div class="wrap">
 {pasek}
 </div></div>
@@ -1355,7 +1337,10 @@ def page_home():
   </div>
 </div>
 """
-    return head("Manekiny ratownicze i symulatory ran SRP", captcha=True) + body + footer()
+    gora = head("Manekiny ratownicze i symulatory ran SRP", captcha=True)
+    if banery_html:
+        gora = gora.replace("<body>", '<body class="start">', 1)
+    return gora + body + footer()
 
 def page_products_index():
     serie = [(sid, nazwa, opis, [p for p in PRODUCTS if p["seria"] == sid]) for sid, nazwa, opis, _ in SERIE]
