@@ -1,4 +1,26 @@
 {
+  "banery": [
+    {
+      "zdjecie": "/img/baner-wojsko.jpg",
+      "podpis": "wojsko"
+    },
+    {
+      "zdjecie": "/img/baner-straz.jpg",
+      "podpis": "straż pożarna"
+    },
+    {
+      "zdjecie": "/img/baner-ratownictwo-medyczne.jpg",
+      "podpis": "ratownictwo medyczne"
+    },
+    {
+      "zdjecie": "/img/baner-policja.jpg",
+      "podpis": "policja"
+    },
+    {
+      "zdjecie": "/img/baner-ratownictwo-wodne.jpg",
+      "podpis": "ratownictwo wodne"
+    }
+  ],
   "hero_tytul": "Szwedzkie **manekiny ratownicze** i symulatory ran",
   "hero_dopisek": "— wyłączny dystrybutor w Polsce",
   "hero_haslo": "Przenieś swój trening ratowniczy na wyższy poziom",

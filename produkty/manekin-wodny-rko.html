@@ -26,6 +26,7 @@
       <a aria-current="page" href="../produkty/index.html">Produkty</a>
       <a href="../cennik.html">Cennik</a>
       <a href="../dla-kogo.html">Dla kogo</a>
+      <a href="../filmy.html">Filmy</a>
       <a href="../szkolenia.html">Szkolenia</a>
       <a href="../zamowienia-publiczne.html">Przetargi</a>
       <a href="../o-nas.html">O nas</a>
@@ -48,7 +49,7 @@
     <div class="prod-media">
       <a class="main-photo" href="../img/manekin-wodny-rko-02.jpg" data-lb aria-label="Powiększ zdjęcie"><div class="ph has-img"><img src="../img/card/manekin-wodny-rko.jpg" width="960" height="720" alt="Manekin do ratownictwa wodnego z funkcją RKO" loading="eager" fetchpriority="high"></div></a>
       <div class="gallery"><a href="../img/manekin-wodny-rko-01.jpg" data-lb><img src="../img/tile/manekin-wodny-rko-01.jpg" width="640" height="480" alt="Manekin do ratownictwa wodnego z funkcją RKO — zdjęcie 1" loading="lazy" decoding="async"></a><a href="../img/manekin-wodny-rko-03.jpg" data-lb><img src="../img/tile/manekin-wodny-rko-03.jpg" width="640" height="480" alt="Manekin do ratownictwa wodnego z funkcją RKO — zdjęcie 2" loading="lazy" decoding="async"></a></div>
-      
+      <div class="odtw"><video controls playsinline preload="none" poster="../img/filmy/wodny-rko-prezentacja.jpg" aria-label="Film: Manekin wodny z funkcją RKO"><source src="../img/filmy/wodny-rko-prezentacja.mp4" type="video/mp4"></video><button type="button" class="graj" aria-label="Odtwórz film: Manekin wodny z funkcją RKO" hidden></button></div><p class="note">Manekin wodny z funkcją RKO. <a href="../filmy.html#wodne"><strong>Więcej filmów →</strong></a></p>
     </div>
     <div class="prod-info">
       <div class="cena"><div class="cena-h">Cena katalogowa</div><table class="cena-t"><tr><td>Manekin do ratownictwa wodnego z funkcją RKO</td><td class="num"><b>5 804,07 zł</b><span class="vat">netto</span></td><td class="num">7 139,00 zł<span class="vat">brutto</span></td><td class="act"><a class="btn mini" href="https://turbomedic.pl/sprzet/fantom-ratowniczy-wodny-z-funkcja-rko/" target="_blank" rel="noopener">Zamów w sklepie</a></td></tr></table><p class="note">Ceny katalogowe wg sklepu Turbomedic, stan na 17.09.2026, VAT 23%. Pakiety ze szkoleniem, przetargi i większe zamówienia wyceniamy indywidualnie — <a href="../zapytanie-ofertowe.html">zapytaj o ofertę</a>. <a href="../cennik.html">Pełny cennik</a>.</p></div>
@@ -97,6 +98,14 @@
   if(a.length<2){ d.querySelector('.lb-p').hidden=d.querySelector('.lb-n').hidden=true; }
 })();
 </script>
+<script>
+/* okładka z dużym przyciskiem; paski odtwarzacza pojawiają się po włączeniu; gra tylko jeden film naraz */
+document.querySelectorAll('.odtw').forEach(function(o){
+  var v=o.querySelector('video'), b=o.querySelector('.graj'); v.controls=false; b.hidden=false;
+  b.addEventListener('click',function(){ b.hidden=true; v.controls=true; v.focus(); var p=v.play(); if(p&&p.catch) p.catch(function(){}); });
+});
+document.addEventListener('play',function(e){ document.querySelectorAll('video').forEach(function(v){ if(v!==e.target) v.pause(); }); },true);
+</script>
 
 </main>
 <div class="sticky-cta"><a href="tel:+48660408679" class="btn">Zadzwoń</a><a href="../zapytanie-ofertowe.html" class="btn solid">Zapytaj o wycenę</a></div>
@@ -122,6 +131,7 @@
       <a href="../dla-kogo.html">Rozwiązania dla branż</a><br>
       
       <a href="../zamowienia-publiczne.html">Zamówienia publiczne</a><br>
+      <a href="../filmy.html">Filmy</a><br>
       <a href="../do-pobrania.html">Do pobrania</a><br>
       <a href="../wiedza/index.html">Strefa wiedzy</a><br>
       <a href="../faq.html">Pytania i odpowiedzi</a><br>
@@ -132,7 +142,7 @@
       <a href="../kontakt.html">Kontakt</a></p>
     </div>
   </div>
-  <div class="wrap copyright">© 2026 SRP Polska — Wyłączny dystrybutor produktów SRP w Polsce. Szwedzka jakość. Polska dystrybucja. SRP® jest znakiem towarowym Svenska Räddningsprodukter AB. MADE IN SWEDEN.</div>
+  <div class="wrap copyright">© 2027 SRP Polska — Wyłączny dystrybutor produktów SRP w Polsce. Szwedzka jakość. Polska dystrybucja. SRP® jest znakiem towarowym Svenska Räddningsprodukter AB. MADE IN SWEDEN.</div>
 </footer>
 <script>
 /* menu mobilne: przycisk z aria-expanded, ikona ☰ / ✕ */

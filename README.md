@@ -11,6 +11,7 @@ przygotowana pod wprowadzenie produktów SRP na rynek polski.
 - `porownanie-manekinow.html` — tabela porównawcza 6 modeli manekinów
 - `zamowienia-publiczne.html` — wsparcie przetargów (OPZ, certyfikaty, kryteria)
 - `do-pobrania.html` — karty katalogowe i certyfikaty (placeholdery na PDF-y)
+- `filmy.html` — filmy producenta; lista w `data/tresci/strony/filmy.json`, pliki w `img/filmy/` (720p, H.264, z okładką .jpg)
 - `faq.html` — pytania i odpowiedzi B2B (ze schema FAQPage)
 - `wiedza/` — strefa wiedzy: 3 poradniki startowe (dobór manekina, scenariusze ćwiczeń, kontrola krwotoków)
 - `szkolenia.html`, `warunki-zakupu.html`, `zapytanie-ofertowe.html` (rozbudowany formularz RFQ: wiele produktów, przetarg, leasing, pokaz), `o-nas.html`, `aktualnosci.html`, `kontakt.html`

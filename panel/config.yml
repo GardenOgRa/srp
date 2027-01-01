@@ -330,7 +330,8 @@
      "name": "film",
      "label": "Adres filmu producenta",
      "widget": "string",
-     "required": false
+     "required": false,
+     "hint": "Używany tylko wtedy, gdy produkt nie ma filmu w dziale Filmy."
     },
     {
      "name": "film_mb",
@@ -338,6 +339,186 @@
      "widget": "number",
      "required": false,
      "value_type": "int"
+    }
+   ]
+  },
+  {
+   "name": "filmy",
+   "label": "Filmy",
+   "files": [
+    {
+     "name": "filmy",
+     "label": "Filmy",
+     "file": "data/tresci/strony/filmy.json",
+     "fields": [
+      {
+       "name": "filmy",
+       "label": "Filmy",
+       "widget": "list",
+       "summary": "{{tytul}}",
+       "label_singular": "film",
+       "fields": [
+        {
+         "name": "tytul",
+         "label": "Tytuł",
+         "widget": "string"
+        },
+        {
+         "name": "opis",
+         "label": "Opis",
+         "widget": "text",
+         "required": false
+        },
+        {
+         "name": "grupa",
+         "label": "Dział",
+         "widget": "select",
+         "options": [
+          {
+           "label": "Manekiny ratownicze",
+           "value": "manekiny"
+          },
+          {
+           "label": "Ratownictwo wodne",
+           "value": "wodne"
+          },
+          {
+           "label": "Rany i trenażery procedur",
+           "value": "rany"
+          }
+         ]
+        },
+        {
+         "name": "produkt",
+         "label": "Produkt na filmie",
+         "widget": "select",
+         "required": false,
+         "options": [
+          {
+           "label": "Manekin ratowniczy PRO ELITE MILITARY",
+           "value": "manekin-pro-elite-military"
+          },
+          {
+           "label": "Manekin ratowniczy PRO ELITE",
+           "value": "manekin-pro-elite"
+          },
+          {
+           "label": "Thorax Trauma Chest — moduł urazów klatki piersiowej",
+           "value": "thorax-trauma-chest"
+          },
+          {
+           "label": "Manekin ratowniczy PRO MILITARY",
+           "value": "manekin-pro-military"
+          },
+          {
+           "label": "Manekin ratowniczy PRO",
+           "value": "manekin-pro"
+          },
+          {
+           "label": "Manekin ratowniczy Standard",
+           "value": "manekin-standard"
+          },
+          {
+           "label": "Symulatory ran",
+           "value": "symulatory-ran"
+          },
+          {
+           "label": "Manekin ratowniczy z funkcją RKO",
+           "value": "manekin-rko"
+          },
+          {
+           "label": "Manekin do ratownictwa wodnego z funkcją RKO",
+           "value": "manekin-wodny-rko"
+          },
+          {
+           "label": "Manekiny do ratownictwa wodnego",
+           "value": "manekiny-ratownictwa-wodnego"
+          },
+          {
+           "label": "Manekin bariatryczny",
+           "value": "manekin-bariatryczny"
+          },
+          {
+           "label": "Manekiny pożarowe",
+           "value": "manekiny-pozarowe"
+          },
+          {
+           "label": "Symulacja medyczna",
+           "value": "symulacja-medyczna"
+          },
+          {
+           "label": "Tactical Trauma Leg — noga urazowa",
+           "value": "tactical-trauma-leg"
+          },
+          {
+           "label": "Surgical Skin Trainer — trenażer szycia ran",
+           "value": "surgical-skin-trainer"
+          },
+          {
+           "label": "Pozostałe produkty",
+           "value": "pozostale-produkty"
+          }
+         ],
+         "hint": "Pierwszy film z danym produktem pokazuje się też na stronie tego produktu."
+        },
+        {
+         "name": "film",
+         "label": "Adres filmu",
+         "widget": "string",
+         "hint": "Przy nowym filmie wklej link, np. z YouTube (zaczyna się od https://). Adresów /img/filmy/… nie zmieniaj."
+        },
+        {
+         "name": "miniatura",
+         "label": "Zdjęcie na okładce",
+         "widget": "image",
+         "required": false
+        },
+        {
+         "name": "czas",
+         "label": "Długość (np. 1:34)",
+         "widget": "string",
+         "required": false
+        }
+       ]
+      },
+      {
+       "name": "opis",
+       "label": "Opis pod tytułem",
+       "widget": "text"
+      },
+      {
+       "name": "uwaga",
+       "label": "Uwaga drobnym drukiem",
+       "widget": "string"
+      },
+      {
+       "name": "grupy",
+       "label": "Działy",
+       "widget": "list",
+       "summary": "{{nazwa}}",
+       "allow_add": false,
+       "allow_remove": false,
+       "fields": [
+        {
+         "name": "id",
+         "label": "Identyfikator (nie zmieniać)",
+         "widget": "string",
+         "readonly": true
+        },
+        {
+         "name": "nazwa",
+         "label": "Nazwa",
+         "widget": "string"
+        },
+        {
+         "name": "opis",
+         "label": "Opis",
+         "widget": "string",
+         "required": false
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -480,6 +661,26 @@
      "label": "Strona główna",
      "file": "data/tresci/strony/glowna.json",
      "fields": [
+      {
+       "name": "banery",
+       "label": "Zdjęcia przesuwane na górze strony",
+       "widget": "list",
+       "summary": "{{podpis}}",
+       "label_singular": "zdjęcie",
+       "hint": "Najlepiej poziome, szerokość co najmniej 1600 pikseli. Zmieniają się co 8 sekund.",
+       "fields": [
+        {
+         "name": "zdjecie",
+         "label": "Zdjęcie",
+         "widget": "image"
+        },
+        {
+         "name": "podpis",
+         "label": "Co przedstawia (np. straż pożarna)",
+         "widget": "string"
+        }
+       ]
+      },
       {
        "name": "hero_tytul",
        "label": "Główny tytuł",

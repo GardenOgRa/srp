@@ -1,0 +1,185 @@
+{
+  "opis": "Zobacz manekiny i symulatory ran SRP na ćwiczeniach — zanim umówimy rozmowę lub pokaz. Rany, krew i zdarzenia na filmach są symulowane.",
+  "uwaga": "Filmy producenta, Svenska Räddningsprodukter AB. Niektóre zawierają drastyczne, symulowane obrażenia.",
+  "grupy": [
+    {
+      "id": "manekiny",
+      "nazwa": "Manekiny ratownicze",
+      "opis": "Opieka w terenie, wypadek drogowy i RKO"
+    },
+    {
+      "id": "wodne",
+      "nazwa": "Ratownictwo wodne",
+      "opis": "Basen, lód i otwarta woda"
+    },
+    {
+      "id": "rany",
+      "nazwa": "Rany i trenażery procedur",
+      "opis": "Staza, tamponada, wkłucia i szycie"
+    }
+  ],
+  "filmy": [
+    {
+      "tytul": "PRO ELITE — co potrafi",
+      "opis": "Staza, tamponada rany, drogi oddechowe, wkłucie dożylne i dźwięki z głośnika. Napisy po angielsku.",
+      "grupa": "manekiny",
+      "produkt": "manekin-pro-elite",
+      "film": "/img/filmy/pro-elite-mozliwosci.mp4",
+      "miniatura": "/img/filmy/pro-elite-mozliwosci.jpg",
+      "czas": "1:34"
+    },
+    {
+      "tytul": "PRO ELITE — RKO w terenie",
+      "opis": "Ćwiczenie od wezwania pomocy po przekazanie poszkodowanego załodze karetki.",
+      "grupa": "manekiny",
+      "produkt": "manekin-pro-elite",
+      "film": "/img/filmy/pro-elite-rko-w-terenie.mp4",
+      "miniatura": "/img/filmy/pro-elite-rko-w-terenie.jpg",
+      "czas": "0:58"
+    },
+    {
+      "tytul": "PRO ELITE MILITARY — co potrafi",
+      "opis": "Amputacja urazowa, rana postrzałowa, drogi oddechowe i wyczuwalne tętno. Napisy po angielsku.",
+      "grupa": "manekiny",
+      "produkt": "manekin-pro-elite-military",
+      "film": "/img/filmy/pro-elite-military-mozliwosci.mp4",
+      "miniatura": "/img/filmy/pro-elite-military-mozliwosci.jpg",
+      "czas": "1:34"
+    },
+    {
+      "tytul": "PRO MILITARY — opieka na polu walki",
+      "opis": "Żołnierz zaopatruje manekina z amputacją urazową i masywnym krwotokiem.",
+      "grupa": "manekiny",
+      "produkt": "manekin-pro-military",
+      "film": "/img/filmy/pro-military-opieka-polowa.mp4",
+      "miniatura": "/img/filmy/pro-military-opieka-polowa.jpg",
+      "czas": "2:28"
+    },
+    {
+      "tytul": "PRO MILITARY — prezentacja",
+      "opis": "Zbliżenia manekina i rany po amputacji. Film zawiera drastyczne ujęcia.",
+      "grupa": "manekiny",
+      "produkt": "manekin-pro-military",
+      "film": "/img/filmy/pro-military-prezentacja.mp4",
+      "miniatura": "/img/filmy/pro-military-prezentacja.jpg",
+      "czas": "0:57"
+    },
+    {
+      "tytul": "PRO — wypadek drogowy",
+      "opis": "Strażacy i ratownicy pomagają poszkodowanemu uwięzionemu w samochodzie.",
+      "grupa": "manekiny",
+      "produkt": "manekin-pro",
+      "film": "/img/filmy/pro-wypadek-drogowy.mp4",
+      "miniatura": "/img/filmy/pro-wypadek-drogowy.jpg",
+      "czas": "1:37"
+    },
+    {
+      "tytul": "PRO — pomoc w terenie",
+      "opis": "Zaopatrzenie rany krok po kroku na manekinie PRO.",
+      "grupa": "manekiny",
+      "produkt": "manekin-pro",
+      "film": "/img/filmy/pro-opieka-w-terenie.mp4",
+      "miniatura": "/img/filmy/pro-opieka-w-terenie.jpg",
+      "czas": "0:56"
+    },
+    {
+      "tytul": "Manekin Standard — wersja dziecięca",
+      "opis": "Krótka prezentacja manekina o długości 100 cm w kombinezonie ochronnym.",
+      "grupa": "manekiny",
+      "produkt": "manekin-standard",
+      "film": "/img/filmy/standard-dzieciecy.mp4",
+      "miniatura": "/img/filmy/standard-dzieciecy.jpg",
+      "czas": "0:06"
+    },
+    {
+      "tytul": "Manekin wodny z funkcją RKO",
+      "opis": "Ratownictwo powierzchniowe, lodowe i RKO na brzegu. Napisy po szwedzku.",
+      "grupa": "wodne",
+      "produkt": "manekin-wodny-rko",
+      "film": "/img/filmy/wodny-rko-prezentacja.mp4",
+      "miniatura": "/img/filmy/wodny-rko-prezentacja.jpg",
+      "czas": "0:59"
+    },
+    {
+      "tytul": "Ćwiczenie nurków na basenie",
+      "opis": "Nurkowie podejmują manekina z wody i udzielają mu pomocy na brzegu.",
+      "grupa": "wodne",
+      "produkt": "manekin-wodny-rko",
+      "film": "/img/filmy/wodny-rko-nurkowie.mp4",
+      "miniatura": "/img/filmy/wodny-rko-nurkowie.jpg",
+      "czas": "1:08"
+    },
+    {
+      "tytul": "Podjęcie manekina z dna basenu",
+      "opis": "Ratownik nurkuje po tonącego manekina i wynosi go na powierzchnię.",
+      "grupa": "wodne",
+      "produkt": "manekiny-ratownictwa-wodnego",
+      "film": "/img/filmy/wodny-tonacy-basen.mp4",
+      "miniatura": "/img/filmy/wodny-tonacy-basen.jpg",
+      "czas": "0:11"
+    },
+    {
+      "tytul": "Tactical Trauma Leg",
+      "opis": "Staza, kontrola jej założenia i tamponada rany na nodze urazowej. Film zawiera drastyczne ujęcia, napisy po szwedzku.",
+      "grupa": "rany",
+      "produkt": "tactical-trauma-leg",
+      "film": "/img/filmy/tactical-trauma-leg.mp4",
+      "miniatura": "/img/filmy/tactical-trauma-leg.jpg",
+      "czas": "2:47"
+    },
+    {
+      "tytul": "Thorax Trauma Chest",
+      "opis": "Zaopatrzenie rany klatki piersiowej opatrunkiem i wentylacja manekina.",
+      "grupa": "rany",
+      "produkt": "thorax-trauma-chest",
+      "film": "/img/filmy/thorax-trauma-chest.mp4",
+      "miniatura": "/img/filmy/thorax-trauma-chest.jpg",
+      "czas": "0:55"
+    },
+    {
+      "tytul": "Tourniquet Trainer — zakładanie stazy",
+      "opis": "Zakładanie stazy krok po kroku na ramieniu z rozległą raną.",
+      "grupa": "rany",
+      "produkt": "symulatory-ran",
+      "film": "/img/filmy/tourniquet-trainer-jasna-skora.mp4",
+      "miniatura": "/img/filmy/tourniquet-trainer-jasna-skora.jpg",
+      "czas": "0:50"
+    },
+    {
+      "tytul": "Tourniquet Trainer — ciemny odcień skóry",
+      "opis": "Ten sam trenażer stazy w wersji z ciemną skórą.",
+      "grupa": "rany",
+      "produkt": "symulatory-ran",
+      "film": "/img/filmy/tourniquet-trainer-ciemna-skora.mp4",
+      "miniatura": "/img/filmy/tourniquet-trainer-ciemna-skora.jpg",
+      "czas": "0:12"
+    },
+    {
+      "tytul": "PVK Patch — wkłucie dożylne",
+      "opis": "Nauka zakładania kaniuli na nakładce mocowanej do ramienia.",
+      "grupa": "rany",
+      "produkt": "symulacja-medyczna",
+      "film": "/img/filmy/pvk-patch.mp4",
+      "miniatura": "/img/filmy/pvk-patch.jpg",
+      "czas": "0:19"
+    },
+    {
+      "tytul": "TraumaThorax Box — odbarczenie odmy",
+      "opis": "Wyznaczenie miejsca i odbarczenie igłowe na trenażerze.",
+      "grupa": "rany",
+      "produkt": "symulacja-medyczna",
+      "film": "/img/filmy/traumathorax-box.mp4",
+      "miniatura": "/img/filmy/traumathorax-box.jpg",
+      "czas": "0:20"
+    },
+    {
+      "tytul": "Surgical Skin Trainer — szycie ran",
+      "opis": "Zakładanie szwów na elastycznej skórze treningowej.",
+      "grupa": "rany",
+      "produkt": "surgical-skin-trainer",
+      "film": "/img/filmy/surgical-skin-trainer.mp4",
+      "miniatura": "/img/filmy/surgical-skin-trainer.jpg",
+      "czas": "1:08"
+    }
+  ]
+}

@@ -26,6 +26,7 @@
       <a href="produkty/index.html">Produkty</a>
       <a href="cennik.html">Cennik</a>
       <a href="dla-kogo.html">Dla kogo</a>
+      <a href="filmy.html">Filmy</a>
       <a href="szkolenia.html">Szkolenia</a>
       <a href="zamowienia-publiczne.html">Przetargi</a>
       <a href="o-nas.html">O nas</a>
@@ -38,7 +39,8 @@
 <main id="tresc">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "SRP Polska", "description": "Wyłączny dystrybutor produktów SRP w Polsce", "url": "https://srp-polska.pl", "email": "kontakt@srp-polska.pl", "telephone": "+48660408679", "logo": "https://srp-polska.pl/img/srp-logo.svg", "areaServed": "PL", "legalName": "TURBOMEDIC Sp. z o.o.", "taxID": "8992744764", "vatID": "PL8992744764", "address": {"@type": "PostalAddress", "streetAddress": "ul. Jedności Narodowej 160/U1", "postalCode": "50-302", "addressLocality": "Wrocław", "addressCountry": "PL"}, "contactPoint": {"@type": "ContactPoint", "telephone": "+48660408679", "email": "kontakt@srp-polska.pl", "contactType": "sales", "availableLanguage": ["pl", "en"]}}</script>
-<div class="hero" style="background-image:linear-gradient(rgba(10,12,8,.5),rgba(10,12,8,.72)),url('img/home-02.jpg');background-size:cover;background-position:center">
+<div class="hero has-banery">
+  <div class="banery" aria-hidden="true"><img class="on" src="img/baner-wojsko.jpg" alt="" fetchpriority="high"><img data-src="img/baner-straz.jpg" alt=""><img data-src="img/baner-ratownictwo-medyczne.jpg" alt=""><img data-src="img/baner-policja.jpg" alt=""><img data-src="img/baner-ratownictwo-wodne.jpg" alt=""></div>
   <div class="wrap">
     <h1 class="hero-title"><span class="disp">Szwedzkie <span class="solid">manekiny ratownicze</span> i symulatory ran</span>
     <span class="kicker">— wyłączny dystrybutor w Polsce</span></h1>
@@ -47,6 +49,27 @@
     <div class="btns"><a class="btn solid" href="zapytanie-ofertowe.html?rozmowa=1">Umów rozmowę o produkcie <span class="arr">→</span></a>
     <a class="btn" href="cennik.html">Zobacz cennik <span class="arr">→</span></a></div>
   </div>
+  <div class="baner-ster" hidden><div class="wrap"><button type="button" class="kropka" aria-label="Zdjęcie 1: wojsko" aria-current="true"></button><button type="button" class="kropka" aria-label="Zdjęcie 2: straż pożarna"></button><button type="button" class="kropka" aria-label="Zdjęcie 3: ratownictwo medyczne"></button><button type="button" class="kropka" aria-label="Zdjęcie 4: policja"></button><button type="button" class="kropka" aria-label="Zdjęcie 5: ratownictwo wodne"></button><button type="button" class="baner-stop" aria-label="Zatrzymaj zmianę zdjęć">❚❚</button></div></div>
+  <script>
+(function(){
+  var h=document.querySelector('.hero.has-banery'); if(!h) return;
+  var im=[].slice.call(h.querySelectorAll('.banery img')), k=[].slice.call(h.querySelectorAll('.kropka')), st=h.querySelector('.baner-stop'),
+      i=0, czas=null, stoi=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function laduj(n){ var x=im[n]; if(x.dataset.src){ x.src=x.dataset.src; x.removeAttribute('data-src'); } return x; }
+  function pokaz(n){
+    n=(n+im.length)%im.length; i=n; var x=laduj(n);
+    function zmien(){ if(i!==n) return; im.forEach(function(y,j){ y.classList.toggle('on',j===n); });
+      k.forEach(function(y,j){ if(j===n) y.setAttribute('aria-current','true'); else y.removeAttribute('aria-current'); }); laduj((n+1)%im.length); }
+    if(x.complete&&x.naturalWidth) zmien(); else x.addEventListener('load',zmien,{once:true});
+  }
+  function graj(){ clearInterval(czas); if(!stoi) czas=setInterval(function(){ if(!document.hidden) pokaz(i+1); },8000);
+    st.textContent=stoi?'►':'❚❚'; st.setAttribute('aria-label',stoi?'Włącz zmianę zdjęć':'Zatrzymaj zmianę zdjęć'); }
+  k.forEach(function(y,j){ y.addEventListener('click',function(){ pokaz(j); graj(); }); });
+  st.addEventListener('click',function(){ stoi=!stoi; graj(); });
+  h.querySelector('.baner-ster').hidden=false;
+  window.addEventListener('load',function(){ if(!stoi) laduj(1); }); graj();
+})();
+</script>
 </div>
 
 <div class="trustbar"><div class="wrap">
@@ -191,6 +214,7 @@
       <a href="dla-kogo.html">Rozwiązania dla branż</a><br>
       
       <a href="zamowienia-publiczne.html">Zamówienia publiczne</a><br>
+      <a href="filmy.html">Filmy</a><br>
       <a href="do-pobrania.html">Do pobrania</a><br>
       <a href="wiedza/index.html">Strefa wiedzy</a><br>
       <a href="faq.html">Pytania i odpowiedzi</a><br>
@@ -201,7 +225,7 @@
       <a href="kontakt.html">Kontakt</a></p>
     </div>
   </div>
-  <div class="wrap copyright">© 2026 SRP Polska — Wyłączny dystrybutor produktów SRP w Polsce. Szwedzka jakość. Polska dystrybucja. SRP® jest znakiem towarowym Svenska Räddningsprodukter AB. MADE IN SWEDEN.</div>
+  <div class="wrap copyright">© 2027 SRP Polska — Wyłączny dystrybutor produktów SRP w Polsce. Szwedzka jakość. Polska dystrybucja. SRP® jest znakiem towarowym Svenska Räddningsprodukter AB. MADE IN SWEDEN.</div>
 </footer>
 <script>
 /* menu mobilne: przycisk z aria-expanded, ikona ☰ / ✕ */

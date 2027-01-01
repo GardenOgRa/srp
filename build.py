@@ -381,6 +381,8 @@ SEO_OPISY = {
                                  "numery NSN, certyfikaty oraz wsparcie w postępowaniu.",
     "do-pobrania.html": "Karty katalogowe, certyfikaty i materiały informacyjne o manekinach ratowniczych "
                         "i symulatorach ran SRP — wysyłamy na życzenie.",
+    "filmy.html": "Filmy z manekinami ratowniczymi i symulatorami ran SRP: opieka w warunkach polowych, "
+                  "ratownictwo wodne, RKO i tamowanie krwotoków na ćwiczeniach.",
     "faq.html": "Najczęstsze pytania o zakup manekinów ratowniczych SRP: ceny, czas dostawy, gwarancja, "
                 "serwis, masy niestandardowe i pokazy sprzętu.",
     "wiedza/index.html": "Strefa wiedzy SRP Polska: jak wybrać manekin ratowniczy, scenariusze ćwiczeń, "
@@ -438,6 +440,7 @@ def head(title, depth=0, desc=None, captcha=False):
       <a href="{p}produkty/index.html">Produkty</a>
       <a href="{p}cennik.html">Cennik</a>
       <a href="{p}dla-kogo.html">Dla kogo</a>
+      <a href="{p}filmy.html">Filmy</a>
       <a href="{p}szkolenia.html">Szkolenia</a>
       <a href="{p}zamowienia-publiczne.html">Przetargi</a>
       <a href="{p}o-nas.html">O nas</a>
@@ -479,6 +482,7 @@ def footer(depth=0, cta=True):
       <a href="{p}dla-kogo.html">Rozwiązania dla branż</a><br>
       {f'<a href="{p}index.html#meldunek">Meldunek: fantomy w służbie</a><br>' if DEPLOYMENTS else ''}
       <a href="{p}zamowienia-publiczne.html">Zamówienia publiczne</a><br>
+      <a href="{p}filmy.html">Filmy</a><br>
       <a href="{p}do-pobrania.html">Do pobrania</a><br>
       <a href="{p}wiedza/index.html">Strefa wiedzy</a><br>
       <a href="{p}faq.html">Pytania i odpowiedzi</a><br>
@@ -1090,6 +1094,43 @@ table.cmp tbody th,table.cmp thead th:first-child{position:sticky;left:0;z-index
 @media(max-width:640px){
   .sticky-cta .btn:not(.solid){background:transparent;border-color:#fff;color:#fff}
 }
+
+/* banery na górze strony głównej */
+.hero.has-banery{overflow:hidden;background:#12140f;isolation:isolate}
+.banery{position:absolute;inset:0;z-index:-1}
+.banery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.banery img.on{opacity:1}
+.banery::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,12,8,.82),rgba(10,12,8,.62) 50%,rgba(10,12,8,.2)),linear-gradient(rgba(10,12,8,.1),rgba(10,12,8,.35))}
+.baner-ster{position:absolute;left:0;right:0;bottom:14px}
+.baner-ster .wrap{display:flex;align-items:center;margin-left:auto;margin-right:auto}
+.baner-ster button{width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center;font-size:13px}
+.kropka:first-child{margin-left:-6px}
+.kropka::before{content:"";width:30px;height:5px;background:rgba(255,255,255,.55);transition:background .2s}
+.kropka:hover::before{background:#fff}
+.kropka[aria-current]::before{background:var(--yellow)}
+.baner-stop{margin-left:6px}
+@media(max-width:640px){
+  .hero.has-banery{padding-bottom:84px}
+  .banery::after{background:linear-gradient(rgba(10,12,8,.66),rgba(10,12,8,.72))}
+}
+@media(prefers-reduced-motion:reduce){.banery img{transition:none}}
+
+/* filmy */
+.odtw{position:relative}
+.prod-media .odtw{margin-top:14px}
+.prod-media .odtw video{margin:0;aspect-ratio:16/9;object-fit:contain}
+.graj{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.graj::before{content:"";width:68px;height:68px;border-radius:50%;background:var(--yellow);box-shadow:0 4px 18px rgba(0,0,0,.45);transition:transform .2s;grid-area:1/1}
+.graj::after{content:"";grid-area:1/1;border-left:22px solid var(--black);border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px;position:relative}
+.graj:hover::before{transform:scale(1.08)}
+.film video,.film-zew{margin:0;width:100%;aspect-ratio:16/9;height:auto;max-height:none;object-fit:contain;background:#000}
+.film-zew{position:relative;display:grid;place-items:center;color:#fff;text-decoration:none;font-weight:700;overflow:hidden}
+.film-zew img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
+.film-zew span{position:relative;background:var(--yellow);color:var(--black);padding:10px 18px}
+.film .body p{flex:1}
+.film .card-foot a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.film .card-foot a:hover{box-shadow:inset 0 -3px 0 var(--yellow)}
+.film-czas{font-size:13.5px;color:var(--muted);margin-left:auto}
 """
 
 # ---------------------------------------------------------------- strony
@@ -1127,6 +1168,47 @@ def serie_kafle(depth=0, prefix="produkty/"):
 
 NAZWY_KROTKIE = {p["slug"]: p.get("nazwa_krotka") or p["name"] for p in PRODUCTS}
 
+def render_banery(banery):
+    """zdjęcia przesuwane w tle nagłówka (jak na srp.se) + przyciski; kolejne zdjęcia dociągane po pierwszym"""
+    b = [x for x in banery if os.path.exists(os.path.join(ROOT, (x.get("zdjecie") or "-").lstrip("/")))]
+    if not b:
+        return "", ""
+    def src(x): return esc(x["zdjecie"].lstrip("/"))
+    slajdy = "".join(
+        f'<img class="on" src="{src(x)}" alt="" fetchpriority="high">' if i == 0 else f'<img data-src="{src(x)}" alt="">'
+        for i, x in enumerate(b))
+    tlo = f'  <div class="banery" aria-hidden="true">{slajdy}</div>\n'
+    if len(b) < 2:
+        return tlo, ""
+    kropki = "".join(
+        f'<button type="button" class="kropka" aria-label="Zdjęcie {i}: {esc(x["podpis"]).replace(chr(34), "&quot;")}"'
+        f'{" aria-current=" + chr(34) + "true" + chr(34) if i == 1 else ""}></button>' for i, x in enumerate(b, 1))
+    ster = f'''  <div class="baner-ster" hidden><div class="wrap">{kropki}<button type="button" class="baner-stop" aria-label="Zatrzymaj zmianę zdjęć">❚❚</button></div></div>
+  <script>{BANERY_JS}</script>
+'''
+    return tlo, ster
+
+BANERY_JS = """
+(function(){
+  var h=document.querySelector('.hero.has-banery'); if(!h) return;
+  var im=[].slice.call(h.querySelectorAll('.banery img')), k=[].slice.call(h.querySelectorAll('.kropka')), st=h.querySelector('.baner-stop'),
+      i=0, czas=null, stoi=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function laduj(n){ var x=im[n]; if(x.dataset.src){ x.src=x.dataset.src; x.removeAttribute('data-src'); } return x; }
+  function pokaz(n){
+    n=(n+im.length)%im.length; i=n; var x=laduj(n);
+    function zmien(){ if(i!==n) return; im.forEach(function(y,j){ y.classList.toggle('on',j===n); });
+      k.forEach(function(y,j){ if(j===n) y.setAttribute('aria-current','true'); else y.removeAttribute('aria-current'); }); laduj((n+1)%im.length); }
+    if(x.complete&&x.naturalWidth) zmien(); else x.addEventListener('load',zmien,{once:true});
+  }
+  function graj(){ clearInterval(czas); if(!stoi) czas=setInterval(function(){ if(!document.hidden) pokaz(i+1); },8000);
+    st.textContent=stoi?'►':'❚❚'; st.setAttribute('aria-label',stoi?'Włącz zmianę zdjęć':'Zatrzymaj zmianę zdjęć'); }
+  k.forEach(function(y,j){ y.addEventListener('click',function(){ pokaz(j); graj(); }); });
+  st.addEventListener('click',function(){ stoi=!stoi; graj(); });
+  h.querySelector('.baner-ster').hidden=false;
+  window.addEventListener('load',function(){ if(!stoi) laduj(1); }); graj();
+})();
+"""
+
 def page_home():
     by_slug = {p["slug"]: p for p in PRODUCTS}
     who = "\n".join(
@@ -1146,8 +1228,6 @@ def page_home():
     press_html = '<div class="press">' + "".join(
         f'<figure><img src="img/{f}" alt="{esc(c)}" loading="lazy" decoding="async"><figcaption>{esc(c)}</figcaption></figure>'
         for f, c in press if os.path.exists(os.path.join(IMG_DIR, f))) + "</div>"
-    hero_bg = ('style="background-image:linear-gradient(rgba(10,12,8,.5),rgba(10,12,8,.72)),'
-               "url('img/home-02.jpg');background-size:cover;background-position:center\"")
     org_ld = json.dumps({
         "@context": "https://schema.org", "@type": "Organization",
         "name": BRAND, "description": DISTRIBUTOR, "url": BASE_URL,
@@ -1161,14 +1241,15 @@ def page_home():
                           "email": EMAIL, "contactType": "sales", "availableLanguage": ["pl", "en"]},
     }, ensure_ascii=False)
     g = STRONY["glowna"]
+    banery_html, banery_ster = render_banery(g.get("banery") or [])
     pasek = "\n".join(f"  <span>{fmt(x)}</span>" for x in g["pasek"])
     liczby = "\n".join(f'      <div class="fact"><b>{fmt(x["liczba"])}</b><span>{fmt(x["opis"])}</span></div>' for x in g["liczby"])
     kroki = "\n".join(f'''      <div class="step"><div class="no">{i:02d}</div><h3>{fmt(x["tytul"])}</h3>
         <p>{fmt(x["opis"])}</p></div>''' for i, x in enumerate(g["kroki"], 1))
     body = f"""
 <script type="application/ld+json">{org_ld}</script>
-<div class="hero" {hero_bg}>
-  <div class="wrap">
+<div class="hero{" has-banery" if banery_html else ""}">
+{banery_html}  <div class="wrap">
     <h1 class="hero-title"><span class="disp">{T("glowna", "hero_tytul").replace("<strong>", '<span class="solid">').replace("</strong>", "</span>")}</span>
     <span class="kicker">{T("glowna", "hero_dopisek")}</span></h1>
     <p class="sub">{T("glowna", "hero_haslo")}</p>
@@ -1176,7 +1257,7 @@ def page_home():
     <div class="btns"><a class="btn solid" href="zapytanie-ofertowe.html?rozmowa=1">Umów rozmowę o produkcie <span class="arr">→</span></a>
     {btn("cennik.html", "Zobacz cennik")}</div>
   </div>
-</div>
+{banery_ster}</div>
 
 <div class="trustbar"><div class="wrap">
 {pasek}
@@ -1375,14 +1456,18 @@ def page_product(p):
     gallery_html = ('<div class="gallery">' + "".join(
         f'<a href="../img/{f}" data-lb><img src="../{tile_path(f)}" width="640" height="480" alt="{nazwa} — zdjęcie {i}" loading="lazy" decoding="async"></a>'
         for i, f in enumerate(gal, 1)) + "</div>") if gal else ""
-    vids = videos_for(p["slug"])
+    filmy = [f for f in FILMY if f.get("produkt") == p["slug"] and (f.get("film") or "").startswith("/") and odtwarzacz(f, 1)]
+    vids = [] if filmy else videos_for(p["slug"])
     video_html = "".join(
         f'<video controls preload="metadata"><source src="../img/{f}" type="video/mp4"></video>'
         for f in vids)
     if vids:
         # sam podpis — bez uwag roboczych w nawiasach (były widoczne publicznie pod filmem)
         video_html += '<p class="note">Film produktowy SRP.</p>'
-    if p.get("film") and not vids:
+    if filmy:
+        reszta = f' <a href="../filmy.html#{filmy[0]["grupa"]}"><strong>Więcej filmów →</strong></a>'
+        video_html = odtwarzacz(filmy[0], 1) + f'<p class="note">{fmt(filmy[0]["tytul"])}.{reszta}</p>'
+    elif p.get("film") and not vids:
         video_html = (f'<p style="margin-top:14px"><a class="film-link" href="{p["film"]}" target="_blank" rel="noopener">'
                       '▶ Zobacz film u producenta (srp.se, duży plik: ok. ' + str(p.get("film_mb", "")) + ' MB)</a></p>')
     glowne = pic(p["slug"], p["name"], depth=1, eager=True)
@@ -1447,6 +1532,7 @@ def page_product(p):
 </section>
 <section class="gray"><div class="wrap"><h2>Zobacz również</h2><div class="grid3" style="margin-top:24px">{podobne_html}</div></div></section>
 {LIGHTBOX}
+{FILM_JS if filmy else ""}
 """
     return head(p["name"], 1, p["short"]) + body + footer(1)
 
@@ -1633,6 +1719,69 @@ def page_about():
 </div></section>
 """
     return head("O nas — dystrybutor SRP w Polsce") + body + footer()
+
+FILMY = STRONY["filmy"]["filmy"]
+
+def odtwarzacz(f, depth=0):
+    """plik z naszej strony = odtwarzacz; adres z internetu (np. YouTube) = link w nowej karcie"""
+    p = "../" * depth
+    adres = (f.get("film") or "").strip()
+    min_plik = (f.get("miniatura") or "").lstrip("/")
+    jest_min = min_plik and os.path.exists(os.path.join(ROOT, min_plik))
+    tytul = esc(f["tytul"]).replace('"', "&quot;")
+    if adres.startswith("/"):
+        if not os.path.exists(os.path.join(ROOT, adres.lstrip("/"))):
+            return ""
+        poster = f' poster="{p}{esc(min_plik)}"' if jest_min else ""
+        return (f'<div class="odtw"><video controls playsinline preload="none"{poster} aria-label="Film: {tytul}">'
+                f'<source src="{p}{esc(adres.lstrip("/"))}" type="video/mp4"></video>'
+                f'<button type="button" class="graj" aria-label="Odtwórz film: {tytul}" hidden></button></div>')
+    if adres.startswith("https://"):
+        obraz = f'<img src="{p}{esc(min_plik)}" alt="" loading="lazy" decoding="async">' if jest_min else ""
+        return (f'<a class="film-zew" href="{esc(adres).replace(chr(34), "&quot;")}" target="_blank" rel="noopener" '
+                f'aria-label="Film: {tytul} (otwiera się w nowej karcie)">{obraz}<span>▶ Otwórz film</span></a>')
+    return ""
+
+FILM_JS = """<script>
+/* okładka z dużym przyciskiem; paski odtwarzacza pojawiają się po włączeniu; gra tylko jeden film naraz */
+document.querySelectorAll('.odtw').forEach(function(o){
+  var v=o.querySelector('video'), b=o.querySelector('.graj'); v.controls=false; b.hidden=false;
+  b.addEventListener('click',function(){ b.hidden=true; v.controls=true; v.focus(); var p=v.play(); if(p&&p.catch) p.catch(function(){}); });
+});
+document.addEventListener('play',function(e){ document.querySelectorAll('video').forEach(function(v){ if(v!==e.target) v.pause(); }); },true);
+</script>"""
+
+def page_films():
+    sekcje = []
+    for g in STRONY["filmy"]["grupy"]:
+        karty = []
+        for f in FILMY:
+            odtw = odtwarzacz(f) if f.get("grupa") == g["id"] else ""
+            if not odtw:
+                continue
+            slug = f.get("produkt")
+            link = (f'<a class="more-link" href="produkty/{slug}.html">{esc(NAZWY_KROTKIE[slug])} →</a>'
+                    if slug in NAZWY_KROTKIE else "")
+            czas = f'<span class="film-czas">{esc(f["czas"])}</span>' if f.get("czas") else ""
+            karty.append(f'''    <article class="card film">{odtw}<div class="body"><h3>{fmt(f["tytul"])}</h3>
+      <p>{fmt(f.get("opis") or "")}</p><div class="card-foot">{link}{czas}</div></div></article>''')
+        if karty:
+            sekcje.append(f'''<div class="seria" id="{g["id"]}"><div class="seria-head"><h2>{fmt(g["nazwa"])}</h2><p>{fmt(g.get("opis") or "")}</p></div>
+  <div class="grid3">
+{chr(10).join(karty)}
+  </div></div>''')
+    body = f"""
+<div class="page-head"><div class="wrap"><h1>Filmy</h1>
+<p>{T("filmy", "opis")}</p></div></div>
+<section class="katalog"><div class="wrap">
+{chr(10).join(sekcje)}
+  <p class="note">{T("filmy", "uwaga")}</p>
+  <div class="prod-actions" style="margin-top:22px"><a class="btn solid" href="zapytanie-ofertowe.html?rozmowa=1">Umów rozmowę o produkcie <span class="arr">→</span></a>
+  {btn("produkty/index.html", "Zobacz produkty")}</div>
+</div></section>
+{FILM_JS}
+"""
+    return head("Filmy — manekiny i symulatory ran w akcji") + body + footer()
 
 def page_news():
     wpisy = "\n".join(
@@ -1951,7 +2100,7 @@ def write_seo_files():
     pages = (["index.html", "produkty/index.html"]
              + [f"produkty/{p['slug']}.html" for p in PRODUCTS]
              + ["cennik.html", "dla-kogo.html", "porownanie-manekinow.html", "zamowienia-publiczne.html",
-                "do-pobrania.html", "faq.html", "wiedza/index.html"]
+                "do-pobrania.html", "filmy.html", "faq.html", "wiedza/index.html"]
              + [f"wiedza/{a['slug']}.html" for a in ARTICLES]
              + ["szkolenia.html", "warunki-zakupu.html", "zapytanie-ofertowe.html",
                 "o-nas.html", "aktualnosci.html", "kontakt.html", "polityka-prywatnosci.html"])
@@ -1986,6 +2135,7 @@ def main():
     write("cennik.html", page_cennik())
     write("zamowienia-publiczne.html", page_tenders())
     write("do-pobrania.html", page_downloads())
+    write("filmy.html", page_films())
     write("faq.html", page_faq())
     write("polityka-prywatnosci.html", page_privacy())
     write("404.html", page_404())
